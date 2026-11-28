@@ -9,22 +9,22 @@ const props = defineProps<{
 const badgeClasses = computed(() => {
 	switch (props.verdict) {
 		case 'FALSIFIED':
-			return 'bg-red-50 text-red-800 ring-red-600/25';
+			return 'bg-red-50 text-red-800 ring-red-600/25 dark:bg-red-950/60 dark:text-red-300 dark:ring-red-500/35';
 		case 'CONFIRMED':
-			return 'bg-emerald-50 text-emerald-800 ring-emerald-600/25';
+			return 'bg-emerald-50 text-emerald-800 ring-emerald-600/25 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-500/35';
 		case 'VERIFIED':
-			return 'bg-sky-50 text-sky-900 ring-sky-700/25';
+			return 'bg-sky-50 text-sky-900 ring-sky-700/25 dark:bg-sky-950/60 dark:text-sky-300 dark:ring-sky-500/35';
 	}
 });
 
 const dotClasses = computed(() => {
 	switch (props.verdict) {
 		case 'FALSIFIED':
-			return 'bg-red-600';
+			return 'bg-red-600 dark:bg-red-400';
 		case 'CONFIRMED':
-			return 'bg-emerald-600';
+			return 'bg-emerald-600 dark:bg-emerald-400';
 		case 'VERIFIED':
-			return 'bg-sky-700';
+			return 'bg-sky-700 dark:bg-sky-400';
 	}
 });
 </script>

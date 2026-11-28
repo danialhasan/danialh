@@ -24,11 +24,11 @@ const statusLabel = (status: StackLayerStatus) => {
 const statusStyle = (status: StackLayerStatus) => {
 	switch (status) {
 		case 'shipped':
-			return 'bg-emerald-50 text-emerald-800 ring-emerald-600/25';
+			return 'bg-emerald-50 text-emerald-800 ring-emerald-600/25 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-500/30';
 		case 'in_progress':
-			return 'bg-amber-50 text-amber-800 ring-amber-600/25';
+			return 'bg-amber-50 text-amber-800 ring-amber-600/25 dark:bg-amber-950/60 dark:text-amber-300 dark:ring-amber-500/30';
 		case 'queued':
-			return 'bg-slate-100 text-slate-600 ring-slate-400/25';
+			return 'bg-slate-100 text-slate-600 ring-slate-400/25 dark:bg-[#1e2430] dark:text-[#94a3b8] dark:ring-slate-500/30';
 	}
 };
 </script>
@@ -59,9 +59,13 @@ const statusStyle = (status: StackLayerStatus) => {
 	</div>
 
 	<div v-else class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-		<div class="rounded-md border border-[#e2e5ea] bg-[#fafaf8] px-3.5 py-2.5">
+		<div
+			class="rounded-md border border-[#e2e5ea] bg-[#fafaf8] px-3.5 py-2.5 dark:border-[#242936] dark:bg-[#181c25]"
+		>
 			<div class="flex items-center justify-between gap-2">
-				<span class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
+				<span
+					class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569] dark:text-[#cbd5e1]"
+				>
 					L1 · Paper / Visual
 				</span>
 				<span
@@ -71,14 +75,18 @@ const statusStyle = (status: StackLayerStatus) => {
 					{{ statusLabel(stack.paperVideo.status) }}
 				</span>
 			</div>
-			<p class="mt-1 text-xs leading-relaxed text-[#475569]">
+			<p class="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#94a3b8]">
 				{{ stack.paperVideo.detail }}
 			</p>
 		</div>
 
-		<div class="rounded-md border border-[#e2e5ea] bg-[#fafaf8] px-3.5 py-2.5">
+		<div
+			class="rounded-md border border-[#e2e5ea] bg-[#fafaf8] px-3.5 py-2.5 dark:border-[#242936] dark:bg-[#181c25]"
+		>
 			<div class="flex items-center justify-between gap-2">
-				<span class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
+				<span
+					class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569] dark:text-[#cbd5e1]"
+				>
 					L2 · Benchmark
 				</span>
 				<span
@@ -88,14 +96,18 @@ const statusStyle = (status: StackLayerStatus) => {
 					{{ statusLabel(stack.benchmark.status) }}
 				</span>
 			</div>
-			<p class="mt-1 text-xs leading-relaxed text-[#475569]">
+			<p class="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#94a3b8]">
 				{{ stack.benchmark.detail }}
 			</p>
 		</div>
 
-		<div class="rounded-md border border-[#e2e5ea] bg-[#fafaf8] px-3.5 py-2.5">
+		<div
+			class="rounded-md border border-[#e2e5ea] bg-[#fafaf8] px-3.5 py-2.5 dark:border-[#242936] dark:bg-[#181c25]"
+		>
 			<div class="flex items-center justify-between gap-2">
-				<span class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
+				<span
+					class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569] dark:text-[#cbd5e1]"
+				>
 					L3 · Reinforcement Learning
 				</span>
 				<span
@@ -105,7 +117,7 @@ const statusStyle = (status: StackLayerStatus) => {
 					{{ statusLabel(stack.rlEnvironment.status) }}
 				</span>
 			</div>
-			<p class="mt-1 text-xs leading-relaxed text-[#475569]">
+			<p class="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#94a3b8]">
 				{{ stack.rlEnvironment.detail }}
 			</p>
 		</div>

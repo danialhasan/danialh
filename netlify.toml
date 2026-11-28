@@ -18,4 +18,4 @@
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "no-referrer-when-downgrade"
-    Content-Security-Policy = "default-src https: 'self' 'unsafe-eval' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https: data:;"
+    Content-Security-Policy = "default-src https: 'self' 'unsafe-eval' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https: data:; media-src 'self' https:;"

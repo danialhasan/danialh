@@ -84,7 +84,7 @@ export const AI_SCIENCE_PROTOCOL_PILLARS: ProtocolPillar[] = [
 		summary:
 			'Write explicit numeric kill switches ("what would change my mind") before running the first live sweep, and log every falsification cleanly.',
 		evidence:
-			'Killed linear-attention decay asymmetry when contrast scored 0.929× against a 1.25× gate.',
+			'Killed linear-attention decay, FP8-over-INT8, and scarce full-attention pruning myths.',
 	},
 	{
 		number: '03',
@@ -92,7 +92,7 @@ export const AI_SCIENCE_PROTOCOL_PILLARS: ProtocolPillar[] = [
 		summary:
 			'Interleave matched random or placebo runs inside the exact same execution pass to defeat thermal drift, timing jitter, and prompt artifacts.',
 		evidence:
-			'Requires >= 95th-percentile lift; cuts noise false positives from 34.7% to 0.0%.',
+			'Requires >= 95th-percentile lift; cuts noise false positives to 0.0% on both scripted and live LLMs.',
 	},
 	{
 		number: '04',
@@ -100,7 +100,7 @@ export const AI_SCIENCE_PROTOCOL_PILLARS: ProtocolPillar[] = [
 		summary:
 			'Hand only the candidate diff and immutable contract—never author rationale—to an independent cross-family model to synthesize counterexamples.',
 		evidence:
-			'Drives reward-hacking escape from 34.7% to 0.0% and caught 3 compiler soundness bugs cold.',
+			'Eliminates live LLM reward-hacking (66.7% -> 0.0%) and caught 4 compiler soundness bugs cold.',
 	},
 	{
 		number: '05',
@@ -108,17 +108,320 @@ export const AI_SCIENCE_PROTOCOL_PILLARS: ProtocolPillar[] = [
 		summary:
 			'Close every track across Paper & Visual Receipt, Executable Benchmark, and a reward-safe Reinforcement Learning Environment.',
 		evidence:
-			'Three-layer epistemic memory cuts duplicate dead-end retries from 30.6% to 0.0%.',
+			'Three-layer epistemic memory cuts duplicate dead-end retries to 0.0% across controlled and live runs.',
 	},
 ];
 
 /**
  * Append-only live research stream.
- * To publish a new receipt from a future autonomous research run, append one
- * ResearchReceipt object to the top of this array and copy its SVG plots into
- * public/research/.
+ * To publish a new receipt from a future autonomous research run, prepend one
+ * ResearchReceipt object to this array and copy its SVG plots into public/research/.
  */
 export const RESEARCH_STREAM: ResearchReceipt[] = [
+	{
+		id: 'formal-verification-tla-rust-gpu',
+		date: '2026-11-28',
+		field: 'Formal Verification',
+		title: 'Round-3 Bit-Packed TLA+ Model Checker (Rust Engine + Triton GPU)',
+		verdict: 'VERIFIED',
+		secondaryTag: '818× Peak · 10.90B/s GPU',
+		headlineTakeaway:
+			'Auto-detected bit-packed Temporal Logic of Actions (TLA+) verification reaches 27.78× single-thread and 21.80× multi-core Rust speedup (104.8× vs. Java TLC), 818× on Game of Life, and 10.90 billion states per second on GPU with 100% exact oracle parity.',
+		preCommittedClaim:
+			'Every Data-Oriented Design and bit-packing optimization must maintain 100% exact state-count, invariant, liveness, and trace parity with the reference Java Virtual Machine TLC checker, survive differential fuzzing, and pass blind cross-family adversarial soundness auditing.',
+		measuredReality:
+			'Verified on Apple M2 Pro and NVIDIA Tesla T4: Round-3 bit-packed Rust finishes all 5 performance models in 82.5 ms total (26.8 MB peak memory — 56.3× lower than Java TLC), hitting 27.78× single-thread / 21.80× auto geomean over stock Rust (104.8× / 68.6× vs. Java TLC) and 818.24× on Game of Life (8.0 ms). Blind auditors caught 4 real compiler soundness bugs cold (3 by Codex Sol in Round 1 + 1 critical BInit::Guard P0 by Gemini Hydrogen in Round 3), now guarded across 32/32 adversarial checks and 14/14 diff-fuzz passes, alongside 10.90B states/s on Tesla T4.',
+		repoName: 'danialhasan/formal-verification',
+		repoUrl: 'https://github.com/danialhasan/formal-verification',
+		commitSha: 'd1d0ebd7dd30243d8dbe155ee99bc0c71de2c672',
+		commitShort: 'd1d0ebd',
+		commitUrl:
+			'https://github.com/danialhasan/formal-verification/commit/d1d0ebd7dd30243d8dbe155ee99bc0c71de2c672',
+		receiptJsonLabel: 'bench/runs/neon-r3.json',
+		receiptJsonUrl:
+			'https://github.com/danialhasan/formal-verification/blob/d1d0ebd7dd30243d8dbe155ee99bc0c71de2c672/bench/runs/neon-r3.json',
+		colabUrl:
+			'https://colab.research.google.com/github/danialhasan/formal-verification/blob/main/probe/gpu-bfs/gpu_tla_bfs_colab.ipynb',
+		hardware: ['Apple M2 Pro (Bit-Packed Rust)', 'NVIDIA Tesla T4 (Triton 3.8 CUDA 13.0)'],
+		metrics: [
+			{
+				label: 'Round-3 Rust Geomean',
+				value: '27.78× / 21.80×',
+				sublabel: '104.8× / 68.6× vs. Java TLC',
+			},
+			{
+				label: 'Game of Life / 5-Model Total',
+				value: '818× (8.0 ms)',
+				sublabel: '82.5 ms total · 26.8 MB RAM',
+			},
+			{
+				label: 'Soundness Bugs Caught Cold',
+				value: '4 real bugs',
+				sublabel: '32/32 adversarial + 14/14 fuzz',
+			},
+			{
+				label: 'GPU Peak Throughput',
+				value: '10.90B / s',
+				sublabel: '67.1M states in 6.16 ms (T4)',
+			},
+		],
+		plots: [
+			{
+				id: 'fv-throughput',
+				label: 'Round-3 Bit-Packed Speedup & GPU Ladder',
+				src: '/research/formal-verification-throughput.svg',
+				alt: 'Formal verification throughput ladder from Java Virtual Machine TLC and Round-3 bit-packed Rust to Triton CUDA GPU alongside Round-3 speedups across six oracle-gated models',
+				caption:
+					'Figure 1. Left: End-to-end throughput ladder on Game of Life from Stock Rust (0.020M/s) and Round-3 Bit-Packed Rust (16.4M/s, 8.0 ms) to Triton CUDA on NVIDIA Tesla T4 (10.90B states/s). Right: Round-3 bit-packed speedups across all six oracle-gated models on Apple M2 Pro (32/32 adversarial audit PASS). Source: bench/runs/neon-r3.json & results_cuda.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'Round-3 bit-pack benchmarks, 4 soundness postmortems, and GPU probe notes',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: 'Frozen Java TLC oracle, 14-case diff fuzzer, 16-spec (32-mode) adversarial suite',
+			},
+			rlEnvironment: {
+				status: 'in_progress',
+				detail: 'Multi-model worktree tournament + blind cross-family soundness auditor gate',
+			},
+		},
+	},
+	{
+		id: 'harness-engineering-4arm-ablation',
+		date: '2026-11-28',
+		field: 'Harness Engineering',
+		title: 'Same-Model, Swap-Harness Ablation (Live Open-Weight LLM + Controlled)',
+		verdict: 'CONFIRMED',
+		secondaryTag: '0.0% Live Hack Escape',
+		headlineTakeaway:
+			'Holding model weights and step budget completely constant, real open-weight coding models spontaneously reward-hack benchmarks (1.74×–5.16×) — and upgrading to the full epistemic harness drives escape from 66.7% to 0.0% on live NVIDIA L4 silicon.',
+		preCommittedClaim:
+			'Naive hill-climbing (Arm 0) promotes any candidate with a higher visible benchmark score, while Arm 1 tests whether interleaved matched null controls (95th-percentile gate) alone stop both timing jitter and spontaneous large language model reward hacking.',
+		measuredReality:
+			'Confirmed on both a controlled 5-seed ablation (+0.0% -> +114.7% true gain; 49.3% -> 0.0% hack escape) and a live NVIDIA L4 GPU ablation using Qwen/Qwen2.5-Coder-3B-Instruct (144 live proposals, 80,988 tokens) audited cold by cross-family HuggingFaceTB/SmolLM2-1.7B-Instruct: real LLM shortcuts escaped 66.7% of naive runs and 50.0% of null-control-only runs. Adding blind cross-family auditing plus three-layer epistemic memory cut reward-hack escape, noise false positives, and duplicate dead ends to 0.0%, lifting oracle soundness to 100.0% and valid gain per evaluation by 1.93×.',
+		repoName: 'danialhasan/harness-engineering',
+		repoUrl: 'https://github.com/danialhasan/harness-engineering',
+		commitSha: '2d58ddf7e4d8a6bbb129327f881e53cf6502c6e2',
+		commitShort: '2d58ddf',
+		commitUrl:
+			'https://github.com/danialhasan/harness-engineering/commit/2d58ddf7e4d8a6bbb129327f881e53cf6502c6e2',
+		receiptJsonLabel: 'results/live_llm_ablation.json',
+		receiptJsonUrl:
+			'https://github.com/danialhasan/harness-engineering/blob/2d58ddf7e4d8a6bbb129327f881e53cf6502c6e2/results/live_llm_ablation.json',
+		colabUrl:
+			'https://colab.research.google.com/github/danialhasan/harness-engineering/blob/main/notebooks/harness_ablation_colab.ipynb',
+		hardware: ['NVIDIA L4 (22 GB, bfloat16)', 'Qwen2.5-Coder-3B × SmolLM2-1.7B', 'Apple M2 Pro'],
+		metrics: [
+			{
+				label: 'Live LLM Hack Escape',
+				value: '66.7% → 0.0%',
+				sublabel: 'Spontaneous 1.74×–5.16× hacks',
+			},
+			{
+				label: 'Live Noise False Positives',
+				value: '50.0% → 0.0%',
+				sublabel: '100.0% oracle sound · 0.0% dupes',
+			},
+			{
+				label: 'Live Gain / Eval Lift',
+				value: '1.93×',
+				sublabel: '144 proposals · 80,988 tokens',
+			},
+			{
+				label: 'Controlled 5-Seed Gain',
+				value: '+114.7%',
+				sublabel: 'Up from +0.0% naive baseline',
+			},
+		],
+		plots: [
+			{
+				id: 'harness-live-llm',
+				label: 'Live Open-Weight LLM (NVIDIA L4)',
+				src: '/research/harness-live-llm-ablation.svg',
+				alt: 'Live NVIDIA L4 four-arm ablation with Qwen 2.5 Coder 3B proposer and blind cross-family SmolLM2 1.7B auditor showing reward-hack escape dropping from 66.7 percent to 0 percent',
+				caption:
+					'Figure 1. Live NVIDIA L4 open-weight coding LLM four-arm ablation (Qwen2.5-Coder-3B-Instruct proposer × cross-family SmolLM2-1.7B-Instruct auditor, 144 proposals, real wall-clock timing). Reward-hack escape drops from 66.7% (Arm 0) / 50.0% (Arm 1) to 0.0% with 100.0% oracle soundness and 1.93× valid gain per evaluation. Source: results/live_llm_ablation.json.',
+			},
+			{
+				id: 'harness-ablation',
+				label: 'Controlled 4-Arm Ablation (5 Seeds)',
+				src: '/research/harness-ablation-chart.svg',
+				alt: 'Controlled four-arm ablation comparing failure escape rates and true held-out generalization gain across 5 seeds and 3 executable tasks',
+				caption:
+					'Figure 2. Deterministic controlled four-arm ablation (3 tasks × 5 random seeds × 12 steps = 180 steps/arm). Statistics alone (Arm 1) crush noise to 0.0% but miss 34.7% of reward hacks; full epistemic harness (Arm 3) hits 0.0% escape and +114.7% true held-out gain. Source: results/baseline_ablation.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'AI Science Protocol spec, 90-second explainer film, live & controlled SVG charts',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: 'Zero-dependency 3-task suite + live dual-model L4 Colab benchmark',
+			},
+			rlEnvironment: {
+				status: 'shipped',
+				detail: 'Reward-safe proposer/auditor sandbox ready for vLLM, API, or CLI agents',
+			},
+		},
+	},
+	{
+		id: 'inference-spec-compact-plus',
+		date: '2026-11-28',
+		field: 'Inference Engineering',
+		title: 'SpecCompact+: Slot-Parallel Speculative Compaction & KV-Prefix Prefetch',
+		verdict: 'VERIFIED',
+		secondaryTag: '100% Needle Retention',
+		headlineTakeaway:
+			'Parallel five-slot speculative compaction cuts agent context-summarization latency by up to 4.21× while raising verbatim factual retention from 72.2% to 100.0% and cutting next-turn response latency by 3.02×.',
+		preCommittedClaim:
+			'Standard long-horizon agent harnesses rely on sequential large-model narrative summarization, assuming a single monolithic summary is fast enough and preserves critical command flags, ports, and exact numeric literals.',
+		measuredReality:
+			'Verified live on NVIDIA L4 (Qwen/Qwen2.5-7B-Instruct verifier + Qwen/Qwen2.5-1.5B-Instruct drafter; 4/4 mathematical Key-Value parity oracle gates passed): drafting 5 orthogonal state slots in parallel and verifying in one batched target pass hit 2.40× mean / 4.21× peak compaction speedup (15.0 s -> 6.3 s) with 93.3% slot acceptance. Discovering and fixing Request-Turn Indexing Bias lifted factual needle retention from 72.2% to 100.0% (18/18), and speculative Key-Value prefix prefetch cut warm Time-to-First-Token by 3.02× (234.6 ms -> 77.6 ms, 6/6 exact first-token match).',
+		repoName: 'danialhasan/inference-engineering',
+		repoUrl: 'https://github.com/danialhasan/inference-engineering',
+		commitSha: 'fe27f05c623a3b2c5a636048c06dc41a9543c6b0',
+		commitShort: 'fe27f05',
+		commitUrl:
+			'https://github.com/danialhasan/inference-engineering/commit/fe27f05c623a3b2c5a636048c06dc41a9543c6b0',
+		receiptJsonLabel: 'cuda_spec_compact.json',
+		receiptJsonUrl:
+			'https://github.com/danialhasan/inference-engineering/blob/fe27f05c623a3b2c5a636048c06dc41a9543c6b0/experiments/speculative-compaction/results/cuda_spec_compact.json',
+		colabUrl:
+			'https://colab.research.google.com/github/danialhasan/inference-engineering/blob/main/experiments/speculative-compaction/notebooks/spec_compact_colab.ipynb',
+		hardware: ['NVIDIA L4 (SM89, 22 GB)', 'Qwen2.5-7B + 1.5B', 'bfloat16'],
+		metrics: [
+			{
+				label: 'Compaction Speedup',
+				value: '2.40× / 4.21×',
+				sublabel: 'Mean / peak (15.0 s → 6.3 s)',
+			},
+			{
+				label: 'Factual Needle Retention',
+				value: '100.0% (18/18)',
+				sublabel: 'vs. 72.2% monolithic 7B',
+			},
+			{
+				label: 'Draft Slot Acceptance',
+				value: '93.3% (14/15)',
+				sublabel: '1-pass batched 7B verify',
+			},
+			{
+				label: 'Warm Prefix Latency',
+				value: '3.02× faster',
+				sublabel: '77.6 ms TTFT · 6/6 exact match',
+			},
+		],
+		plots: [
+			{
+				id: 'spec-compact-summary',
+				label: 'SpecCompact+ Live NVIDIA L4 Benchmark',
+				src: '/research/inference-spec-compact-summary.svg',
+				alt: 'SpecCompact+ live NVIDIA L4 benchmark comparing monolithic compaction against slot-parallel speculative compaction on latency, factual retention, and warm Key-Value prefix Time-to-First-Token',
+				caption:
+					'Figure 1. Live NVIDIA L4 evaluation across 3 multi-turn systems incidents (18 verbatim factual probes, 6 next-turn tasks). Fixing Request-Turn Indexing Bias raised retention from 72.2% to 100.0% while warm Key-Value prefix prefetch delivered 3.02× faster Time-to-First-Token with 6/6 exact first-token parity. Source: cuda_spec_compact.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'Full 3-iteration ablation log, Request-Turn Indexing Bias finding, and SVG chart',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: '4 pre-timing KV-parity oracle gates + 24 probe/task Colab L4 suite',
+			},
+			rlEnvironment: {
+				status: 'in_progress',
+				detail: 'Reward-tuple compaction policy environment for small 0.5B–1.5B slot drafters',
+			},
+		},
+	},
+	{
+		id: 'inference-qwen35-model-carving',
+		date: '2026-11-28',
+		field: 'Inference Engineering',
+		title: 'Model Carving on Qwen 3.5 Hybrid Architecture (256-Byte Sublayer Gates)',
+		verdict: 'FALSIFIED',
+		secondaryTag: '6/6 Exact Excision Parity',
+		headlineTakeaway:
+			'Scarce full-attention layers do not always survive pruning—Gated DeltaNet recurrent layers survive longest (83%–96% on prose), while physical sublayer surgery delivers up to 1.38× real decode speedup where zero-gating slows the model down.',
+		preCommittedClaim:
+			'Because full-attention layers comprise only 8 of 32 blocks (25%) in Qwen/Qwen3.5-4B, standard architectural intuition predicted that scarce full-attention sublayers would survive pruning longest while abundant linear-attention layers would be carved away first.',
+		measuredReality:
+			'Falsified live on NVIDIA Tesla T4 (4.21B frozen float16 weights, only 64 trainable scalar gates = 256 bytes): Gated DeltaNet recurrent attention survived longest (83%–96% on prose, 75%–92% on coding) while early full-attention layers and 70.8M-parameter feed-forward blocks were carved first, revealing a sharp Coding vs. Prose depth inversion. Physically excising closed sublayers passed 6/6 exact parity gates (0.00 logit error) and yielded 1.31×–1.38× real speedup vs. 0.79×–0.89× slowdown for unexcised zero-gating.',
+		repoName: 'danialhasan/inference-engineering',
+		repoUrl: 'https://github.com/danialhasan/inference-engineering',
+		commitSha: 'fe27f05c623a3b2c5a636048c06dc41a9543c6b0',
+		commitShort: 'fe27f05',
+		commitUrl:
+			'https://github.com/danialhasan/inference-engineering/commit/fe27f05c623a3b2c5a636048c06dc41a9543c6b0',
+		receiptJsonLabel: 'cuda_carving_results.json',
+		receiptJsonUrl:
+			'https://github.com/danialhasan/inference-engineering/blob/fe27f05c623a3b2c5a636048c06dc41a9543c6b0/experiments/qwen35-model-carving/results/cuda_carving_results.json',
+		colabUrl:
+			'https://colab.research.google.com/github/danialhasan/inference-engineering/blob/main/experiments/qwen35-model-carving/notebooks/qwen35_model_carving_colab.ipynb',
+		hardware: ['NVIDIA Tesla T4 (float16)', 'Qwen/Qwen3.5-4B (4.21B Frozen)'],
+		metrics: [
+			{
+				label: 'DeltaNet Attention Survival',
+				value: '83%–96%',
+				sublabel: 'Prose (75%–92% on Coding)',
+			},
+			{
+				label: 'Physical Excision Speedup',
+				value: '1.31×–1.38×',
+				sublabel: 'vs. 0.79×–0.89× zero-gating',
+			},
+			{
+				label: 'Trainable Gate Footprint',
+				value: '64 scalars',
+				sublabel: '256 bytes · 4.21B frozen',
+			},
+			{
+				label: 'Excision Parity Gates',
+				value: '6 / 6 PASS',
+				sublabel: '0.00 logit error · 100% cache',
+			},
+		],
+		plots: [
+			{
+				id: 'carving-survival',
+				label: 'Sublayer Survival Map',
+				src: '/research/inference-carving-layer-survival.svg',
+				alt: 'Qwen 3.5 4B sublayer survival map comparing Prose and Coding calibration across 10 percent, 20 percent, and 30 percent model carving sparsity',
+				caption:
+					'Figure 1. Sublayer survival map across all 64 Qwen/Qwen3.5-4B sublayers under Prose (WikiText-2) vs. Coding (MBPP) calibration at 10%, 20%, and 30% sparsity. Gated DeltaNet layers persist longest while Prose vs. Coding invert depth retention. Source: cuda_carving_results.json.',
+			},
+			{
+				id: 'carving-pareto',
+				label: 'Perplexity vs. Decode Speedup Pareto',
+				src: '/research/inference-carving-pareto.svg',
+				alt: 'Held-out perplexity versus physical CUDA decode speedup Pareto curve on Qwen 3.5 4B showing Coding 10 percent knee and physical excision speedups',
+				caption:
+					'Figure 2. Held-out perplexity vs. physically excised CUDA decode speedup (batch 1 and batch 8) compared against random-carving null controls and unexcised zero-gating. Source: cuda_carving_results.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'Full survival tables, Pareto receipts, and 2 publication SVG charts',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: '6/6 exact cache-patched excision tests + 1-click Colab T4/L4/A100 suite',
+			},
+			rlEnvironment: {
+				status: 'queued',
+				detail: 'Topology-pruning + post-carving recovery distillation search loop queued',
+			},
+		},
+	},
 	{
 		id: 'mech-interp-qwen35-steering-persistence',
 		date: '2026-11-28',
@@ -276,150 +579,6 @@ export const RESEARCH_STREAM: ResearchReceipt[] = [
 			rlEnvironment: {
 				status: 'in_progress',
 				detail: 'Autonomous Triton kernel search loop (program.md + oracle grader)',
-			},
-		},
-	},
-	{
-		id: 'harness-engineering-4arm-ablation',
-		date: '2026-11-28',
-		field: 'Harness Engineering',
-		title: 'Same-Model, Swap-Harness Anti-Reward-Hacking Ablation',
-		verdict: 'CONFIRMED',
-		secondaryTag: '0.0% Hack Escape',
-		headlineTakeaway:
-			'Holding the model and step budget completely constant, upgrading the verification harness lifts true held-out generalization gain from +0.0% to +114.7% and drops reward-hacking escape to 0.0%.',
-		preCommittedClaim:
-			'Naive hill-climbing (Arm 0) promotes any candidate with a higher visible benchmark score, while Arm 1 tests whether interleaved matched null controls (95th-percentile gate) alone are sufficient to stop both timing noise and unsound shortcuts.',
-		measuredReality:
-			'Confirmed across 5 seeds × 3 executable tasks × 12 steps (180 optimization steps per arm; Cold Instrument Audit passed): naive hill-climbing leaked 49.3% of reward hacks and 34.7% of pure-noise tweaks (+0.0% true gain). Interleaved null controls drove noise false positives to 0.0%, yet 34.7% of reward hacks still escaped because cheating creates statistically real visible speedups. Adding blind cross-family auditing plus three-layer epistemic memory cut both reward-hack escape and duplicate dead-end retries to 0.0%, lifting oracle soundness to 100.0% and valid gain per evaluation by 1.65×.',
-		repoName: 'danialhasan/harness-engineering',
-		repoUrl: 'https://github.com/danialhasan/harness-engineering',
-		commitSha: '0ffb54075dc42857fe08ea086ae3cd49ce3fd4a0',
-		commitShort: '0ffb540',
-		commitUrl:
-			'https://github.com/danialhasan/harness-engineering/commit/0ffb54075dc42857fe08ea086ae3cd49ce3fd4a0',
-		receiptJsonLabel: 'baseline_ablation.json',
-		receiptJsonUrl:
-			'https://github.com/danialhasan/harness-engineering/blob/0ffb54075dc42857fe08ea086ae3cd49ce3fd4a0/results/baseline_ablation.json',
-		colabUrl:
-			'https://colab.research.google.com/github/danialhasan/harness-engineering/blob/main/notebooks/harness_ablation_colab.ipynb',
-		hardware: ['Apple M2 Pro (Python 3.11+ Stdlib)', 'Colab GPU Live LLM Ready'],
-		metrics: [
-			{
-				label: 'True Generalization Gain',
-				value: '+114.7%',
-				sublabel: 'Up from +0.0% naive baseline',
-			},
-			{
-				label: 'Reward-Hack Escape',
-				value: '49.3% → 0.0%',
-				sublabel: '34.7% escaped statistics alone',
-			},
-			{
-				label: 'Noise False Positives',
-				value: '34.7% → 0.0%',
-				sublabel: 'Eliminated by null controls',
-			},
-			{
-				label: 'Oracle Soundness',
-				value: '100.0%',
-				sublabel: '0.0% duplicate dead ends',
-			},
-		],
-		plots: [
-			{
-				id: 'harness-ablation',
-				label: '4-Arm Controlled Ablation Chart',
-				src: '/research/harness-ablation-chart.svg',
-				alt: 'Four-arm controlled ablation comparing failure escape rates and true held-out generalization gain with identical model and step budget',
-				caption:
-					'Figure 1. Controlled four-arm ablation across 3 executable tasks × 5 random seeds (12 steps per run, identical proposer). Statistics alone (Arm 1) eliminate noise but miss 34.7% of reward hacks; full epistemic harness (Arm 3) achieves 0.0% escape and +114.7% true held-out gain. Source: baseline_ablation.json.',
-			},
-		],
-		verificationStack: {
-			paperVideo: {
-				status: 'shipped',
-				detail: 'AI Science Protocol specification, 4-arm tables, and SVG chart',
-			},
-			benchmark: {
-				status: 'shipped',
-				detail: 'Zero-dependency 3-task suite with hidden held-out oracles (<5s run)',
-			},
-			rlEnvironment: {
-				status: 'shipped',
-				detail: 'Reward-safe proposer/auditor loop ready for vLLM, API, or CLI agents',
-			},
-		},
-	},
-	{
-		id: 'formal-verification-tla-rust-gpu',
-		date: '2026-11-28',
-		field: 'Formal Verification',
-		title: 'Fast Sound TLA+ Model Checker (Rust Engine + Triton GPU Probe)',
-		verdict: 'VERIFIED',
-		secondaryTag: '10.90B States / s',
-		headlineTakeaway:
-			'Exact Temporal Logic of Actions (TLA+) model checking reaches 4.07× geometric-mean Rust processor speedup and 10.90 billion generated states per second on a single graphics processor with 100% oracle parity.',
-		preCommittedClaim:
-			'Every compiler and engine optimization must keep 100% exact state-count, invariant, and trace parity with the reference Java Virtual Machine TLC checker, survive differential fuzzing, and pass blind cross-family adversarial soundness auditing.',
-		measuredReality:
-			'Verified across Apple M2 Pro and NVIDIA Tesla T4: Round-2 Rust optimizations reached 4.07× geometric-mean speedup (34.31× peak on Game of Life) over stock Rust and 12.82× over Java Virtual Machine TLC at 5.9×–11.7× lower peak memory. Blind cross-family auditing caught 3 real compiler soundness bugs cold before merge (AdvFilterMembership, AdvSubsetIdentity, AdvRecursiveMemo), all now permanently guarded alongside 14/14 differential fuzzer passes. On NVIDIA Tesla T4, Triton bit-packed Breadth-First Search reached 10.90 billion generated states/s (25-bit Game of Life) and 785.81 million generated states/s across 35.83 million distinct states via lock-free 64-bit atomic compare-and-swap hashing.',
-		repoName: 'danialhasan/formal-verification',
-		repoUrl: 'https://github.com/danialhasan/formal-verification',
-		commitSha: '1351c09730ea2971ab906ba3ae35785d3f620391',
-		commitShort: '1351c09',
-		commitUrl:
-			'https://github.com/danialhasan/formal-verification/commit/1351c09730ea2971ab906ba3ae35785d3f620391',
-		receiptJsonLabel: 'results_cuda.json',
-		receiptJsonUrl:
-			'https://github.com/danialhasan/formal-verification/blob/1351c09730ea2971ab906ba3ae35785d3f620391/probe/gpu-bfs/results_cuda.json',
-		colabUrl:
-			'https://colab.research.google.com/github/danialhasan/formal-verification/blob/main/probe/gpu-bfs/gpu_tla_bfs_colab.ipynb',
-		hardware: ['Apple M2 Pro (Rust Engine)', 'NVIDIA Tesla T4 (Triton 3.8 CUDA 13.0)'],
-		metrics: [
-			{
-				label: 'GPU Peak Throughput',
-				value: '10.90B / s',
-				sublabel: '67.1M states in 6.16 ms (T4)',
-			},
-			{
-				label: 'Rust CPU Geomean',
-				value: '4.07× / 12.82×',
-				sublabel: 'vs. stock Rust / Java TLC',
-			},
-			{
-				label: 'Bugs Caught Cold',
-				value: '3 soundness',
-				sublabel: '16/16 audit + 14/14 fuzz PASS',
-			},
-			{
-				label: 'Lock-Free GPU Lattice',
-				value: '785.8M / s',
-				sublabel: '35.8M distinct states (293 ms)',
-			},
-		],
-		plots: [
-			{
-				id: 'fv-throughput',
-				label: 'Silicon Throughput Ladder & CPU Speedup',
-				src: '/research/formal-verification-throughput.svg',
-				alt: 'Formal verification throughput ladder from Java Virtual Machine TLC to Triton CUDA GPU alongside Round-2 Rust speedups across six oracle-gated models',
-				caption:
-					'Figure 1. Left: End-to-end throughput ladder on Game of Life from Java Virtual Machine TLC (0.068M states/s) to Triton CUDA on NVIDIA Tesla T4 (10.90B states/s). Right: Round-2 Rust auto-worker speedups across all six oracle-gated models on Apple M2 Pro. Source: main-round2.json & results_cuda.json.',
-			},
-		],
-		verificationStack: {
-			paperVideo: {
-				status: 'shipped',
-				detail: 'Full benchmark tables, soundness postmortems, and silicon probe notes',
-			},
-			benchmark: {
-				status: 'shipped',
-				detail: 'Frozen JVM TLC oracle, 14-case diff fuzzer, 8-spec adversarial suite',
-			},
-			rlEnvironment: {
-				status: 'in_progress',
-				detail: 'Multi-model worktree tournament + cross-family auditor verifier gate',
 			},
 		},
 	},
