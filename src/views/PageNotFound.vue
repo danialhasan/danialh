@@ -4,15 +4,12 @@ import { RouterLink } from 'vue-router';
 
 <template>
 	<section class="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
-		<p class="font-mono text-xs font-semibold uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]">
-			404 · Route Not Found
+		<p class="font-mono text-xs font-semibold text-[#64748b] dark:text-[#8b96a9]">
+			404
 		</p>
 		<h1 class="mt-3 text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9]">
-			This page does not exist.
+			Page not found.
 		</h1>
-		<p class="mt-3 text-sm text-[#475569] dark:text-[#94a3b8]">
-			Return home or inspect the live empirical receipts in the Open Research Lab.
-		</p>
 		<div class="mt-6 flex justify-center gap-3">
 			<RouterLink
 				to="/"

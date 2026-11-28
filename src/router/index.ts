@@ -22,7 +22,7 @@ const router = createRouter({
 			name: 'Home',
 			component: HomeView,
 			meta: {
-				title: 'Danial Hasan — Applied AI Engineering & Open Research Lab',
+				title: 'Danial Hasan | Applied AI engineering and Open Research Lab',
 			},
 		},
 		{
@@ -31,7 +31,7 @@ const router = createRouter({
 			name: 'ResearchLab',
 			component: ResearchLabView,
 			meta: {
-				title: 'Open Research Lab — Danial Hasan',
+				title: 'Open Research Lab | Danial Hasan',
 			},
 		},
 		{
@@ -40,7 +40,7 @@ const router = createRouter({
 			name: 'Writing',
 			component: () => import('@/views/WritingView.vue'),
 			meta: {
-				title: 'Writing — Danial Hasan',
+				title: 'Writing | Danial Hasan',
 			},
 		},
 		{
@@ -49,7 +49,7 @@ const router = createRouter({
 			name: 'Speaking',
 			component: () => import('@/views/SpeakingView.vue'),
 			meta: {
-				title: 'Speaking — Danial Hasan',
+				title: 'Speaking | Danial Hasan',
 			},
 		},
 		{
@@ -58,7 +58,7 @@ const router = createRouter({
 			name: 'Work',
 			component: () => import('@/views/WorkView.vue'),
 			meta: {
-				title: 'Work with me — Danial Hasan',
+				title: 'Work with me | Danial Hasan',
 			},
 		},
 		{
@@ -67,7 +67,7 @@ const router = createRouter({
 			name: 'About',
 			component: () => import('@/views/AboutView.vue'),
 			meta: {
-				title: 'About — Danial Hasan',
+				title: 'About | Danial Hasan',
 			},
 		},
 		{
@@ -75,7 +75,7 @@ const router = createRouter({
 			name: 'NotFound',
 			component: () => import('@/views/PageNotFound.vue'),
 			meta: {
-				title: 'Page Not Found — Danial Hasan',
+				title: 'Page not found | Danial Hasan',
 			},
 		},
 	],

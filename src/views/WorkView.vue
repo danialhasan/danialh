@@ -6,7 +6,7 @@ const helpAreas = [
 	{
 		num: 'A',
 		title: 'AI platform strategy',
-		body: 'Turn scattered tool licenses, experiments, and prompts into one coherent engineering delivery system teams actually use.',
+		body: 'Turn scattered tool licenses, experiments, and prompts into one engineering delivery system teams use.',
 	},
 	{
 		num: 'B',
@@ -16,35 +16,35 @@ const helpAreas = [
 	{
 		num: 'C',
 		title: 'Evaluation and verification evidence',
-		body: 'Build executable test harnesses and review receipts for your codebase so engineering leaders see verifiable proof before release.',
+		body: 'Build executable test harnesses and review receipts so engineering leaders see verifiable proof before release.',
 	},
 	{
 		num: 'D',
 		title: 'Delivery workflow design',
-		body: 'Design the exact handoffs for requirements, human decisions, automated verification gates, and production approval.',
+		body: 'Design the exact handoffs for requirements, human decisions, automated verification gates, and release approval.',
 	},
 ];
 
 const principles = [
 	{
 		num: '01',
-		title: 'I do the hands-on engineering work',
+		title: 'Hands-on engineering',
 		body: 'I read the code, write the harness configuration, build the evaluations, and help ship the first real software change.',
 	},
 	{
 		num: '02',
-		title: 'Works across your existing tools',
+		title: 'Works across your tools',
 		body: 'Whether your team uses Codex, Claude Code, Cursor, Copilot, or Windsurf, context and verification methods outlast any single tool.',
 	},
 	{
 		num: '03',
-		title: 'Methods tested in Squad and OpenResearch',
-		body: 'Every workflow is battle-tested first in Squad at Remedys.ai and across public empirical research tracks.',
+		title: 'Tested in Squad and OpenResearch',
+		body: 'Every workflow runs first in Squad at Remedys.ai and across public empirical research tracks.',
 	},
 	{
 		num: '04',
 		title: 'Your team owns the system',
-		body: 'After the initial rollout, your engineers own the configuration, evaluation suite, and review cadence with zero dependency on me.',
+		body: 'After rollout, your engineers own the configuration, evaluation suite, and review cadence with no dependency on me.',
 	},
 ];
 </script>
@@ -53,18 +53,13 @@ const principles = [
 	<div>
 		<section class="topo-backdrop border-b border-[#e2e5ea] dark:border-[#242936]">
 			<div class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-				<p
-					class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1e3a5f] dark:text-[#93c5fd]"
-				>
-					Advisory &amp; Hands-On Engineering
-				</p>
 				<h1
-					class="mt-3 text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
+					class="text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
 				>
 					I build the delivery system around your AI tools.
 				</h1>
 				<p class="mt-4 text-base leading-relaxed text-[#475569] dark:text-[#94a3b8]">
-					I work with a small number of engineering teams each year. These teams already have AI coding tools—they need better context, evaluations, verification harnesses, and review evidence.
+					I work with a small number of engineering teams each year. These teams already have AI coding tools and need better context, evaluations, verification harnesses, and review evidence.
 				</p>
 			</div>
 		</section>

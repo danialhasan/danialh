@@ -15,7 +15,7 @@ const statusLabel = (status: StackLayerStatus) => {
 		case 'shipped':
 			return 'Shipped';
 		case 'in_progress':
-			return 'In Progress';
+			return 'In progress';
 		case 'queued':
 			return 'Queued';
 	}
@@ -40,7 +40,7 @@ const statusStyle = (status: StackLayerStatus) => {
 			:class="statusStyle(stack.paperVideo.status)"
 			:title="stack.paperVideo.detail"
 		>
-			1 · Paper/Visual: {{ statusLabel(stack.paperVideo.status) }}
+			1 · Paper/visual: {{ statusLabel(stack.paperVideo.status) }}
 		</span>
 		<span
 			class="inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] font-medium ring-1 ring-inset"
@@ -54,7 +54,7 @@ const statusStyle = (status: StackLayerStatus) => {
 			:class="statusStyle(stack.rlEnvironment.status)"
 			:title="stack.rlEnvironment.detail"
 		>
-			3 · Reinforcement Learning Env: {{ statusLabel(stack.rlEnvironment.status) }}
+			3 · Reinforcement Learning: {{ statusLabel(stack.rlEnvironment.status) }}
 		</span>
 	</div>
 
@@ -64,9 +64,9 @@ const statusStyle = (status: StackLayerStatus) => {
 		>
 			<div class="flex items-center justify-between gap-2">
 				<span
-					class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569] dark:text-[#cbd5e1]"
+					class="font-mono text-[11px] font-semibold text-[#475569] dark:text-[#cbd5e1]"
 				>
-					L1 · Paper / Visual
+					L1 · Paper / visual
 				</span>
 				<span
 					class="rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ring-1 ring-inset"
@@ -85,7 +85,7 @@ const statusStyle = (status: StackLayerStatus) => {
 		>
 			<div class="flex items-center justify-between gap-2">
 				<span
-					class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569] dark:text-[#cbd5e1]"
+					class="font-mono text-[11px] font-semibold text-[#475569] dark:text-[#cbd5e1]"
 				>
 					L2 · Benchmark
 				</span>
@@ -106,7 +106,7 @@ const statusStyle = (status: StackLayerStatus) => {
 		>
 			<div class="flex items-center justify-between gap-2">
 				<span
-					class="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#475569] dark:text-[#cbd5e1]"
+					class="font-mono text-[11px] font-semibold text-[#475569] dark:text-[#cbd5e1]"
 				>
 					L3 · Reinforcement Learning
 				</span>

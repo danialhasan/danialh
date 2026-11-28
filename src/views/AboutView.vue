@@ -7,13 +7,8 @@ import { PROFILE } from '@/data/profile';
 	<div>
 		<section class="topo-backdrop border-b border-[#e2e5ea] dark:border-[#242936]">
 			<div class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-				<p
-					class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1e3a5f] dark:text-[#93c5fd]"
-				>
-					About · Toronto
-				</p>
 				<h1
-					class="mt-3 text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
+					class="text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
 				>
 					I show results, not slides.
 				</h1>
@@ -48,7 +43,7 @@ import { PROFILE } from '@/data/profile';
 						>
 							Remedys.ai
 						</a>
-						, an AI product studio. Our work starts with the real engineering or business workflow—finding the bottleneck, selecting the first measurable change, and building it end to end.
+						, an AI product studio. Our work starts with the real engineering or business workflow. We find the bottleneck, pick the first measurable change, and build it end to end.
 					</p>
 					<p>
 						At Remedys, I lead applied AI and engineering and build
@@ -90,7 +85,7 @@ import { PROFILE } from '@/data/profile';
 					class="editorial-card mt-5 p-6 text-sm leading-relaxed text-[#334155] dark:text-[#cbd5e1] sm:text-base"
 				>
 					<p>
-						I host workshops, hackathons, and community sessions about practical AI engineering. Every session works with real repositories, working code, and explicit verification methods.
+						I host workshops, hackathons, and community sessions on practical AI engineering. Every session works with real repositories, working code, and explicit verification checks.
 					</p>
 				</div>
 			</section>

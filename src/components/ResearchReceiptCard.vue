@@ -47,7 +47,6 @@ const activePlot = computed(
 					class="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 text-[11px] text-[#0f172a] ring-1 ring-inset ring-[#e2e5ea] hover:border-slate-400 hover:text-[#1d4ed8] dark:bg-[#13161d] dark:text-[#f1f5f9] dark:ring-[#2e3545] dark:hover:text-[#60a5fa]"
 					:title="`Verified git commit ${receipt.commitSha}`"
 				>
-					<span class="text-[#64748b] dark:text-[#8b96a9]">commit</span>
 					<span class="font-semibold">{{ receipt.commitShort }}</span>
 					<span aria-hidden="true">↗</span>
 				</a>
@@ -56,8 +55,8 @@ const activePlot = computed(
 
 		<div class="p-5 sm:p-7">
 			<!-- Title & Plain-English Takeaway -->
-			<div class="flex flex-col gap-3">
-				<p class="font-mono text-xs uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]">
+			<div class="flex flex-col gap-2.5">
+				<p class="font-mono text-xs text-[#64748b] dark:text-[#8b96a9]">
 					{{ receipt.title }}
 				</p>
 				<h2
@@ -67,12 +66,7 @@ const activePlot = computed(
 				</h2>
 
 				<!-- Hardware Chips -->
-				<div class="flex flex-wrap items-center gap-1.5 pt-1">
-					<span
-						class="mr-1 font-mono text-[11px] uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]"
-					>
-						Silicon:
-					</span>
+				<div class="flex flex-wrap items-center gap-1.5 pt-1" aria-label="Hardware">
 					<span
 						v-for="hw in receipt.hardware"
 						:key="hw"
@@ -91,7 +85,7 @@ const activePlot = computed(
 					class="rounded-md border border-[#e2e5ea] bg-[#fafaf8] px-3.5 py-3 dark:border-[#242936] dark:bg-[#181c25]"
 				>
 					<p
-						class="font-mono text-[10px] font-medium uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]"
+						class="font-mono text-[11px] font-medium text-[#64748b] dark:text-[#8b96a9]"
 					>
 						{{ metric.label }}
 					</p>
@@ -106,15 +100,15 @@ const activePlot = computed(
 				</div>
 			</div>
 
-			<!-- Pre-Committed Claim vs. Measured Reality -->
+			<!-- Pre-committed claim vs. Measured result -->
 			<div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
 				<div
 					class="rounded-md border border-[#e2e5ea] bg-[#fafaf8]/70 p-4 dark:border-[#242936] dark:bg-[#181c25]/70"
 				>
 					<p
-						class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]"
+						class="font-mono text-[11px] font-semibold text-[#64748b] dark:text-[#8b96a9]"
 					>
-						Pre-Committed Claim / Baseline Myth
+						Pre-committed claim
 					</p>
 					<p class="mt-2 text-sm leading-relaxed text-[#334155] dark:text-[#cbd5e1]">
 						{{ receipt.preCommittedClaim }}
@@ -125,9 +119,9 @@ const activePlot = computed(
 					class="rounded-md border border-slate-300/80 bg-white p-4 dark:border-[#333b4d] dark:bg-[#13161d]"
 				>
 					<p
-						class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1e3a5f] dark:text-[#93c5fd]"
+						class="font-mono text-[11px] font-semibold text-[#1e3a5f] dark:text-[#93c5fd]"
 					>
-						Measured Reality on Real Silicon
+						Measured result
 					</p>
 					<p class="mt-2 text-sm leading-relaxed text-[#0f172a] dark:text-[#f1f5f9]">
 						{{ receipt.measuredReality }}
@@ -135,7 +129,7 @@ const activePlot = computed(
 				</div>
 			</div>
 
-			<!-- Embedded Publication SVG Figure (always crisp white plot canvas in both themes) -->
+			<!-- Embedded Publication SVG Figure -->
 			<div v-if="activePlot" class="mt-6">
 				<div
 					v-if="receipt.plots.length > 1"
@@ -180,17 +174,12 @@ const activePlot = computed(
 				</figure>
 			</div>
 
-			<!-- 3-Layer Verification Stack Close-Out -->
-			<div class="mt-6">
-				<p
-					class="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]"
-				>
-					Three-Layer Verification Stack Status
-				</p>
+			<!-- Verification Stack -->
+			<div class="mt-6" aria-label="Three-layer verification stack">
 				<StackTracker :stack="receipt.verificationStack" />
 			</div>
 
-			<!-- Action Bar: 1-Click Colab, Repo, Raw JSON -->
+			<!-- Action Bar -->
 			<div
 				class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e5ea] pt-5 dark:border-[#242936]"
 			>
@@ -212,7 +201,7 @@ const activePlot = computed(
 							<circle cx="8.5" cy="12" r="4.5" />
 							<circle cx="15.5" cy="12" r="4.5" />
 						</svg>
-						<span>1-Click Open in Google Colab</span>
+						<span>Open in Google Colab</span>
 						<span aria-hidden="true">↗</span>
 					</a>
 
@@ -233,7 +222,7 @@ const activePlot = computed(
 					rel="noopener noreferrer"
 					class="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#1d4ed8] hover:underline dark:text-[#60a5fa]"
 				>
-					<span>Raw JSON: {{ receipt.receiptJsonLabel }}</span>
+					<span>JSON: {{ receipt.receiptJsonLabel }}</span>
 					<span aria-hidden="true">↗</span>
 				</a>
 			</div>

@@ -5,17 +5,17 @@ const themes = [
 	{
 		num: 'A',
 		title: 'AI product engineering',
-		body: 'How autonomous coding agents change product delivery—focusing on explicit release goals, verifiable evidence, human decision boundaries, and measurable engineering outcomes.',
+		body: 'How autonomous coding agents change software delivery, focusing on release goals, verifiable evidence, human decision boundaries, and measured outcomes.',
 	},
 	{
 		num: 'B',
 		title: 'Context engineering',
-		body: 'How to give agents structured, bounded access to product specifications, codebases, Model Context Protocol (MCP) tools, and workflow state without polluting context windows.',
+		body: 'How to give agents structured, bounded access to product specs, repositories, Model Context Protocol (MCP) tools, and workflow state without polluting context.',
 	},
 	{
 		num: 'C',
-		title: 'Evaluations, harnesses, and empirical evidence',
-		body: 'How to define pre-committed success criteria, interleave matched null controls, run blind adversarial audits, and record reproducible machine-readout receipts.',
+		title: 'Evaluations, harnesses, and evidence',
+		body: 'How to set pre-committed kill switches, interleave matched null controls, run blind adversarial audits, and publish machine-readout receipts.',
 	},
 ];
 </script>
@@ -24,18 +24,13 @@ const themes = [
 	<div>
 		<section class="topo-backdrop border-b border-[#e2e5ea] dark:border-[#242936]">
 			<div class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-				<p
-					class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1e3a5f] dark:text-[#93c5fd]"
-				>
-					Writing &amp; Field Notes
-				</p>
 				<h1
-					class="mt-3 text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
+					class="text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
 				>
-					Notes about practical AI product engineering.
+					Notes on practical AI product engineering.
 				</h1>
 				<p class="mt-4 text-base leading-relaxed text-[#475569] dark:text-[#94a3b8]">
-					I write about how engineering teams use AI in production—covering context, evaluations, verification harnesses, human review, and clear product language.
+					I write about how engineering teams run AI in production, covering context, evaluations, verification harnesses, human review, and clear product terms.
 				</p>
 			</div>
 		</section>
@@ -88,10 +83,10 @@ const themes = [
 					class="editorial-card mt-5 space-y-4 p-6 text-sm leading-relaxed text-[#334155] dark:text-[#cbd5e1] sm:text-base"
 				>
 					<p>
-						I learn fastest when a workflow fails, a benchmark leaks reward hacks, or a review record does not actually prove the claimed result.
+						I learn fastest when a workflow breaks, a benchmark leaks reward hacks, or a review record fails to prove the claimed result.
 					</p>
 					<p>
-						Alongside these essays, my live empirical notes and raw machine-readout receipts are published directly in the
+						Live empirical notes and raw machine-readout receipts live in the
 						<RouterLink
 							to="/research"
 							class="font-medium text-[#1d4ed8] hover:underline dark:text-[#60a5fa]"

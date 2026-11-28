@@ -61,7 +61,7 @@ const statusText = (status: StackLayerStatus) => {
 		case 'shipped':
 			return 'Shipped';
 		case 'in_progress':
-			return 'In Progress';
+			return 'In progress';
 		case 'queued':
 			return 'Queued';
 	}
@@ -81,108 +81,80 @@ const jumpToReceipt = (field: ResearchField, id: string) => {
 
 <template>
 	<div>
-		<!-- Lab Header with Subtle Topographic Texture -->
+		<!-- Header -->
 		<section class="topo-backdrop border-b border-[#e2e5ea] dark:border-[#242936]">
-			<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-				<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-					<div class="max-w-3xl">
-						<p
-							class="inline-flex items-center gap-2 rounded-full border border-[#e2e5ea] bg-white px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#1e3a5f] dark:border-[#242936] dark:bg-[#13161d] dark:text-[#93c5fd]"
-						>
-							<span class="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
-							Open Research Lab · AI Science Protocol
-						</p>
-						<h1
-							class="mt-4 text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
-						>
-							Live Open Research Stream
-						</h1>
-						<p class="mt-3 text-base leading-relaxed text-[#475569] dark:text-[#94a3b8]">
-							Every entry below ran live on real silicon under pre-committed kill switches, interleaved null controls, and frozen ground-truth oracles. Each receipt links directly to its exact GitHub commit hash, raw machine-readout JSON file, and 1-click Google Colab reproduction notebook.
-						</p>
-					</div>
-
-					<div
-						class="shrink-0 rounded-md border border-[#e2e5ea] bg-white px-4 py-3 font-mono text-xs text-[#475569] dark:border-[#242936] dark:bg-[#13161d] dark:text-[#94a3b8]"
-					>
-						<p class="text-[10px] uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]">
-							Append-Only Data Schema
-						</p>
-						<p class="mt-1 font-medium text-[#0f172a] dark:text-[#f1f5f9]">
-							src/data/research-stream.ts
-						</p>
-					</div>
-				</div>
+			<div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+				<h1
+					class="text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
+				>
+					Open Research Lab
+				</h1>
 
 				<!-- Aggregate Telemetry Strip -->
-				<div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+				<div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
 					<div class="editorial-card px-4 py-3">
-						<p class="font-mono text-[10px] uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]">
-							Verified Receipts
+						<p class="font-mono text-[11px] text-[#64748b] dark:text-[#8b96a9]">
+							Verified receipts
 						</p>
 						<p class="tabular-nums mt-1 font-mono text-xl font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
 							{{ RESEARCH_STREAM.length }}
 						</p>
-						<p class="text-[11px] text-[#475569] dark:text-[#94a3b8]">Across 4 public repos</p>
+						<p class="text-[11px] text-[#475569] dark:text-[#94a3b8]">4 public repos</p>
 					</div>
 					<div class="editorial-card px-4 py-3">
-						<p class="font-mono text-[10px] uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]">
-							Myths Falsified
+						<p class="font-mono text-[11px] text-[#64748b] dark:text-[#8b96a9]">
+							Myths falsified
 						</p>
 						<p class="tabular-nums mt-1 font-mono text-xl font-semibold text-red-700 dark:text-red-400">
 							{{ RESEARCH_STREAM.filter((r) => r.verdict === 'FALSIFIED').length }}
 						</p>
-						<p class="text-[11px] text-[#475569] dark:text-[#94a3b8]">Pre-committed kill switches</p>
+						<p class="text-[11px] text-[#475569] dark:text-[#94a3b8]">Pre-committed gates</p>
 					</div>
 					<div class="editorial-card px-4 py-3">
-						<p class="font-mono text-[10px] uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]">
-							Silicon Coverage
+						<p class="font-mono text-[11px] text-[#64748b] dark:text-[#8b96a9]">
+							Hardware
 						</p>
 						<p class="mt-1 font-mono text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
 							M2 Pro · A100 · L4 · T4
 						</p>
-						<p class="mt-1 text-[11px] text-[#475569] dark:text-[#94a3b8]">Zero toy mocks</p>
 					</div>
 					<div class="editorial-card px-4 py-3">
-						<p class="font-mono text-[10px] uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]">
-							3-Layer Verification Stack
+						<p class="font-mono text-[11px] text-[#64748b] dark:text-[#8b96a9]">
+							Verification stack
 						</p>
 						<p
 							class="tabular-nums mt-1 font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-400"
 						>
 							{{ shippedStackCount }} / {{ totalStackCount }}
 						</p>
-						<p class="text-[11px] text-[#475569] dark:text-[#94a3b8]">Layers shipped across tracks</p>
+						<p class="text-[11px] text-[#475569] dark:text-[#94a3b8]">Layers shipped</p>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- Three-Layer Verification Stack Overview Matrix -->
+		<!-- Three-Layer Verification Stack Table -->
 		<section class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
 			<div class="editorial-card overflow-hidden">
 				<div
-					class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e5ea] bg-[#fafaf8] px-5 py-3 dark:border-[#242936] dark:bg-[#181c25]"
+					class="border-b border-[#e2e5ea] bg-[#fafaf8] px-5 py-3 dark:border-[#242936] dark:bg-[#181c25]"
 				>
-					<h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1e3a5f] dark:text-[#93c5fd]">
-						Three-Layer Verification Stack Tracker
+					<h2 class="font-mono text-xs font-semibold text-[#1e3a5f] dark:text-[#93c5fd]">
+						Three-layer verification stack
 					</h2>
-					<span class="tabular-nums font-mono text-[11px] text-[#64748b] dark:text-[#8b96a9]">
-						{{ shippedStackCount }}/{{ totalStackCount }} layers shipped
-					</span>
 				</div>
 				<div class="overflow-x-auto">
 					<table class="min-w-full divide-y divide-[#e2e5ea] text-left text-xs dark:divide-[#242936]">
 						<thead
-							class="bg-white font-mono text-[10.5px] uppercase tracking-wider text-[#64748b] dark:bg-[#13161d] dark:text-[#8b96a9]"
+							class="bg-white font-mono text-[11px] text-[#64748b] dark:bg-[#13161d] dark:text-[#8b96a9]"
 						>
 							<tr>
-								<th class="px-5 py-2.5 font-medium">Research Experiment</th>
+								<th class="px-5 py-2.5 font-medium">Experiment</th>
 								<th class="px-4 py-2.5 font-medium">Commit</th>
-								<th class="px-4 py-2.5 font-medium">L1 · Paper / Visual</th>
-								<th class="px-4 py-2.5 font-medium">L2 · Executable Benchmark</th>
+								<th class="px-4 py-2.5 font-medium">Paper / visual</th>
+								<th class="px-4 py-2.5 font-medium">Benchmark</th>
 								<th class="px-4 py-2.5 font-medium">
-									L3 · Reinforcement Learning Environment
+									Reinforcement Learning environment
 								</th>
 							</tr>
 						</thead>
@@ -240,14 +212,13 @@ const jumpToReceipt = (field: ResearchField, id: string) => {
 		<!-- Interactive Filter Bar -->
 		<section class="mx-auto max-w-6xl px-5 pt-8 sm:px-8">
 			<div class="editorial-card overflow-hidden">
-				<!-- Row 1: Field Filter Pills -->
 				<div
 					class="flex flex-wrap items-center gap-1.5 px-4 py-3"
 					role="group"
 					aria-label="Filter by research field"
 				>
 					<span
-						class="mr-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]"
+						class="mr-1.5 font-mono text-[11px] font-medium text-[#64748b] dark:text-[#8b96a9]"
 					>
 						Field
 					</span>
@@ -277,13 +248,12 @@ const jumpToReceipt = (field: ResearchField, id: string) => {
 					</button>
 				</div>
 
-				<!-- Row 2: Verdict Filter Pills + Active Count -->
 				<div
 					class="flex flex-wrap items-center justify-between gap-3 border-t border-[#e2e5ea] bg-[#fafaf8]/70 px-4 py-2.5 dark:border-[#242936] dark:bg-[#181c25]/70"
 				>
 					<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by verdict">
 						<span
-							class="mr-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#64748b] dark:text-[#8b96a9]"
+							class="mr-1.5 font-mono text-[11px] font-medium text-[#64748b] dark:text-[#8b96a9]"
 						>
 							Verdict
 						</span>
@@ -304,12 +274,11 @@ const jumpToReceipt = (field: ResearchField, id: string) => {
 					</div>
 
 					<p class="tabular-nums font-mono text-[11px] text-[#64748b] dark:text-[#8b96a9]">
-						Showing {{ filteredReceipts.length }} of {{ RESEARCH_STREAM.length }} verified receipts
+						{{ filteredReceipts.length }} of {{ RESEARCH_STREAM.length }}
 					</p>
 				</div>
 			</div>
 
-			<!-- Live Stream Cards -->
 			<div v-if="filteredReceipts.length > 0" class="mt-6 space-y-8">
 				<ResearchReceiptCard
 					v-for="receipt in filteredReceipts"

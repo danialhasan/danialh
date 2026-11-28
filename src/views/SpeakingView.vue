@@ -6,17 +6,17 @@ const topics = [
 	{
 		num: 'A',
 		title: 'How to use AI agents to improve software delivery',
-		body: 'Why adoption stalls after initial demos, which platform and harness pieces are missing, and how engineering leaders measure real throughput.',
+		body: 'Why adoption stalls after demos, which platform and harness pieces are missing, and how engineering leaders measure real throughput.',
 	},
 	{
 		num: 'B',
 		title: 'How context engineering improves agent work',
-		body: 'How internal knowledge, repository structure, Model Context Protocol (MCP) servers, and explicit task contracts create reliable delivery systems.',
+		body: 'How internal knowledge, repository layout, Model Context Protocol (MCP) servers, and explicit contracts build a reliable delivery system.',
 	},
 	{
 		num: 'C',
 		title: 'How to review and verify AI agent work',
-		body: 'Using acceptance criteria, interleaved controls, traces, screenshots, and blind adversarial review so engineers verify work without repeating it.',
+		body: 'Using acceptance criteria, interleaved controls, traces, screenshots, and blind adversarial audits so engineers verify work without redoing it.',
 	},
 ];
 
@@ -24,17 +24,17 @@ const formats = [
 	{
 		num: '01',
 		title: 'Conference or community talk',
-		body: 'Practical technical talk giving engineering audiences a concrete mental model for AI product engineering and harness verification.',
+		body: 'Technical talk giving engineering audiences a concrete model for AI product engineering and harness verification.',
 	},
 	{
 		num: '02',
 		title: 'Team working session',
-		body: 'Focused session with engineering leaders and product teams to diagnose where AI adoption is blocked and design the concrete fix.',
+		body: 'Session with engineering leaders and product teams to find where AI adoption is stuck and design the fix.',
 	},
 	{
 		num: '03',
 		title: 'Hands-on workshop',
-		body: 'Participants design a real workflow, verification evidence requirement, or first agent-assisted software change in working code.',
+		body: 'Participants build a workflow, verification evidence requirement, or first agent-assisted change in working code.',
 	},
 ];
 </script>
@@ -43,18 +43,13 @@ const formats = [
 	<div>
 		<section class="topo-backdrop border-b border-[#e2e5ea] dark:border-[#242936]">
 			<div class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-				<p
-					class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1e3a5f] dark:text-[#93c5fd]"
-				>
-					Speaking &amp; Workshops
-				</p>
 				<h1
-					class="mt-3 text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
+					class="text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
 				>
 					Talks and working sessions on production AI delivery.
 				</h1>
 				<p class="mt-4 text-base leading-relaxed text-[#475569] dark:text-[#94a3b8]">
-					I help engineering teams, founders, and builder communities put AI agents to work reliably—explaining the verification and harness engineering behind the tools.
+					I help engineering teams, founders, and builder communities put AI agents to work in daily engineering, focusing on the context and verification work behind the tools.
 				</p>
 			</div>
 		</section>
@@ -68,7 +63,7 @@ const formats = [
 						01
 					</span>
 					<h2 class="text-xl font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
-						Useful topics
+						Topics
 					</h2>
 				</div>
 				<div class="editorial-card mt-5 divide-y divide-[#e2e5ea] dark:divide-[#242936]">

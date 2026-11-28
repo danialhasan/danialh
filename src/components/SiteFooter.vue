@@ -8,20 +8,11 @@ import { PROFILE } from '@/data/profile';
 		class="mt-20 border-t border-[#e2e5ea] bg-[#fafaf8] dark:border-[#242936] dark:bg-[#0b0d11]"
 	>
 		<div
-			class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between"
+			class="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-9 sm:px-8 md:flex-row md:items-center md:justify-between"
 		>
-			<div>
-				<p class="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
-					Danial Hasan
-					<span class="mx-2 font-normal text-slate-300 dark:text-[#333b4d]">/</span>
-					<span class="font-mono text-xs font-normal text-[#64748b] dark:text-[#8b96a9]">
-						Models are the engine. Verification is the science.
-					</span>
-				</p>
-				<p class="mt-1 font-mono text-xs text-[#64748b] dark:text-[#8b96a9]">
-					© 2026 Danial Hasan · {{ PROFILE.location }}
-				</p>
-			</div>
+			<p class="font-mono text-xs text-[#64748b] dark:text-[#8b96a9]">
+				© 2026 Danial Hasan · {{ PROFILE.location }}
+			</p>
 
 			<nav
 				class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#475569] dark:text-[#94a3b8]"
