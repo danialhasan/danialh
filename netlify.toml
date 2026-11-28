@@ -1,10 +1,10 @@
 # Global settings applied to the whole site.
 # This defines which directory Netlify should publish.
 [build]
-  publish = "dist" # or "build", depending on your build output directory
-  command = "npm run build" # Your build command
+  publish = "dist"
+  command = "npm run build"
 
-# Redirects and rewrite rules
+# SPA routing fallback so /research, /lab, /writing, /speaking, /work, /about resolve cleanly
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -18,5 +18,4 @@
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "no-referrer-when-downgrade"
-    Content-Security-Policy = "default-src https: 'self' 'unsafe-eval' 'unsafe-inline'; img-src 'self' https: data:;"
-
+    Content-Security-Policy = "default-src https: 'self' 'unsafe-eval' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https: data:;"

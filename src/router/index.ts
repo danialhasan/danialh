@@ -1,76 +1,90 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import Home from '../views/Home.vue';
-import { useAuthStore, useUserStore } from '../stores/index';
-import { storeToRefs } from 'pinia';
-import { UploadDocument, ListDocuments } from '../components';
+import HomeView from '@/views/HomeView.vue';
+import ResearchLabView from '@/views/ResearchLabView.vue';
 
 const router = createRouter({
 	history: createWebHistory(),
+	scrollBehavior(to, _from, savedPosition) {
+		if (savedPosition) {
+			return savedPosition;
+		}
+		if (to.hash) {
+			return {
+				el: to.hash,
+				behavior: 'smooth',
+			};
+		}
+		return { top: 0 };
+	},
 	routes: [
 		{
 			path: '/',
 			name: 'Home',
-			component: Home,
+			component: HomeView,
 			meta: {
-				title: 'ClearEstate Home',
+				title: 'Danial Hasan — Applied AI Engineering & Open Research Lab',
 			},
-			children: [
-				{
-					path: 'new',
-					component: UploadDocument,
-					meta: { title: 'Upload New Document' },
-				},
-				{
-					path: '/documents',
-					component: ListDocuments,
-					meta: { title: 'All Documents' },
-				},
-			],
 		},
 		{
-			path: '/login',
-			name: 'Login',
-			component: () => import('../views/Login.vue'),
+			path: '/research',
+			alias: ['/lab', '/research/'],
+			name: 'ResearchLab',
+			component: ResearchLabView,
 			meta: {
-				title: 'Login to ClearEstate',
+				title: 'Open Research Lab — Danial Hasan',
+			},
+		},
+		{
+			path: '/writing',
+			alias: ['/writing/'],
+			name: 'Writing',
+			component: () => import('@/views/WritingView.vue'),
+			meta: {
+				title: 'Writing — Danial Hasan',
+			},
+		},
+		{
+			path: '/speaking',
+			alias: ['/speaking/'],
+			name: 'Speaking',
+			component: () => import('@/views/SpeakingView.vue'),
+			meta: {
+				title: 'Speaking — Danial Hasan',
+			},
+		},
+		{
+			path: '/work',
+			alias: ['/work/'],
+			name: 'Work',
+			component: () => import('@/views/WorkView.vue'),
+			meta: {
+				title: 'Work with me — Danial Hasan',
+			},
+		},
+		{
+			path: '/about',
+			alias: ['/about/'],
+			name: 'About',
+			component: () => import('@/views/AboutView.vue'),
+			meta: {
+				title: 'About — Danial Hasan',
 			},
 		},
 		{
 			path: '/:pathMatch(.*)*',
-			name: 'not-found',
-			component: () => import('../views/PageNotFound.vue'),
+			name: 'NotFound',
+			component: () => import('@/views/PageNotFound.vue'),
 			meta: {
-				title: 'Page not found',
+				title: 'Page Not Found — Danial Hasan',
 			},
 		},
 	],
 });
 
-// Navigation Guards
-router.beforeEach(async (to, from) => {
-	const authStore = useAuthStore();
-	const userStore = useUserStore();
-
-	const authStoreState = storeToRefs(authStore);
-	const userStoreState = storeToRefs(userStore);
-
-	const userProfile = userStore.grabProfileFromCookie();
-	/**
-	 * Get profile data from cookie. If cookie exists, set user as authenticated.
-	 */
-	userStoreState.user.value = userProfile;
-	if (userProfile) {
-		authStoreState.userIsAuthenticated.value = true;
-	} else {
-		authStoreState.userIsAuthenticated.value = false;
-	}
-
-	const isAuthenticated = authStoreState.userIsAuthenticated.value;
-
-	// @ts-expect-error
-	document.title = to?.meta?.title ?? 'ClearEstate';
-	if (to.name !== 'Login' && !isAuthenticated) {
-		return { name: 'Login' };
+router.afterEach((to) => {
+	const pageTitle = to.meta?.title;
+	if (typeof pageTitle === 'string') {
+		document.title = pageTitle;
 	}
 });
 

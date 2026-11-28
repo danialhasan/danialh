@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Formal Verification Throughput Ladder and Round-2 Speedup">
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .title { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 11.5px; fill: #475569; }
+    .panel-title { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .axis-label { font-size: 10.5px; fill: #64748b; }
+    .row-label { font-size: 11px; font-weight: 500; fill: #1e293b; }
+    .val-label { font-size: 10.5px; font-weight: 600; fill: #0f172a; }
+    .note { font-size: 10px; fill: #475569; }
+  </style>
+  <rect x="0" y="0" width="1120" height="460" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="28" y="34" class="title">Temporal Logic of Actions (TLA+) Verification: Silicon Throughput Ladder &amp; CPU Speedup</text>
+  <text x="28" y="54" class="subtitle">100% Exact TLC Oracle Parity · Apple M2 Pro (Round-2 Rust main) + NVIDIA Tesla T4 (Triton 3.8 CUDA 13.0) · Source: main-round2.json &amp; results_cuda.json</text>
+
+  <!-- Left Panel: Log10 Throughput Ladder -->
+  <rect x="28" y="74" width="528" height="360" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="46" y="100" class="panel-title">A. Game of Life Throughput Ladder (Log10 Scale, States / s)</text>
+  <text x="46" y="117" class="note">JVM TLC -&gt; Rust Engine -&gt; CPU Bit-Packed Probe -&gt; Triton CUDA GPU</text>
+
+  <!-- Log10 gridlines: 10^4 (x=196) to 10^10.5 (x=532), 6.5 decades => 51.7px/decade -->
+  <line x1="196" y1="134" x2="196" y2="386" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="196" y="402" text-anchor="middle" class="axis-label mono">10k/s</text>
+  <line x1="248" y1="134" x2="248" y2="386" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="248" y="402" text-anchor="middle" class="axis-label mono">100k/s</text>
+  <line x1="299" y1="134" x2="299" y2="386" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="299" y="402" text-anchor="middle" class="axis-label mono">1M/s</text>
+  <line x1="351" y1="134" x2="351" y2="386" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="351" y="402" text-anchor="middle" class="axis-label mono">10M/s</text>
+  <line x1="403" y1="134" x2="403" y2="386" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="403" y="402" text-anchor="middle" class="axis-label mono">100M/s</text>
+  <line x1="454" y1="134" x2="454" y2="386" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="454" y="402" text-anchor="middle" class="axis-label mono">1B/s</text>
+  <line x1="506" y1="134" x2="506" y2="386" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="506" y="402" text-anchor="middle" class="axis-label mono">10B/s</text>
+
+  <!-- Row 1: Stock Rust 0.4.1 (20,000/s => log10=4.30 => w=15.5) -->
+  <text x="188" y="159" text-anchor="end" class="row-label">Stock Rust 0.4.1 (N=4)</text>
+  <rect x="196" y="143" width="16" height="22" rx="3" fill="#94a3b8"/>
+  <text x="219" y="158" class="val-label mono">0.020M/s (6,562 ms)</text>
+
+  <!-- Row 2: JVM TLC auto (68,000/s => log10=4.83 => w=43) -->
+  <text x="188" y="200" text-anchor="end" class="row-label">JVM TLC auto (N=4)</text>
+  <rect x="196" y="184" width="43" height="22" rx="3" fill="#64748b"/>
+  <text x="246" y="199" class="val-label mono">0.068M/s (1,914 ms)</text>
+
+  <!-- Row 3: Round-2 Rust main (685,000/s => log10=5.84 => w=95) -->
+  <text x="188" y="241" text-anchor="end" class="row-label">Round-2 Rust main (N=4)</text>
+  <rect x="196" y="225" width="95" height="22" rx="3" fill="#0284c7"/>
+  <text x="298" y="240" class="val-label mono">0.685M/s (191 ms · 34.3×)</text>
+
+  <!-- Row 4: CPU Bit-Packed Probe (9.55M/s => log10=6.98 => w=154) -->
+  <text x="188" y="282" text-anchor="end" class="row-label">CPU Bit-Pack Probe (N=4)</text>
+  <rect x="196" y="266" width="154" height="22" rx="3" fill="#2563eb"/>
+  <text x="357" y="281" class="val-label mono">9.55M/s (13.7 ms · 478×)</text>
+
+  <!-- Row 5: Triton CUDA T4 16-bit (1.995B/s => log10=9.30 => w=274) -->
+  <text x="188" y="323" text-anchor="end" class="row-label">Triton GPU T4 (N=4)</text>
+  <rect x="196" y="307" width="274" height="22" rx="3" fill="#059669"/>
+  <text x="462" y="322" text-anchor="end" class="val-label mono" fill="#ffffff">2.00B/s (0.066 ms · 99,900×)</text>
+
+  <!-- Row 6: Triton CUDA T4 25-bit (10.90B/s => log10=10.04 => w=312) -->
+  <text x="188" y="364" text-anchor="end" class="row-label">Triton GPU T4 (N=5)</text>
+  <rect x="196" y="348" width="312" height="22" rx="3" fill="#047857"/>
+  <text x="500" y="363" text-anchor="end" class="val-label mono" fill="#ffffff">10.90B/s (6.16 ms · 67.1M states)</text>
+
+  <line x1="196" y1="134" x2="196" y2="386" stroke="#334155" stroke-width="1.2"/>
+  <text x="46" y="422" class="note">General 64-bit atomic-CAS GPU BFS (12⁷ lattice, 35.8M distinct states): 785.8M generated states/s (292.6 ms)</text>
+
+  <!-- Right Panel: Round-2 CPU Speedup Across All 6 Models -->
+  <rect x="572" y="74" width="520" height="360" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="590" y="100" class="panel-title">B. Round-2 Rust Speedup vs. Stock 0.4.1 (M2 Pro, auto workers)</text>
+  <text x="590" y="117" class="note">4.07× geometric mean vs. stock Rust · 12.82× vs. JVM TLC · 16/16 Adversarial Audit PASS</text>
+
+  <!-- Axis baseline y=366, max height 210px using sqrt/capped visual scale with clear labels -->
+  <line x1="612" y1="366" x2="1072" y2="366" stroke="#334155" stroke-width="1.2"/>
+  <line x1="612" y1="316" x2="1072" y2="316" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="605" y="320" text-anchor="end" class="axis-label mono">5×</text>
+  <line x1="612" y1="266" x2="1072" y2="266" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="605" y="270" text-anchor="end" class="axis-label mono">10×</text>
+  <line x1="612" y1="216" x2="1072" y2="216" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="605" y="220" text-anchor="end" class="axis-label mono">20×</text>
+  <line x1="612" y1="156" x2="1072" y2="156" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="605" y="160" text-anchor="end" class="axis-label mono">35×</text>
+
+  <!-- 6 bars evenly spaced from x=632 -->
+  <!-- GameOfLife: 34.31x -> h=206 (y=160) -->
+  <rect x="632" y="160" width="46" height="206" rx="3" fill="#047857"/>
+  <text x="655" y="152" text-anchor="middle" class="val-label mono">34.3×</text>
+  <text x="655" y="384" text-anchor="middle" class="axis-label">GameOfLife</text>
+  <text x="655" y="397" text-anchor="middle" class="axis-label mono">191 ms</text>
+
+  <!-- Store (bug gate): 8.04x -> h=80 (y=286) -->
+  <rect x="706" y="286" width="46" height="80" rx="3" fill="#1d4ed8"/>
+  <text x="729" y="278" text-anchor="middle" class="val-label mono">8.04×</text>
+  <text x="729" y="384" text-anchor="middle" class="axis-label">Store (bug)</text>
+  <text x="729" y="397" text-anchor="middle" class="axis-label mono">4.4 ms</text>
+
+  <!-- Queue: 4.16x -> h=48 (y=318) -->
+  <rect x="780" y="318" width="46" height="48" rx="3" fill="#0284c7"/>
+  <text x="803" y="310" text-anchor="middle" class="val-label mono">4.16×</text>
+  <text x="803" y="384" text-anchor="middle" class="axis-label">Queue</text>
+  <text x="803" y="397" text-anchor="middle" class="axis-label mono">17.8 ms</text>
+
+  <!-- Pipeline36: 2.80x -> h=36 (y=330) -->
+  <rect x="854" y="330" width="46" height="36" rx="3" fill="#0284c7"/>
+  <text x="877" y="322" text-anchor="middle" class="val-label mono">2.80×</text>
+  <text x="877" y="384" text-anchor="middle" class="axis-label">Pipeline36</text>
+  <text x="877" y="397" text-anchor="middle" class="axis-label mono">29.6 ms</text>
+
+  <!-- Philosophers: 2.04x -> h=28 (y=338) -->
+  <rect x="928" y="338" width="46" height="28" rx="3" fill="#0284c7"/>
+  <text x="951" y="330" text-anchor="middle" class="val-label mono">2.04×</text>
+  <text x="951" y="384" text-anchor="middle" class="axis-label">Philosoph.</text>
+  <text x="951" y="397" text-anchor="middle" class="axis-label mono">87.0 ms</text>
+
+  <!-- Commit: 1.37x -> h=20 (y=346) -->
+  <rect x="1002" y="346" width="46" height="20" rx="3" fill="#0284c7"/>
+  <text x="1025" y="338" text-anchor="middle" class="val-label mono">1.37×</text>
+  <text x="1025" y="384" text-anchor="middle" class="axis-label">Commit</text>
+  <text x="1025" y="397" text-anchor="middle" class="axis-label mono">343.7 ms</text>
+
+  <!-- Callout Box inside Panel B -->
+  <rect x="752" y="144" width="316" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="766" y="166" class="val-label">Blind Cross-Family Audit Findings Caught Cold:</text>
+  <text x="766" y="185" class="note mono">• AdvFilterMembership (SetK::Filter rewrite)</text>
+  <text x="766" y="201" class="note mono">• AdvSubsetIdentity   (lazy ptr_eq shortcut)</text>
+  <text x="766" y="217" class="note mono">• AdvRecursiveMemo    (cyclic def_level poison)</text>
+
+  <text x="590" y="422" class="note">Differential Parity Fuzzer: 14/14 PASS (0 mismatches vs JVM TLC) · Peak memory 5.9×–11.7× lower than JVM</text>
+</svg>

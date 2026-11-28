@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Gated DeltaNet Triton Kernel Speedup and State Quantization Pareto">
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .title { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 11.5px; fill: #475569; }
+    .panel-title { font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .axis-label { font-size: 10.5px; fill: #64748b; }
+    .val-label { font-size: 9.8px; font-weight: 600; fill: #0f172a; }
+    .legend { font-size: 10.5px; fill: #334155; }
+    .note { font-size: 10px; fill: #475569; }
+  </style>
+  <rect x="0" y="0" width="1120" height="460" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="28" y="34" class="title">Gated DeltaNet Triton Kernels: Speculative Rollback Speedup &amp; State Quantization Pareto</text>
+  <text x="28" y="54" class="subtitle">Live NVIDIA L4 (SM89, 22 GB VRAM, PyTorch 2.14.1+cu130, Triton 3.8.0) · 6/6 Numerical Oracle Gates Passed · Source: cuda_bench_summary.json</text>
+
+  <!-- Left Panel: Speculative Speedup vs Snapshot Copy -->
+  <rect x="28" y="74" width="538" height="360" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="46" y="100" class="panel-title">A. SRAM-Resident Speculative Speedup vs. Snapshot Copy (BF16)</text>
+
+  <!-- Legend -->
+  <rect x="46" y="112" width="11" height="11" rx="2" fill="#93c5fd"/>
+  <text x="62" y="121" class="legend">K=4 Drafts (5× HBM cut)</text>
+  <rect x="208" y="112" width="11" height="11" rx="2" fill="#2563eb"/>
+  <text x="224" y="121" class="legend">K=8 Drafts (9× HBM cut)</text>
+  <rect x="372" y="112" width="11" height="11" rx="2" fill="#0f766e"/>
+  <text x="388" y="121" class="legend">K=16 Drafts (17× HBM cut)</text>
+
+  <!-- Gridlines: y=378 (0x) to y=148 (115x), scale = 2.0px per 1x -->
+  <line x1="78" y1="378" x2="546" y2="378" stroke="#334155" stroke-width="1.2"/>
+  <text x="70" y="382" text-anchor="end" class="axis-label mono">0×</text>
+  <line x1="78" y1="318" x2="546" y2="318" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="70" y="322" text-anchor="end" class="axis-label mono">30×</text>
+  <line x1="78" y1="258" x2="546" y2="258" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="70" y="262" text-anchor="end" class="axis-label mono">60×</text>
+  <line x1="78" y1="198" x2="546" y2="198" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="70" y="202" text-anchor="end" class="axis-label mono">90×</text>
+  <line x1="78" y1="148" x2="546" y2="148" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="70" y="152" text-anchor="end" class="axis-label mono">115×</text>
+
+  <!-- Geomean reference line: 45.16x => y = 378 - 90.3 = 287.7 -->
+  <line x1="78" y1="288" x2="546" y2="288" stroke="#047857" stroke-dasharray="5,4" stroke-width="1.2"/>
+  <text x="542" y="282" text-anchor="end" class="note mono" fill="#047857">geomean 45.2×</text>
+
+  <!-- Batch 1: 16.4x (33px), 30.5x (61px), 57.0x (114px) -->
+  <rect x="96" y="345" width="24" height="33" rx="2" fill="#93c5fd"/>
+  <text x="108" y="340" text-anchor="middle" class="val-label mono">16×</text>
+  <rect x="124" y="317" width="24" height="61" rx="2" fill="#2563eb"/>
+  <text x="136" y="312" text-anchor="middle" class="val-label mono">31×</text>
+  <rect x="152" y="264" width="24" height="114" rx="2" fill="#0f766e"/>
+  <text x="164" y="259" text-anchor="middle" class="val-label mono">57×</text>
+  <text x="136" y="396" text-anchor="middle" class="axis-label">Batch = 1</text>
+
+  <!-- Batch 8: 17.6x (35px), 30.4x (61px), 41.1x (82px) -->
+  <rect x="210" y="343" width="24" height="35" rx="2" fill="#93c5fd"/>
+  <text x="222" y="338" text-anchor="middle" class="val-label mono">18×</text>
+  <rect x="238" y="317" width="24" height="61" rx="2" fill="#2563eb"/>
+  <text x="250" y="312" text-anchor="middle" class="val-label mono">30×</text>
+  <rect x="266" y="296" width="24" height="82" rx="2" fill="#0f766e"/>
+  <text x="278" y="291" text-anchor="middle" class="val-label mono">41×</text>
+  <text x="250" y="396" text-anchor="middle" class="axis-label">Batch = 8</text>
+
+  <!-- Batch 32: 46.3x (93px), 67.1x (134px), 88.0x (176px) -->
+  <rect x="324" y="285" width="24" height="93" rx="2" fill="#93c5fd"/>
+  <text x="336" y="280" text-anchor="middle" class="val-label mono">46×</text>
+  <rect x="352" y="244" width="24" height="134" rx="2" fill="#2563eb"/>
+  <text x="364" y="239" text-anchor="middle" class="val-label mono">67×</text>
+  <rect x="380" y="202" width="24" height="176" rx="2" fill="#0f766e"/>
+  <text x="392" y="197" text-anchor="middle" class="val-label mono">88×</text>
+  <text x="364" y="396" text-anchor="middle" class="axis-label">Batch = 32</text>
+
+  <!-- Batch 64: 48.6x (97px), 79.7x (159px), 108.1x (216px) -->
+  <rect x="438" y="281" width="24" height="97" rx="2" fill="#93c5fd"/>
+  <text x="450" y="276" text-anchor="middle" class="val-label mono">49×</text>
+  <rect x="466" y="219" width="24" height="159" rx="2" fill="#2563eb"/>
+  <text x="478" y="214" text-anchor="middle" class="val-label mono">80×</text>
+  <rect x="494" y="162" width="24" height="216" rx="2" fill="#0f766e"/>
+  <text x="506" y="157" text-anchor="middle" class="val-label mono">108×</text>
+  <text x="478" y="396" text-anchor="middle" class="axis-label">Batch = 64</text>
+
+  <text x="46" y="422" class="note">Single-step decode hits 97.3%–107.1% of measured cudaMemcpy ceiling (232.4 GB/s BF16, 290.0 GB/s FP16)</text>
+
+  <!-- Right Panel: State Quantization Compression vs Output RMSE (Log Scale) -->
+  <rect x="582" y="74" width="510" height="360" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="600" y="100" class="panel-title">B. 16-Step State Quantization Pareto (Lower Error is Better)</text>
+  <text x="600" y="117" class="note">Falsifies "Native FP8 beats INT8": Triton group-32 INT8 cuts RMSE by 4.6×</text>
+
+  <!-- Plot box: x from 652 (1.5x) to 1068 (4.2x); y from 370 (1e-5) to 150 (1e-2) (3 decades => 73.3px/decade) -->
+  <rect x="652" y="142" width="416" height="236" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="652" y1="362" x2="1068" y2="362" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="644" y="366" text-anchor="end" class="axis-label mono">1e-5</text>
+  <line x1="652" y1="292" x2="1068" y2="292" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="644" y="296" text-anchor="end" class="axis-label mono">1e-4</text>
+  <line x1="652" y1="222" x2="1068" y2="222" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="644" y="226" text-anchor="end" class="axis-label mono">1e-3</text>
+  <line x1="652" y1="152" x2="1068" y2="152" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+  <text x="644" y="156" text-anchor="end" class="axis-label mono">1e-2</text>
+
+  <!-- X axis ticks: 1.5x (652), 2.0x (729), 3.0x (883), 4.0x (1037) -->
+  <text x="729" y="395" text-anchor="middle" class="axis-label mono">2.0×</text>
+  <text x="883" y="395" text-anchor="middle" class="axis-label mono">3.0×</text>
+  <text x="1037" y="395" text-anchor="middle" class="axis-label mono">4.0×</text>
+  <text x="860" y="411" text-anchor="middle" class="axis-label">Memory Compression vs. 32-Bit Floating-Point (Higher is Better)</text>
+
+  <!-- Pareto Frontier dashed line: FP16 (729,330) -> INT8 (969,232) -> FP8 (1019,186) -->
+  <polyline fill="none" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="1.4" points="729,330 969,232 1019,186"/>
+
+  <!-- FP16: 2.00x (x=729), RMSE=2.82e-5 (log10=-4.55 => y=362 - 0.45*70 = 330.5) -->
+  <circle cx="729" cy="330" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="742" y="334" class="val-label mono">FP16 (2.00× · 2.82e-05)</text>
+
+  <!-- BF16: 2.00x (x=729), RMSE=2.26e-4 (log10=-3.65 => y=362 - 1.35*70 = 267.5) -->
+  <circle cx="729" cy="267" r="6" fill="#64748b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="742" y="271" class="val-label mono">BF16 (2.00× · 2.26e-04)</text>
+
+  <!-- INT8 group-32: 3.56x (x=969), RMSE=7.18e-4 (log10=-3.14 => y=362 - 1.86*70 = 232) -->
+  <circle cx="969" cy="232" r="8" fill="#047857" stroke="#ffffff" stroke-width="2"/>
+  <rect x="760" y="207" width="194" height="38" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+  <text x="770" y="223" class="val-label mono" fill="#065f46">Triton INT8 (3.56×)</text>
+  <text x="770" y="237" class="note mono" fill="#065f46">RMSE 7.18e-04 (4.6× better)</text>
+
+  <!-- FP8-E4M3FN: 3.88x (x=1019), RMSE=3.29e-3 (log10=-2.48 => y=362 - 2.52*70 = 186) -->
+  <circle cx="1019" cy="186" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="1008" y="172" text-anchor="end" class="val-label mono" fill="#b91c1c">Native FP8-E4M3FN (3.88× · 3.29e-03)</text>
+
+  <text x="600" y="425" class="note">Branching draft trees (K=16): Copy-on-Accept rollback cuts scratch memory 128× with 4.27×–4.36× speedup</text>
+</svg>

@@ -42,3 +42,5 @@ Thumbs.db
 # Optional thumbnail cache files
 ._*
 
+
+tsconfig.tsbuildinfo
