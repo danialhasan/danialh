@@ -201,7 +201,7 @@ const activePlot = computed(
 							<circle cx="8.5" cy="12" r="4.5" />
 							<circle cx="15.5" cy="12" r="4.5" />
 						</svg>
-						<span>Open in Google Colab</span>
+						<span>{{ receipt.primaryActionLabel ?? 'Open in Google Colab' }}</span>
 						<span aria-hidden="true">↗</span>
 					</a>
 

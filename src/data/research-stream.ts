@@ -1,8 +1,9 @@
 export type ResearchField =
-	| 'Formal Verification'
 	| 'Inference Engineering'
+	| 'Post-Training'
 	| 'Mechanistic Interpretability'
-	| 'Harness Engineering';
+	| 'Harness Engineering'
+	| 'Formal Verification';
 
 export type VerdictType = 'FALSIFIED' | 'CONFIRMED' | 'VERIFIED';
 
@@ -45,6 +46,7 @@ export interface ResearchReceipt {
 	receiptJsonLabel: string;
 	receiptJsonUrl: string;
 	colabUrl: string;
+	primaryActionLabel?: string;
 	hardware: string[];
 	metrics: ResearchMetric[];
 	plots: ResearchPlot[];
@@ -63,10 +65,11 @@ export interface ProtocolPillar {
 }
 
 export const RESEARCH_FIELDS: ResearchField[] = [
-	'Formal Verification',
 	'Inference Engineering',
+	'Post-Training',
 	'Mechanistic Interpretability',
 	'Harness Engineering',
+	'Formal Verification',
 ];
 
 export const AI_SCIENCE_PROTOCOL_PILLARS: ProtocolPillar[] = [
@@ -84,7 +87,7 @@ export const AI_SCIENCE_PROTOCOL_PILLARS: ProtocolPillar[] = [
 		summary:
 			'Write numeric kill switches before the first sweep, and log every failed claim.',
 		evidence:
-			'Killed 3 myths: linear-attention decay, FP8 over INT8, and scarce attention survival.',
+			'Killed 4 myths: linear-attention decay, FP8 over INT8, scarce attention survival, and looped gate dominance.',
 	},
 	{
 		number: '03',
@@ -113,6 +116,320 @@ export const AI_SCIENCE_PROTOCOL_PILLARS: ProtocolPillar[] = [
 ];
 
 export const RESEARCH_STREAM: ResearchReceipt[] = [
+	{
+		id: 'looped-r3-pr69181-serving',
+		date: '2026-12-01',
+		field: 'Inference Engineering',
+		title: 'Upstream vLLM PR #69181: 85.5x short-conv KV admission reduction on Blackwell',
+		verdict: 'VERIFIED',
+		secondaryTag: '85.5x conv blocks · +37.3% SLO goodput',
+		headlineTakeaway:
+			'End-to-end verification of upstream vLLM PR #69181 on 96 GB Blackwell confirms bit-exact parity (6/6), cuts per-request short-conv admission blocks 85.5x (6,156 to 72), and lifts live vllm serve SLO goodput by +37.3%.',
+		preCommittedClaim:
+			'Stock vLLM V1 reserves 6,156 short-conv blocks per 32K Inkling-2-Mini request (76.1% of total admission demand). InklingSconvTailManager should shrink conv admission to 72 blocks with zero log-probability drift under chunked prefill, prefix caching, DSpark speculative decoding, and client cancellation.',
+		measuredReality:
+			'On RTX PRO 6000 Blackwell (96 GB, SM 12.0, TP=1), PR #69181 matched stock bit-exactly across 6/6 multi-turn chunked-prefill and prefix-cache cases (max |delta log P| = 0.000000) with 0.0% residual KV after mid-stream cancellations. Conv blocks fell 85.5x (6,156 to 72), expanding 32K KV pool capacity 4.04x to 8.32x and raising repeated-trial SLO goodput +37.3% on 8k_c16 (319.97 vs 233.03 tok/s) and +28.1% on 16k_c16 (165.31 vs 129.09 tok/s). Posted upstream on vLLM PR #69181 alongside an A100-40GB boot-wall finding (17.02 GiB needed > 12.84 GiB available).',
+		repoName: 'danialhasan/looped-transformer-lab',
+		repoUrl: 'https://github.com/danialhasan/looped-transformer-lab',
+		commitSha: '1dbe427621e5f2bc951dc49fb0a68a8fbba61960',
+		commitShort: '1dbe427',
+		commitUrl:
+			'https://github.com/danialhasan/looped-transformer-lab/commit/1dbe427621e5f2bc951dc49fb0a68a8fbba61960',
+		receiptJsonLabel: 'round3_wp3_master.json',
+		receiptJsonUrl:
+			'https://github.com/danialhasan/looped-transformer-lab/blob/1dbe427621e5f2bc951dc49fb0a68a8fbba61960/results/round3_wp3/round3_wp3_master.json',
+		colabUrl: 'https://github.com/vllm-project/vllm/pull/69181#issuecomment-7314772712',
+		primaryActionLabel: 'View vLLM PR #69181 comment',
+		hardware: ['RTX PRO 6000 Blackwell (96 GB, SM 12.0)', 'A100-SXM4-40GB', 'Inkling-2-Mini (26.4B)'],
+		metrics: [
+			{
+				label: 'Short-conv admission',
+				value: '6,156 → 72',
+				sublabel: '85.5x reduction (32K, b8192)',
+			},
+			{
+				label: 'Live SLO goodput lift',
+				value: '+37.3% / +28.1%',
+				sublabel: '8k_c16 (320 tok/s) · 16k_c16',
+			},
+			{
+				label: 'Prefix + DSpark parity',
+				value: '6/6 bit-exact',
+				sublabel: '0.000000 max |delta log P|',
+			},
+			{
+				label: '32K KV pool expansion',
+				value: '4.04x – 8.32x',
+				sublabel: '100K → 404K–833K tokens',
+			},
+		],
+		plots: [
+			{
+				id: 'looped-r3-allocator',
+				label: '13-group allocator & SLO goodput',
+				src: '/research/looped-r3-allocator-serving.png',
+				alt: 'Inkling-2-Mini 13-group vLLM KV cache admission breakdown and live repeated-trial SLO goodput comparing stock vLLM against PR 69181 on 96 GB Blackwell',
+				caption:
+					'Left: 13-group KV admission blocks per 32K request showing short-conv shrinking from 76.1% to 3.6% of total blocks. Right: repeated-trial live vllm serve SLO goodput on 96 GB Blackwell. Source: results/round3_wp3/round3_wp3_master.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'Paper B (looped-transformer-science/paper.pdf) + upstream vLLM PR #69181 review',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: '13-group live allocator introspector + 3-repeat OpenAI SSE goodput harness',
+			},
+			rlEnvironment: {
+				status: 'shipped',
+				detail: 'Deterministic parity + mid-stream cancellation leak gate (22/22 tests)',
+			},
+		},
+	},
+	{
+		id: 'kernel-grpo-sft-rl',
+		date: '2026-12-01',
+		field: 'Post-Training',
+		title: 'Kernel-GRPO Lab: real gradient SFT and live-silicon verifier-guided GRPO',
+		verdict: 'CONFIRMED',
+		secondaryTag: '9.55x eager · 94.7% roofline',
+		headlineTakeaway:
+			'Curated Supervised Fine-Tuning (SFT) plus live-GPU Group Relative Policy Optimization (GRPO) lifts Qwen2.5-Coder-3B from 0/8 to 3/8 unseen Triton kernels, beating torch.compile at up to 9.55x over eager and 94.68% empirical HBM roofline.',
+		preCommittedClaim:
+			'Training strictly on 12 execution-verified Triton operator families with AST anti-cheat gates, runtime Triton launch hooks, and hidden non-power-of-two/scale checks should transfer to 8 disjoint unseen operator families without memorization or reward hacking.',
+		measuredReality:
+			'On live Tesla T4 (242.05 GB/s empirical HBM, 29.93M LoRA parameters), untuned Base failed 0/8 unseen operators (7/8 Triton 3.8 API AttributeErrors). Five SFT epochs (loss 0.2834 to 0.0065) lifted held-out pass@1 and pass@4 to 3/8 (7.98x / 8.37x eager, beating torch.compile). Eighteen live-GPU GRPO steps (144 isolated CUDA verifications, KL <= 0.052) raised pass@4 reward from 1.236 to 1.309, pushed passing pass@1 geomean to 9.19x eager / 1.13x compile (82.43% roofline), and drove unseen test_07_squared_relu_residual to 9.55x eager / 94.68% roofline (vs compile 87.5%).',
+		repoName: 'danialhasan/harness-engineering',
+		repoUrl: 'https://github.com/danialhasan/harness-engineering/tree/main/experiments/kernel-grpo-lab',
+		commitSha: 'c0bc91567a4341c9d31f112fee5fe73d3463a637',
+		commitShort: 'c0bc915',
+		commitUrl:
+			'https://github.com/danialhasan/harness-engineering/commit/c0bc91567a4341c9d31f112fee5fe73d3463a637',
+		receiptJsonLabel: 'kernel_grpo_master.json',
+		receiptJsonUrl:
+			'https://github.com/danialhasan/harness-engineering/blob/c0bc91567a4341c9d31f112fee5fe73d3463a637/experiments/kernel-grpo-lab/results/live_t4_run/kernel_grpo_master.json',
+		colabUrl:
+			'https://github.com/danialhasan/harness-engineering/blob/c0bc91567a4341c9d31f112fee5fe73d3463a637/experiments/kernel-grpo-lab/README.md',
+		primaryActionLabel: 'Read experiment README',
+		hardware: ['NVIDIA Tesla T4 (SM 7.5, 242 GB/s HBM)', 'Qwen2.5-Coder-3B LoRA (29.9M)', 'Triton 3.8.0'],
+		metrics: [
+			{
+				label: 'Held-out pass@4',
+				value: '0/8 → 3/8',
+				sublabel: 'Mean reward 0.075 → 1.309',
+			},
+			{
+				label: 'Pass@1 geomean speedup',
+				value: '9.19x / 1.13x',
+				sublabel: 'vs. PyTorch eager / torch.compile',
+			},
+			{
+				label: 'Peak unseen roofline',
+				value: '94.68% HBM',
+				sublabel: 'test_07: 9.55x eager vs 87.5% compile',
+			},
+			{
+				label: 'Live RL verifications',
+				value: '144 GPU runs',
+				sublabel: '18 GRPO steps · KL <= 0.052',
+			},
+		],
+		plots: [
+			{
+				id: 'kernel-grpo-heldout',
+				label: 'Base vs SFT vs SFT+GRPO (held-out)',
+				src: '/research/kernel-grpo-heldout.png',
+				alt: 'Strictly held-out comparison across 8 unseen Triton kernel families showing Base, Curated SFT, and SFT plus live-GPU GRPO pass rates, composite reward, and speedup over PyTorch eager',
+				caption:
+					'Strictly held-out evaluation on 8 disjoint unseen GPU operator families comparing untuned Base, Curated SFT, and SFT + live-silicon verifier-guided GRPO. Source: kernel_grpo_master.json.',
+			},
+			{
+				id: 'kernel-grpo-roofline',
+				label: 'Per-task empirical HBM roofline',
+				src: '/research/kernel-grpo-roofline.png',
+				alt: 'Per-task empirical HBM roofline bandwidth utilization on 8 unseen held-out kernels comparing PyTorch eager, torch.compile, and SFT plus GRPO Triton kernels',
+				caption:
+					'Every verified unseen SFT+GRPO Triton kernel beat torch.compile on empirical HBM roofline utilization (70.8%, 68.0%, and 94.7%). Source: kernel_grpo_master.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'Full training curves, held-out roofline figures, and failure-mode diagnosis',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: '12 train vs 8 unseen test GPU operators with hidden non-power-of-two gates',
+			},
+			rlEnvironment: {
+				status: 'shipped',
+				detail: 'Isolated CUDA subprocess verifier with AST anti-cheat and Triton launch hooks',
+			},
+		},
+	},
+	{
+		id: 'sglang-vs-vllm-t4',
+		date: '2026-12-01',
+		field: 'Inference Engineering',
+		title: 'vLLM V1 vs SGLang: RadixAttention prefix trees, chunk Pareto, and KV saturation',
+		verdict: 'VERIFIED',
+		secondaryTag: '93.1% radix hit · 3.5x lower $/1M',
+		headlineTakeaway:
+			'SGLang RadixAttention beats vLLM V1 16-token block hashing on prefix hit rate in every wave (93.1% vs 92.1%), but vLLM V1 delivers 2.2x to 3.5x lower $/1M output tokens and avoids a 300s timeout collapse on Turing SM 7.5.',
+		preCommittedClaim:
+			'Under identical model weights, memory fractions, and tokenized workloads on the same GPU tier, comparing prefix-tree reuse, chunked-prefill budgets, and tight-VRAM KV saturation isolates cache-structure gains from attention-backend efficiency.',
+		measuredReality:
+			'Serving Qwen/Qwen2.5-3B-Instruct (float16, 8K context) on Tesla T4 ($0.45/hr reference), SGLang RadixAttention achieved higher prefix hit rates on all three waves (0.9% / 62.1% / 93.1% vs vLLM V1 0.0% / 61.3% / 92.1%) and a 5.59x Wave 0 to Wave 2 throughput lift. Because Turing SM 7.5 forces SGLang onto its slower pure-Triton attention backend, vLLM V1 delivered 2.17x higher Wave 2 throughput (74.7 vs 34.4 tok/s), 3.38x to 3.50x lower $/1M output tokens ($3.07 vs $10.75 at b512), and 100% completion at 96.99% live KV occupancy where SGLang hit 300s queue timeouts at c >= 24.',
+		repoName: 'danialhasan/inference-engineering',
+		repoUrl: 'https://github.com/danialhasan/inference-engineering/tree/main/experiments/sglang-vs-vllm',
+		commitSha: '806bccfec44d30a6e146878a72a675c049e8016b',
+		commitShort: '806bccf',
+		commitUrl:
+			'https://github.com/danialhasan/inference-engineering/commit/806bccfec44d30a6e146878a72a675c049e8016b',
+		receiptJsonLabel: 'sglang_vs_vllm_master.json',
+		receiptJsonUrl:
+			'https://github.com/danialhasan/inference-engineering/blob/806bccfec44d30a6e146878a72a675c049e8016b/experiments/sglang-vs-vllm/results/live_sglang_merge/sglang_vs_vllm_master.json',
+		colabUrl:
+			'https://github.com/danialhasan/inference-engineering/blob/806bccfec44d30a6e146878a72a675c049e8016b/experiments/sglang-vs-vllm/README.md',
+		primaryActionLabel: 'Read benchmark README',
+		hardware: ['NVIDIA Tesla T4 (SM 7.5, 15 GB)', 'vLLM 0.34.0 vs SGLang 0.5.23', 'Qwen2.5-3B float16'],
+		metrics: [
+			{
+				label: 'Wave 2 prefix hit rate',
+				value: '93.1% vs 92.1%',
+				sublabel: 'SGLang Radix > vLLM 16-tok APC',
+			},
+			{
+				label: 'Wave 2 output throughput',
+				value: '74.7 vs 34.4',
+				sublabel: 'tok/s (2.17x vLLM on SM 7.5)',
+			},
+			{
+				label: 'Exp 2 serving cost',
+				value: '$3.07 vs $10.62',
+				sublabel: 'USD / 1M output tokens (3.46x)',
+			},
+			{
+				label: 'Tight-VRAM KV wall',
+				value: '100% @ 97% KV',
+				sublabel: 'vLLM 104/104 vs SGLang timeout c>=24',
+			},
+		],
+		plots: [
+			{
+				id: 'sglang-vllm-prefix',
+				label: 'Exp 1: Prefix-tree reuse',
+				src: '/research/sglang-vs-vllm-prefix-tree.png',
+				alt: 'Hierarchical coding-agent prefix-tree comparison of vLLM V1 and SGLang across prefix hit rate, median TTFT, and output throughput',
+				caption:
+					'Exp 1 mean of 2 disjoint repeated trials: SGLang RadixAttention wins on token-granular cache hit rate while vLLM V1 leads on SM 7.5 attention throughput. Source: sglang_vs_vllm_master.json.',
+			},
+			{
+				id: 'sglang-vllm-sat',
+				label: 'Exp 3: KV saturation & $/1M cost',
+				src: '/research/sglang-vs-vllm-saturation.png',
+				alt: 'Tight-VRAM KV saturation sweep showing live KV occupancy, sustained output throughput, and USD per 1M output tokens for vLLM V1 versus SGLang',
+				caption:
+					'Exp 3 tight-VRAM sweep (mem_fraction=0.58): vLLM V1 sustains 100% completion at 96.99% KV usage while SGLang crosses the 300s queue timeout at c >= 24. Source: sglang_vs_vllm_master.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'Three-experiment visual report + production backend selection takeaway',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: 'Isolated Python 3.12 dual-venv OpenAI SSE + Prometheus harness',
+			},
+			rlEnvironment: {
+				status: 'shipped',
+				detail: 'Deterministic workload & economics verifier (4/4 unit tests)',
+			},
+		},
+	},
+	{
+		id: 'looped-r3-gate-falsification',
+		date: '2026-12-01',
+		field: 'Mechanistic Interpretability',
+		title: 'Falsifying looped-transformer gate dominance and isolating vLLM issue #71086',
+		verdict: 'FALSIFIED',
+		secondaryTag: 'Cross-arch falsified · vLLM #71086',
+		headlineTakeaway:
+			'Repairing a 97.14% top-20 log-probability truncation artifact falsified the looped gate-dominance claim across A100-80GB and 96 GB Blackwell, and exposed a 5.53-nat fixed-prefix chunking bug in vLLM loop_share_cache.',
+		preCommittedClaim:
+			'Paper v2.0 hypothesized that late-pass recurrent message-controller gates dominate looped-transformer computation and could serve as a high-leverage controller-only RL target.',
+		measuredReality:
+			'Forensic audit of Paper v2.0 uncovered a 97.14% top-20 log-probability floor truncation that had inflated apparent causal effects. Re-running with full-vocabulary exact capture on A100-80GB and replicating on 96 GB Blackwell falsified gate dominance, cleanly stopping controller-only RL spend under the protocol. The same audit isolated a 13.0x fixed-prefix divergence under loop_share_cache=True (5.5316 nats max, 87.8% top-1 agreement at chunk=8 vs 0.4271 nats unshared), filed upstream as vLLM issue #71086 and published in Paper v2.1 and Paper B.',
+		repoName: 'danialhasan/papers',
+		repoUrl: 'https://github.com/danialhasan/papers',
+		commitSha: 'f7179b986f871a87b256aa568013e9b1e32c8538',
+		commitShort: 'f7179b9',
+		commitUrl:
+			'https://github.com/danialhasan/papers/commit/f7179b986f871a87b256aa568013e9b1e32c8538',
+		receiptJsonLabel: 'round3_wp1_wp2_master.json',
+		receiptJsonUrl:
+			'https://github.com/danialhasan/looped-transformer-lab/blob/1dbe427621e5f2bc951dc49fb0a68a8fbba61960/results/round3_wp1_wp2/round3_wp1_wp2_master.json',
+		colabUrl: 'https://github.com/vllm-project/vllm/issues/71086',
+		primaryActionLabel: 'View vLLM Issue #71086',
+		hardware: ['NVIDIA A100-SXM4-80GB', 'RTX PRO 6000 Blackwell (96 GB)', 'TML-d24-varloop-research'],
+		metrics: [
+			{
+				label: 'Artifact uncovered',
+				value: '97.14% floor',
+				sublabel: 'Top-20 logprob truncation caught',
+			},
+			{
+				label: 'Gate-dominance claim',
+				value: 'FALSIFIED',
+				sublabel: 'Replicated across A100 & Blackwell',
+			},
+			{
+				label: 'loop_share_cache drift',
+				value: '5.53 nats (13x)',
+				sublabel: 'Fixed-prefix chunk=8 vs 4096',
+			},
+			{
+				label: 'Three-level paper audits',
+				value: '3 PDFs PASS',
+				sublabel: 'v2.1 · Paper A · Paper B',
+			},
+		],
+		plots: [
+			{
+				id: 'looped-r3-wp2',
+				label: 'Repaired full-vocab causal audit',
+				src: '/research/looped-r3-wp2-causal.png',
+				alt: 'Repaired full-vocabulary exact log-probability causal audit across A100 and Blackwell falsifying looped-transformer gate dominance',
+				caption:
+					'Full-vocabulary exact causal audit after repairing the 97.14% top-20 truncation floor, falsifying the gate-dominance hypothesis across two GPU architectures. Source: round3_wp1_wp2_master.json.',
+			},
+			{
+				id: 'looped-r3-chunk',
+				label: 'Fixed-prefix loop_share_cache bug',
+				src: '/research/looped-r3-chunk-control.png',
+				alt: 'Fixed-prefix teacher-forced log-probability divergence showing 5.53-nat drift at chunk size 8 under loop_share_cache=True versus 0.43 nats unshared',
+				caption:
+					'Teacher-forced fixed-prefix chunking control isolating the 5.5316-nat divergence under loop_share_cache=True (upstream vLLM issue #71086). Source: round3_wp1_wp2_master.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'Immutable v1.0/v2.0 + audited v2.1, Paper A, and Paper B PDFs',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: 'Standalone repro_varloop_share_chunk8.py + full-vocab capturer',
+			},
+			rlEnvironment: {
+				status: 'shipped',
+				detail: 'Three-Level Verification verify_numbers.py --self-test gates',
+			},
+		},
+	},
 	{
 		id: 'formal-verification-tla-rust-gpu',
 		date: '2026-11-28',

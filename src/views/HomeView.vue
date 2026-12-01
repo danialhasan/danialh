@@ -115,7 +115,7 @@ const falsifiedCount = computed(
 										>
 											<dt class="sr-only">Hardware</dt>
 											<dd class="font-mono text-[11px] text-[#334155] dark:text-[#cbd5e1]">
-												M2 Pro · A100-40GB · L4 · T4
+												Blackwell G4 · A100 · L4 · T4 · M2 Pro
 											</dd>
 											<span
 												class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400"

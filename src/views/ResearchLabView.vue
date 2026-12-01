@@ -99,7 +99,7 @@ const jumpToReceipt = (field: ResearchField, id: string) => {
 						<p class="tabular-nums mt-1 font-mono text-xl font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
 							{{ RESEARCH_STREAM.length }}
 						</p>
-						<p class="text-[11px] text-[#475569] dark:text-[#94a3b8]">4 public repos</p>
+						<p class="text-[11px] text-[#475569] dark:text-[#94a3b8]">6 public repos</p>
 					</div>
 					<div class="editorial-card px-4 py-3">
 						<p class="font-mono text-[11px] text-[#64748b] dark:text-[#8b96a9]">
@@ -115,7 +115,7 @@ const jumpToReceipt = (field: ResearchField, id: string) => {
 							Hardware
 						</p>
 						<p class="mt-1 font-mono text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
-							M2 Pro · A100 · L4 · T4
+							Blackwell G4 · A100 · L4 · T4 · M2 Pro
 						</p>
 					</div>
 					<div class="editorial-card px-4 py-3">
