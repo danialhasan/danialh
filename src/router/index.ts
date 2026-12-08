@@ -22,7 +22,10 @@ const router = createRouter({
 			name: 'Home',
 			component: HomeView,
 			meta: {
-				title: 'Danial Hasan | Applied AI engineering and Open Research Lab',
+				title: 'Danial Hasan | Applied AI Engineering and Open Research Lab',
+				description:
+					'Danial Hasan is a Toronto-based applied AI engineer and independent open-science researcher working on inference engineering, agentic systems, formal verification (TLA+/fasttlc), and evaluations.',
+				canonicalPath: '/',
 			},
 		},
 		{
@@ -32,6 +35,9 @@ const router = createRouter({
 			component: ResearchLabView,
 			meta: {
 				title: 'Open Research Lab | Danial Hasan',
+				description:
+					'Public empirical AI research on real silicon by Danial Hasan: formal verification (fasttlc), GPU inference kernels, mechanistic interpretability, and anti-reward-hacking harnesses.',
+				canonicalPath: '/research',
 			},
 		},
 		{
@@ -41,6 +47,9 @@ const router = createRouter({
 			component: () => import('@/views/WritingView.vue'),
 			meta: {
 				title: 'Writing | Danial Hasan',
+				description:
+					'Technical writing and field notes by Danial Hasan on inference engineering, formal verification, agentic workflows, and production AI evaluations.',
+				canonicalPath: '/writing',
 			},
 		},
 		{
@@ -49,7 +58,10 @@ const router = createRouter({
 			name: 'Speaking',
 			component: () => import('@/views/SpeakingView.vue'),
 			meta: {
-				title: 'Speaking | Danial Hasan',
+				title: 'Speaking & Workshops | Danial Hasan',
+				description:
+					'Talks and hands-on workshops led by Danial Hasan in Toronto on AI agents, context engineering, inference optimization, and production verification harnesses.',
+				canonicalPath: '/speaking',
 			},
 		},
 		{
@@ -59,6 +71,9 @@ const router = createRouter({
 			component: () => import('@/views/WorkView.vue'),
 			meta: {
 				title: 'Work with me | Danial Hasan',
+				description:
+					'Applied AI platform strategy, MCP context architecture, evaluation harnesses, and verified agent delivery workflows with Danial Hasan.',
+				canonicalPath: '/work',
 			},
 		},
 		{
@@ -68,6 +83,9 @@ const router = createRouter({
 			component: () => import('@/views/AboutView.vue'),
 			meta: {
 				title: 'About | Danial Hasan',
+				description:
+					'About Danial Hasan, Toronto-based applied AI engineer (Member of Technical Staff at Appear, co-founder of Remedys.ai, builder of Squad) and independent open-science researcher.',
+				canonicalPath: '/about',
 			},
 		},
 		{
@@ -81,10 +99,27 @@ const router = createRouter({
 	],
 });
 
+const SITE_ORIGIN = 'https://www.danialh.com';
+
 router.afterEach((to) => {
 	const pageTitle = to.meta?.title;
 	if (typeof pageTitle === 'string') {
 		document.title = pageTitle;
+	}
+	const pageDesc = to.meta?.description;
+	if (typeof pageDesc === 'string') {
+		const metaDesc = document.querySelector('meta[name="description"]');
+		if (metaDesc) metaDesc.setAttribute('content', pageDesc);
+		const ogDesc = document.querySelector('meta[property="og:description"]');
+		if (ogDesc) ogDesc.setAttribute('content', pageDesc);
+	}
+	const canonicalPath = to.meta?.canonicalPath;
+	if (typeof canonicalPath === 'string') {
+		const fullUrl = `${SITE_ORIGIN}${canonicalPath}`;
+		const canonical = document.querySelector('link[rel="canonical"]');
+		if (canonical) canonical.setAttribute('href', fullUrl);
+		const ogUrl = document.querySelector('meta[property="og:url"]');
+		if (ogUrl) ogUrl.setAttribute('content', fullUrl);
 	}
 });
 

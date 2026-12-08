@@ -50,10 +50,26 @@ import { PROFILE } from '@/data/profile';
 				<a
 					:href="PROFILE.links.github"
 					target="_blank"
-					rel="noopener noreferrer"
+					rel="me noopener noreferrer"
 					class="hover:text-[#0f172a] dark:hover:text-white"
 				>
 					GitHub ↗
+				</a>
+				<a
+					:href="PROFILE.links.x"
+					target="_blank"
+					rel="me noopener noreferrer"
+					class="hover:text-[#0f172a] dark:hover:text-white"
+				>
+					X ↗
+				</a>
+				<a
+					:href="PROFILE.links.linkedin"
+					target="_blank"
+					rel="me noopener noreferrer"
+					class="hover:text-[#0f172a] dark:hover:text-white"
+				>
+					LinkedIn ↗
 				</a>
 				<a :href="`mailto:${PROFILE.email}`" class="hover:text-[#0f172a] dark:hover:text-white">
 					{{ PROFILE.email }}

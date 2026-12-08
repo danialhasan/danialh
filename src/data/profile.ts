@@ -35,6 +35,8 @@ export const PROFILE = {
 	email: 'danial@remedys.ai',
 	links: {
 		github: 'https://github.com/danialhasan',
+		x: 'https://x.com/danialhasan',
+		linkedin: 'https://www.linkedin.com/in/dhasandev',
 		remedys: 'https://remedys.ai',
 		squad: 'https://trysquad.ai',
 		workshop: 'https://luma.com/x18r7e9n',
