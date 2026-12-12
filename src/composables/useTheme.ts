@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue';
+import { computed, ref, watchEffect } from 'vue';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 
@@ -22,14 +22,22 @@ function getSystemDark(): boolean {
 	return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
+export const looks = ['signal', 'skyline', 'press'] as const;
+export type Look = (typeof looks)[number];
+const defaultLook: Look = 'signal';
+const look = ref<Look>(defaultLook);
+export function selectLook(value: unknown) {
+	look.value = looks.find((item) => item === value) ?? defaultLook;
+	document.documentElement.dataset.look = look.value;
+}
 const themeMode = ref<ThemeMode>(readStoredMode());
 const systemPrefersDark = ref<boolean>(getSystemDark());
 let listenerAttached = false;
 
 const isDark = computed(() =>
 	themeMode.value === 'system'
-		? systemPrefersDark.value
-		: themeMode.value === 'dark'
+		? look.value === 'signal' || systemPrefersDark.value
+		: themeMode.value === 'dark',
 );
 
 function applyDomTheme(dark: boolean) {
@@ -45,17 +53,15 @@ function ensureSystemListener() {
 	const mq = window.matchMedia('(prefers-color-scheme: dark)');
 	const handler = (event: MediaQueryListEvent) => {
 		systemPrefersDark.value = event.matches;
-		if (themeMode.value === 'system') {
-			applyDomTheme(event.matches);
-		}
 	};
 	mq.addEventListener('change', handler);
 	listenerAttached = true;
 }
 
 export function initTheme() {
+	selectLook(new URLSearchParams(window.location.search).get('look'));
 	ensureSystemListener();
-	applyDomTheme(isDark.value);
+	watchEffect(() => applyDomTheme(isDark.value));
 }
 
 export function useTheme() {
@@ -72,30 +78,6 @@ export function useTheme() {
 		} catch {
 			// ignore storage errors
 		}
-		applyDomTheme(isDark.value);
 	};
-
-	// First click from Auto immediately flips to the opposite of the active system theme.
-	const cycleTheme = () => {
-		if (themeMode.value === 'system') {
-			setThemeMode(systemPrefersDark.value ? 'light' : 'dark');
-		} else if (themeMode.value === 'dark') {
-			setThemeMode(systemPrefersDark.value ? 'system' : 'light');
-		} else {
-			setThemeMode(systemPrefersDark.value ? 'dark' : 'system');
-		}
-	};
-
-	const modeLabel = computed(() => {
-		if (themeMode.value === 'system') return 'Auto';
-		return themeMode.value === 'dark' ? 'Dark' : 'Light';
-	});
-
-	return {
-		themeMode,
-		isDark,
-		modeLabel,
-		setThemeMode,
-		cycleTheme,
-	};
+	return { look, themeMode, setThemeMode, isDark };
 }

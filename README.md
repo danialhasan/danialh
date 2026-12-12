@@ -4,9 +4,13 @@ Personal site and **Open Research Lab** stream for Danial Hasan, built with Vue 
 
 ## Routes
 
-- `/` — Personal editorial hero, **AI Science Protocol** five-pillar manifesto card, featured live research receipts, and production AI engineering proof.
+- `/` — Profile, latest research, protocol video, and speaking highlights.
 - `/research` (alias `/lab`) — JSON-driven **Live Open Research Stream** with field & verdict filters, Three-Layer Verification Stack tracker, embedded publication SVG plots, verified commit SHAs, raw JSON links, and 1-click Google Colab notebooks.
 - `/writing`, `/speaking`, `/work`, `/about` — Personal notes, speaking, advisory, and biography.
+
+## Designs
+
+The appearance button in the header switches between `/?look=signal` (default), `/?look=skyline` and `/?look=press`. Internal links carry the design in the URL. Auto mode follows the system color scheme for Skyline and Press and uses dark mode for Signal. An explicit light or dark choice applies across all three.
 
 ## Appending a New Research Receipt
 

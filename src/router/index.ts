@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { selectLook } from '@/composables/useTheme';
 import HomeView from '@/views/HomeView.vue';
 import ResearchLabView from '@/views/ResearchLabView.vue';
 
@@ -8,10 +9,11 @@ const router = createRouter({
 		if (savedPosition) {
 			return savedPosition;
 		}
+		if (to.path === _from.path && !to.hash && _from.hash && to.name === 'ResearchLab') return false;
 		if (to.hash) {
 			return {
 				el: to.hash,
-				behavior: 'smooth',
+				behavior: 'instant',
 			};
 		}
 		return { top: 0 };
@@ -101,7 +103,9 @@ const router = createRouter({
 
 const SITE_ORIGIN = 'https://www.danialh.com';
 
-router.afterEach((to) => {
+router.afterEach((to, _from, failure) => {
+	if (failure) return;
+	selectLook(to.query.look);
 	const pageTitle = to.meta?.title;
 	if (typeof pageTitle === 'string') {
 		document.title = pageTitle;

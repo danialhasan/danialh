@@ -1,119 +1,54 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router';
+import SiteLink from '@/components/SiteLink.vue';
 import { PROFILE } from '@/data/profile';
+import SocialLinks from '@/components/SocialLinks.vue';
 </script>
-
 <template>
-	<div>
-		<section class="topo-backdrop border-b border-[#e2e5ea] dark:border-[#242936]">
-			<div class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-				<h1
-					class="text-3xl font-semibold tracking-tight text-[#0f172a] dark:text-[#f1f5f9] sm:text-4xl"
-				>
-					I show results, not slides.
-				</h1>
-				<p class="mt-4 text-base leading-relaxed text-[#475569] dark:text-[#94a3b8]">
-					I am an applied AI engineer and independent open-science researcher in Toronto. I build verified AI software and publish reproducible empirical research on real silicon.
+	<div class="wrap inside">
+		<header class="bio">
+			<img :src="PROFILE.portrait" alt="Danial Hasan" width="800" height="800" />
+			<div>
+				<h1>About me</h1>
+				<p class="copy">
+					I’m Danial, an applied AI engineer based in Toronto. I’m a member of the technical staff
+					at <a :href="PROFILE.links.appear">Appear</a> and a co-founder of
+					<a :href="PROFILE.links.remedys">Remedys.ai</a>.
+				</p>
+				<SocialLinks />
+			</div>
+		</header>
+		<section class="topics">
+			<h2>What I build</h2>
+			<div class="copy">
+				<p>
+					At Remedys.ai, I lead applied AI and engineering. I’m building
+					<a :href="PROFILE.links.squad">Squad</a>, where engineers can work alongside coding agents
+					and inspect the evidence behind each change.
+				</p>
+				<p>
+					I also <SiteLink to="/work">work with engineering teams</SiteLink> to find where a project
+					gets stuck, choose a change we can measure, and ship it together.
 				</p>
 			</div>
 		</section>
-
-		<div class="mx-auto max-w-4xl space-y-12 px-5 pt-12 sm:px-8">
-			<section>
-				<div
-					class="flex items-baseline gap-3 border-b border-[#e2e5ea] pb-3 dark:border-[#242936]"
-				>
-					<span class="font-mono text-xs font-semibold text-[#64748b] dark:text-[#8b96a9]">
-						01
-					</span>
-					<h2 class="text-xl font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
-						The short version
-					</h2>
-				</div>
-				<div
-					class="editorial-card mt-5 space-y-4 p-6 text-sm leading-relaxed text-[#334155] dark:text-[#cbd5e1] sm:text-base"
-				>
-					<p>
-						I co-founded
-						<a
-							:href="PROFILE.links.remedys"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="font-medium text-[#0f172a] underline decoration-slate-300 underline-offset-4 hover:decoration-[#1d4ed8] dark:text-[#f1f5f9] dark:decoration-[#333b4d] dark:hover:decoration-[#60a5fa]"
-						>
-							Remedys.ai
-						</a>
-						, an AI product studio. Our work starts with the real engineering or business workflow. We find the bottleneck, pick the first measurable change, and build it end to end.
-					</p>
-					<p>
-						At Remedys, I lead applied AI and engineering and build
-						<a
-							:href="PROFILE.links.squad"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="font-medium text-[#0f172a] underline decoration-slate-300 underline-offset-4 hover:decoration-[#1d4ed8] dark:text-[#f1f5f9] dark:decoration-[#333b4d] dark:hover:decoration-[#60a5fa]"
-						>
-							Squad
-						</a>
-						, our AI engineering product where people and agents deliver software together with verifiable evidence.
-					</p>
-					<p>
-						In parallel, I maintain four public research repositories under the
-						<RouterLink
-							to="/research"
-							class="font-medium text-[#1d4ed8] hover:underline dark:text-[#60a5fa]"
-						>
-							AI Science Protocol
-						</RouterLink>
-						spanning formal verification, GPU inference kernels, mechanistic interpretability, and anti-reward-hacking harnesses.
-					</p>
-				</div>
-			</section>
-
-			<section>
-				<div
-					class="flex items-baseline gap-3 border-b border-[#e2e5ea] pb-3 dark:border-[#242936]"
-				>
-					<span class="font-mono text-xs font-semibold text-[#64748b] dark:text-[#8b96a9]">
-						02
-					</span>
-					<h2 class="text-xl font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
-						In Toronto
-					</h2>
-				</div>
-				<div
-					class="editorial-card mt-5 p-6 text-sm leading-relaxed text-[#334155] dark:text-[#cbd5e1] sm:text-base"
-				>
-					<p>
-						I host workshops, hackathons, and community sessions on practical AI engineering. Every session works with real repositories, working code, and explicit verification checks.
-					</p>
-				</div>
-			</section>
-
-			<section class="editorial-card flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center">
-				<div>
-					<h2 class="text-lg font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
-						Want to collaborate?
-					</h2>
-					<p class="mt-1 text-sm text-[#475569] dark:text-[#94a3b8]">
-						Email me about a project, fractional engineering work, speaking, or open research.
-					</p>
-				</div>
-				<div class="flex shrink-0 gap-2.5">
-					<a
-						:href="`mailto:${PROFILE.email}`"
-						class="rounded-md bg-[#0f172a] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3a5f] dark:bg-[#f1f5f9] dark:text-[#0b0d11] dark:hover:bg-white"
-					>
-						Email me
-					</a>
-					<RouterLink
-						to="/research"
-						class="rounded-md border border-[#cbd5e1] bg-white px-4 py-2 text-sm font-medium text-[#0f172a] hover:border-slate-400 dark:border-[#333b4d] dark:bg-[#13161d] dark:text-[#f1f5f9] dark:hover:border-[#4b5563]"
-					>
-						Open Research Lab
-					</RouterLink>
-				</div>
-			</section>
-		</div>
+		<section class="topics">
+			<h2>Open research</h2>
+			<div class="copy">
+				<p>
+					I study how models behave, how to run them faster on GPUs, and how to tell when a coding
+					agent has found a shortcut in a benchmark. I publish my experiments, including the ones
+					that fail, in the <SiteLink to="/research">Open Research Lab</SiteLink>.
+				</p>
+			</div>
+		</section>
+		<section class="topics">
+			<h2>In Toronto</h2>
+			<div class="copy">
+				<p>
+					I host <SiteLink to="/speaking">workshops and community events</SiteLink> where we work
+					through real code and learn how to check what an agent has done.
+				</p>
+			</div>
+		</section>
 	</div>
 </template>
