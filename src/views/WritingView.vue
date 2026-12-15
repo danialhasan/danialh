@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageIntro from '@/components/PageIntro.vue';
 import SiteLink from '@/components/SiteLink.vue';
 import { RESEARCH_STREAM } from '@/data/research-stream';
 import Icon from '@/components/Icon.vue';
@@ -22,13 +23,13 @@ const notes = [
 </script>
 <template>
 	<div class="wrap inside">
-		<header class="page-intro">
+		<PageIntro :phase="14">
 			<h1>Writing</h1>
 			<p class="copy">
 				Field notes on inference, context engineering, and how I check the work of coding agents.
 			</p>
-		</header>
-		<article v-for="note in notes" :key="note.id" class="topics">
+		</PageIntro>
+		<article v-for="note in notes" v-reveal :key="note.id" class="topics">
 			<div>
 				<span class="eyeline">{{ note.experiment?.field }}</span>
 				<h2>{{ note.title }}</h2>

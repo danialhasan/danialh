@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="liquid" class="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" href="/mark.svg" type="image/svg+xml" />
+		<style>html[data-look="liquid"] { background: #07080b; color: #f4f6fa; color-scheme: dark; }</style>
+		<link rel="icon" href="/platinum.svg" type="image/svg+xml" />
 		<link rel="canonical" href="https://www.danialh.com/" />
 		<title>Danial Hasan | Applied AI Engineering and Open Research Lab</title>
 		<meta
@@ -139,10 +140,10 @@
 						window.matchMedia &&
 						window.matchMedia('(prefers-color-scheme: dark)').matches;
 					var look = new URLSearchParams(location.search).get('look');
-					if (look !== 'skyline' && look !== 'press') look = 'signal';
+					if (look !== 'skyline' && look !== 'press' && look !== 'signal') look = 'liquid';
 					document.documentElement.dataset.look = look;
 					var isDark =
-						stored === 'dark' || (stored !== 'light' && (prefersDark || look === 'signal'));
+						look === 'liquid' || stored === 'dark' || (stored !== 'light' && (prefersDark || look === 'signal'));
 					document.documentElement.classList.toggle('dark', isDark);
 					document.documentElement.style.colorScheme = isDark
 						? 'dark'

@@ -17,7 +17,7 @@ import SocialLinks from '@/components/SocialLinks.vue';
 				<SocialLinks />
 			</div>
 		</header>
-		<section class="topics">
+		<section class="topics" v-reveal>
 			<h2>What I build</h2>
 			<div class="copy">
 				<p>
@@ -31,7 +31,7 @@ import SocialLinks from '@/components/SocialLinks.vue';
 				</p>
 			</div>
 		</section>
-		<section class="topics">
+		<section class="topics" v-reveal>
 			<h2>Open research</h2>
 			<div class="copy">
 				<p>
@@ -41,7 +41,7 @@ import SocialLinks from '@/components/SocialLinks.vue';
 				</p>
 			</div>
 		</section>
-		<section class="topics">
+		<section class="topics" v-reveal>
 			<h2>In Toronto</h2>
 			<div class="copy">
 				<p>

@@ -3,6 +3,8 @@ import SiteLink from '@/components/SiteLink.vue';
 import { defineAsyncComponent } from 'vue';
 import { PROFILE, PROOF_ITEMS } from '@/data/profile';
 import { useTheme } from '@/composables/useTheme';
+import LiquidHorizon from '@/components/LiquidHorizon.vue';
+import TorontoTime from '@/components/TorontoTime.vue';
 import SocialLinks from '@/components/SocialLinks.vue';
 import ResearchList from '@/components/ResearchList.vue';
 import WorkshopPhotos from '@/components/WorkshopPhotos.vue';
@@ -22,7 +24,29 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 			width="3200"
 			height="1440"
 		/>
-		<div class="wrap lead">
+		<div v-if="look === 'liquid'" class="wrap hero-copy">
+			<div>
+				<h1>
+					<span>{{ PROFILE.name }}</span>
+				</h1>
+				<p class="copy">
+					I’m an applied AI engineer and independent researcher<span class="based">
+						based in Toronto</span
+					>. <br />I work at <a :href="PROFILE.links.appear">Appear</a> and build
+					<a :href="PROFILE.links.squad">Squad</a> at
+					<a :href="PROFILE.links.remedys">Remedys.ai</a>.
+				</p>
+				<div class="hero-links">
+					<SiteLink class="lab-link" to="/research"
+						>Open Research Lab <Icon name="next"
+					/></SiteLink>
+					<SocialLinks />
+				</div>
+			</div>
+			<TorontoTime />
+		</div>
+		<LiquidHorizon v-if="look === 'liquid'" />
+		<div v-else class="wrap lead">
 			<h1 v-if="look === 'press'">{{ PROFILE.name }}</h1>
 			<div class="intro">
 				<img
@@ -58,7 +82,7 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 	</section>
 	<div class="wrap home-sections">
 		<ResearchList />
-		<section class="method split">
+		<section class="method split" v-reveal>
 			<div>
 				<h2>How I test AI systems</h2>
 				<p>

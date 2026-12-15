@@ -10,7 +10,9 @@ Personal site and **Open Research Lab** stream for Danial Hasan, built with Vue 
 
 ## Designs
 
-The appearance button in the header switches between `/?look=signal` (default), `/?look=skyline` and `/?look=press`. Internal links carry the design in the URL. Auto mode follows the system color scheme for Skyline and Press and uses dark mode for Signal. An explicit light or dark choice applies across all three.
+Liquid Metal is the default on every route. The interactive horizon uses a single WebGL2 pass in `src/graphics/horizon.frag`. `LiquidHorizon.vue` drives its damped pointer and scroll response, stops drawing when hidden or paused, and renders a still for reduced motion. Canvas2D handles browsers without WebGL2 and context loss. Interior pages use still frames from the same surface.
+
+The earlier designs remain available at `/?look=signal`, `/?look=skyline` and `/?look=press`. Their appearance menu and color preferences stay local to those previews. Remove the query string to return to Liquid Metal.
 
 ## Appending a New Research Receipt
 

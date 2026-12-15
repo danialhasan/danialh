@@ -7,7 +7,7 @@ import SocialLinks from './SocialLinks.vue';
 <template>
 	<footer class="wrap">
 		<div class="footer-top">
-			<a :href="'mailto:' + PROFILE.email">{{ PROFILE.email }} <Icon name="arrow" /></a>
+			<a :href="'mailto:' + PROFILE.email"><span>{{ PROFILE.email }}</span> <Icon name="arrow" /></a>
 			<SocialLinks />
 		</div>
 		<div class="footer-links">

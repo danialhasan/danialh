@@ -22,9 +22,9 @@ function getSystemDark(): boolean {
 	return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
-export const looks = ['signal', 'skyline', 'press'] as const;
+export const looks = ['liquid', 'signal', 'skyline', 'press'] as const;
 export type Look = (typeof looks)[number];
-const defaultLook: Look = 'signal';
+const defaultLook: Look = 'liquid';
 const look = ref<Look>(defaultLook);
 export function selectLook(value: unknown) {
 	look.value = looks.find((item) => item === value) ?? defaultLook;
@@ -34,10 +34,12 @@ const themeMode = ref<ThemeMode>(readStoredMode());
 const systemPrefersDark = ref<boolean>(getSystemDark());
 let listenerAttached = false;
 
-const isDark = computed(() =>
-	themeMode.value === 'system'
-		? look.value === 'signal' || systemPrefersDark.value
-		: themeMode.value === 'dark',
+const isDark = computed(
+	() =>
+		look.value === 'liquid' ||
+		(themeMode.value === 'system'
+			? look.value === 'signal' || systemPrefersDark.value
+			: themeMode.value === 'dark'),
 );
 
 function applyDomTheme(dark: boolean) {

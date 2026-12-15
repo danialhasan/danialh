@@ -47,7 +47,8 @@ function changeLook(value: Look) {
 <template>
 	<header ref="header" class="masthead wrap" @keydown.esc="dismiss">
 		<SiteLink to="/" class="logo" aria-label="Danial Hasan home" @click="open = null">
-			<svg width="52" height="38" viewBox="0 0 54 38" fill="currentColor" aria-hidden="true">
+			<img v-if="look === 'liquid'" src="/platinum.svg" alt="" width="43" height="30" />
+			<svg v-else width="52" height="38" viewBox="0 0 54 38" fill="currentColor" aria-hidden="true">
 				<path
 					fill-rule="evenodd"
 					d="M19 1h7v35h-7v-2.8c-1.9 2.3-4.4 3.4-7.6 3.4C5 36.6 0 31.1 0 23.5S5 10.4 11.4 10.4c3.2 0 5.7 1.1 7.6 3.4V1zm-6 15.6c-3.7 0-6 2.9-6 6.9s2.3 6.9 6 6.9c3.6 0 6.1-2.9 6.1-6.9s-2.5-6.9-6.1-6.9Z"
@@ -71,6 +72,7 @@ function changeLook(value: Look) {
 				>Work with me <Icon name="arrow"
 			/></SiteLink>
 			<button
+				v-if="look !== 'liquid'"
 				ref="stylesButton"
 				class="toggle"
 				aria-label="Change site appearance"
@@ -92,7 +94,7 @@ function changeLook(value: Look) {
 				<Icon :name="open === 'menu' ? 'close' : 'menu'" />
 			</button>
 		</div>
-		<div id="stylemenu" v-show="open === 'style'" class="chooser">
+		<div id="stylemenu" v-if="look !== 'liquid'" v-show="open === 'style'" class="chooser">
 			<p>Site design</p>
 			<button
 				v-for="item in looks"
@@ -100,7 +102,8 @@ function changeLook(value: Look) {
 				:aria-pressed="look === item"
 				@click="changeLook(item)"
 			>
-				<span :class="item"></span>{{ item }} <Icon v-if="look === item" name="check" />
+				<span :class="item"></span>{{ item === 'liquid' ? 'Liquid Metal' : item }}
+				<Icon v-if="look === item" name="check" />
 			</button>
 			<div role="group" aria-label="Color mode">
 				<button

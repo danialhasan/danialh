@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 40">
+	<defs>
+		<linearGradient id="platinum" x1="0" y1="0" x2=".32" y2="1">
+			<stop stop-color="#fff" />
+			<stop offset=".34" stop-color="#cad1de" />
+			<stop offset=".54" stop-color="#838b99" />
+			<stop offset=".57" stop-color="#eef3fb" />
+			<stop offset="1" stop-color="#b6bfcc" />
+		</linearGradient>
+	</defs>
+	<path fill="url(#platinum)" fill-rule="evenodd" transform="translate(6 1) skewX(-9)"
+		d="M18 0h7v36h-7v-3C12 40 0 36 0 24c0-12 12-17 18-11zM12.7 17C5 17 5 30.5 12.7 30.5S20.4 17 12.7 17ZM28 0h7v13.6C40 7 52 9 52 20v16h-7V22c0-7.4-10-7-10 .5V36h-7z" />
+</svg>

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import SiteLink from '@/components/SiteLink.vue';
 import { RESEARCH_STREAM } from '@/data/research-stream';
+import { useTheme } from '@/composables/useTheme';
 import Icon from './Icon.vue';
+const { look } = useTheme();
 const displayTitles: Record<string, string> = {
 	'looped-r3-pr69181-serving': 'Reducing vLLM memory reservations on Blackwell',
 	'kernel-grpo-sft-rl': 'Training a language model to write faster GPU kernels',
@@ -24,9 +26,11 @@ const format = new Intl.DateTimeFormat('en-US', {
 			v-for="(entry, index) in RESEARCH_STREAM.slice(0, 3)"
 			:key="entry.id"
 			class="research-row"
+			v-reveal
 			:to="'/research#' + entry.id"
 		>
 			<svg
+				v-if="look !== 'liquid'"
 				class="stamp"
 				viewBox="0 0 128 84"
 				fill="none"
@@ -80,6 +84,10 @@ const format = new Intl.DateTimeFormat('en-US', {
 			<div>
 				<span class="eyeline">{{ entry.field }}</span>
 				<h3>{{ displayTitles[entry.id] ?? entry.title }}</h3>
+			</div>
+			<div v-if="look === 'liquid' && entry.metrics.length" class="reading">
+				<span>{{ entry.metrics[0].label }}</span>
+				<strong>{{ entry.metrics[0].value }}</strong>
 			</div>
 			<time :datetime="entry.date">{{ format.format(new Date(entry.date)) }}</time
 			><Icon name="arrow" />

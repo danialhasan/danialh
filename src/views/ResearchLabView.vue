@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageIntro from '@/components/PageIntro.vue';
 import SiteLink from '@/components/SiteLink.vue';
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -42,14 +43,14 @@ watch(
 </script>
 <template>
 	<div class="wrap inside lab">
-		<header class="page-intro">
+		<PageIntro :phase="0">
 			<h1>Open Research Lab</h1>
 			<p class="copy">
 				I test claims about AI systems on real hardware. Each experiment includes the original
 				prediction, the measured result, and the code to check it.
 			</p>
 			<SiteLink class="inline-link" to="/research#protocol">How I run experiments ↓</SiteLink>
-		</header>
+		</PageIntro>
 		<details class="matrix">
 			<summary>
 				Verification progress
@@ -113,7 +114,7 @@ watch(
 		<section id="protocol" class="topics">
 			<h2>AI Science Protocol</h2>
 			<div>
-				<article v-for="pillar in AI_SCIENCE_PROTOCOL_PILLARS" :key="pillar.number">
+				<article v-for="pillar in AI_SCIENCE_PROTOCOL_PILLARS" v-reveal :key="pillar.number">
 					<h3>{{ pillar.title }}</h3>
 					<p>{{ pillar.summary }}</p>
 					<p>{{ pillar.evidence }}</p>

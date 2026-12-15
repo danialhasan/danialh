@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageIntro from '@/components/PageIntro.vue';
 import SiteLink from '@/components/SiteLink.vue';
 import TopicList from '@/components/TopicList.vue';
 import Icon from '@/components/Icon.vue';
@@ -44,7 +45,7 @@ const principles = [
 </script>
 <template>
 	<div class="wrap inside">
-		<header class="page-intro">
+		<PageIntro :phase="7">
 			<h1>Work with me</h1>
 			<p class="copy">
 				I help engineering teams put AI coding tools to work. We start with a change your team needs
@@ -53,7 +54,7 @@ const principles = [
 			<a class="inline-link" :href="'mailto:' + PROFILE.email"
 				>Tell me about your project <Icon name="arrow"
 			/></a>
-		</header>
+		</PageIntro>
 		<TopicList title="What I help with" :items="helpAreas" />
 		<TopicList title="How I work" :items="principles" />
 		<section class="topics">

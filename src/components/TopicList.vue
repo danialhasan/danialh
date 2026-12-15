@@ -2,7 +2,7 @@
 defineProps<{ title: string; items: Array<{ title: string; body: string }> }>();
 </script>
 <template>
-	<section class="topics">
+	<section class="topics" v-reveal>
 		<h2>{{ title }}</h2>
 		<div>
 			<article v-for="item in items" :key="item.title">
