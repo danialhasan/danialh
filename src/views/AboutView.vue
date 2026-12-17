@@ -10,24 +10,25 @@ import SocialLinks from '@/components/SocialLinks.vue';
 			<div>
 				<h1>About me</h1>
 				<p class="copy">
-					I’m Danial, an applied AI engineer based in Toronto. I’m a member of the technical staff
-					at <a :href="PROFILE.links.appear">Appear</a> and a co-founder of
-					<a :href="PROFILE.links.remedys">Remedys.ai</a>.
+					I’m Danial, an applied AI engineer and independent researcher based in Toronto. I work on
+					AI systems at <a :href="PROFILE.links.appear">Appear</a> and advise founders through
+					<a :href="PROFILE.links.hasanlabs">HasanLabs</a>.
 				</p>
 				<SocialLinks />
 			</div>
 		</header>
 		<section class="topics" v-reveal>
-			<h2>What I build</h2>
+			<h2>Advisory &amp; engineering</h2>
 			<div class="copy">
 				<p>
-					At Remedys.ai, I lead applied AI and engineering. I’m building
-					<a :href="PROFILE.links.squad">Squad</a>, where engineers can work alongside coding agents
-					and inspect the evidence behind each change.
+					Through <a :href="PROFILE.links.hasanlabs">HasanLabs</a>, I advise founders and
+					engineering teams on AI architecture, real-world evaluations, and verified delivery
+					workflows. Previously, I co-founded <a :href="PROFILE.links.remedys">Remedys.ai</a> and
+					built <a :href="PROFILE.links.squad">Squad</a>.
 				</p>
 				<p>
-					I also <SiteLink to="/work">work with engineering teams</SiteLink> to find where a project
-					gets stuck, choose a change we can measure, and ship it together.
+					I <SiteLink to="/work">work directly with teams</SiteLink> to find where a project gets
+					stuck, design a measurable fix, and ship it cleanly.
 				</p>
 			</div>
 		</section>
@@ -45,8 +46,8 @@ import SocialLinks from '@/components/SocialLinks.vue';
 			<h2>In Toronto</h2>
 			<div class="copy">
 				<p>
-					I host <SiteLink to="/speaking">workshops and community events</SiteLink> where we work
-					through real code and learn how to check what an agent has done.
+					I organize hands-on <SiteLink to="/speaking">AI and robotics events and workshops</SiteLink>
+					in Toronto where engineers build on real hardware and test systems in the open.
 				</p>
 			</div>
 		</section>

@@ -30,15 +30,14 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 					<span>{{ PROFILE.name }}</span>
 				</h1>
 				<p class="copy">
-					I’m an applied AI engineer and independent researcher<span class="based">
-						based in Toronto</span
-					>. <br />I work at <a :href="PROFILE.links.appear">Appear</a> and build
-					<a :href="PROFILE.links.squad">Squad</a> at
-					<a :href="PROFILE.links.remedys">Remedys.ai</a>.
+					I build AI systems at <a :href="PROFILE.links.appear">Appear</a> and test models on real
+					hardware. <br />Outside work, I advise founders at
+					<a :href="PROFILE.links.hasanlabs">HasanLabs</a> and host hands-on AI and robotics events
+					in Toronto.
 				</p>
 				<div class="hero-links">
 					<SiteLink v-sheen class="lab-link" to="/research"
-						>Open Research Lab <Icon name="next"
+						>Experiments &amp; blogs <Icon name="next"
 					/></SiteLink>
 					<SocialLinks />
 				</div>
@@ -59,10 +58,10 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 				/>
 				<h1 v-if="look !== 'press'">Danial <span>Hasan</span></h1>
 				<p>
-					I’m an applied AI engineer and independent researcher based in Toronto. I work at
-					<a :href="PROFILE.links.appear">Appear</a> and build
-					<a :href="PROFILE.links.squad">Squad</a> at
-					<a :href="PROFILE.links.remedys">Remedys.ai</a>.
+					I build AI systems at <a :href="PROFILE.links.appear">Appear</a> and test models on real
+					hardware. Outside work, I advise founders at
+					<a :href="PROFILE.links.hasanlabs">HasanLabs</a> and host hands-on AI and robotics events
+					in Toronto.
 				</p>
 				<SocialLinks />
 			</div>

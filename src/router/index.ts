@@ -96,7 +96,7 @@ const router = createRouter({
 			meta: {
 				title: 'About | Danial Hasan',
 				description:
-					'About Danial Hasan, Toronto-based applied AI engineer (Member of Technical Staff at Appear, co-founder of Remedys.ai, builder of Squad) and independent open-science researcher.',
+					'About Danial Hasan, Toronto-based applied AI engineer at Appear, advisor through HasanLabs, independent open-science researcher, and organizer of Toronto AI and robotics events.',
 				canonicalPath: '/about',
 			},
 		},

@@ -9,7 +9,7 @@
 		<title>Danial Hasan | Applied AI Engineering and Open Research Lab</title>
 		<meta
 			name="description"
-			content="Danial Hasan is a Toronto-based applied AI engineer and independent open-science researcher working on inference engineering, agentic systems, formal verification (TLA+/fasttlc), and evaluations. Member of Technical Staff at Appear; co-founder of Remedys.ai and builder of Squad."
+			content="Danial Hasan is a Toronto-based applied AI engineer and independent open-science researcher working on AI systems at Appear, advising founders through HasanLabs, testing models on real hardware, and hosting AI and robotics events in Toronto."
 		/>
 		<meta name="author" content="Danial Hasan" />
 		<meta name="robots" content="index, follow" />
@@ -66,7 +66,7 @@
 						"@id": "https://www.danialh.com/#profilepage",
 						"url": "https://www.danialh.com/",
 						"name": "Danial Hasan | Applied AI Engineering and Open Research Lab",
-						"dateModified": "2026-12-08",
+						"dateModified": "2026-12-17",
 						"isPartOf": {
 							"@id": "https://www.danialh.com/#website"
 						},
@@ -88,7 +88,7 @@
 							"caption": "Danial Hasan"
 						},
 						"jobTitle": "Member of Technical Staff",
-						"description": "Toronto-based applied AI engineer and independent open-science researcher focused on inference engineering, agentic systems, formal verification (TLA+ and fasttlc), mechanistic interpretability, and evaluations. Member of Technical Staff at Appear; co-founder of Remedys.ai and builder of Squad.",
+						"description": "Toronto-based applied AI engineer and independent open-science researcher building AI systems at Appear, advising founders through HasanLabs, testing models on real hardware, and organizing AI and robotics events in Toronto.",
 						"worksFor": {
 							"@type": "Organization",
 							"name": "Appear",
@@ -97,13 +97,8 @@
 						"founder": [
 							{
 								"@type": "Organization",
-								"name": "Remedys.ai",
-								"url": "https://remedys.ai"
-							},
-							{
-								"@type": "SoftwareApplication",
-								"name": "Squad",
-								"url": "https://trysquad.ai"
+								"name": "HasanLabs",
+								"url": "https://hasanlabs.ai"
 							}
 						],
 						"homeLocation": {
@@ -118,14 +113,13 @@
 							"TLA+",
 							"Mechanistic Interpretability",
 							"Model Context Protocol",
-							"Developer Experience"
+							"Physical AI and Robotics"
 						],
 						"sameAs": [
 							"https://x.com/danialhasan",
 							"https://www.linkedin.com/in/dhasandev",
 							"https://github.com/danialhasan",
-							"https://remedys.ai",
-							"https://trysquad.ai"
+							"https://hasanlabs.ai"
 						]
 					}
 				]
@@ -142,6 +136,9 @@
 					var look = new URLSearchParams(location.search).get('look');
 					if (look !== 'skyline' && look !== 'press' && look !== 'signal') look = 'liquid';
 					document.documentElement.dataset.look = look;
+					var surface = localStorage.getItem('danialh-surface');
+					if (surface !== 'platinum' && surface !== 'champagne') surface = 'spectral';
+					document.documentElement.dataset.surface = surface;
 					var isDark =
 						look === 'liquid' || stored === 'dark' || (stored !== 'light' && (prefersDark || look === 'signal'));
 					document.documentElement.classList.toggle('dark', isDark);
@@ -158,17 +155,14 @@
 			<main style="max-width: 720px; margin: 48px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.6;">
 				<h1>Danial Hasan</h1>
 				<p>
-					Toronto-based applied AI engineer and independent open-science researcher focused on
-					inference engineering, agentic systems, formal verification (TLA+ and fasttlc),
-					mechanistic interpretability, and evaluations. Member of Technical Staff at Appear;
-					co-founder of Remedys.ai and builder of Squad.
+					I build AI systems at Appear and test models on real hardware. Outside work, I advise
+					founders at HasanLabs and host hands-on AI and robotics events in Toronto.
 				</p>
 				<ul>
 					<li><a href="https://github.com/danialhasan" rel="me">GitHub (@danialhasan)</a></li>
 					<li><a href="https://x.com/danialhasan" rel="me">X (@danialhasan)</a></li>
 					<li><a href="https://www.linkedin.com/in/dhasandev" rel="me">LinkedIn (dhasandev)</a></li>
-					<li><a href="https://remedys.ai">Remedys.ai</a></li>
-					<li><a href="https://trysquad.ai">Squad</a></li>
+					<li><a href="https://hasanlabs.ai">HasanLabs</a></li>
 				</ul>
 			</main>
 		</noscript>

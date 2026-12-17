@@ -15,9 +15,11 @@ export const PROFILE = {
 	name: 'Danial Hasan',
 	location: 'Toronto',
 	portrait: '/media/proof/ai-labs-danial-hasan.jpeg',
-	email: 'danial@remedys.ai',
+	email: 'me@danialh.com',
+	consultingEmail: 'danial@hasanlabs.ai',
 	links: {
 		appear: 'https://joinappear.com',
+		hasanlabs: 'https://hasanlabs.ai',
 		github: 'https://github.com/danialhasan',
 		x: 'https://x.com/danialhasan',
 		linkedin: 'https://www.linkedin.com/in/dhasandev',

@@ -34,8 +34,8 @@ const principles = [
 		body: 'Whether your team uses Codex, Claude Code, Cursor, Copilot, or Windsurf, context and verification methods outlast any single tool.',
 	},
 	{
-		title: 'Tested in Squad and OpenResearch',
-		body: 'Every workflow runs first in Squad at Remedys.ai and across public empirical research tracks.',
+		title: 'Tested on real production systems',
+		body: 'Every workflow is grounded in production engineering, public hardware benchmarks, and real messy failure data.',
 	},
 	{
 		title: 'Your team owns the system',
@@ -48,11 +48,11 @@ const principles = [
 		<PageIntro :phase="7">
 			<h1>Work with me</h1>
 			<p class="copy">
-				I help engineering teams put AI coding tools to work. We start with a change your team needs
-				to ship and build the tests and review process around it.
+				Through <a :href="PROFILE.links.hasanlabs">HasanLabs</a>, I advise founders and engineering
+				teams on AI architecture, real-world evaluations, and verified delivery workflows.
 			</p>
-			<a class="inline-link" :href="'mailto:' + PROFILE.email"
-				>Tell me about your project <Icon name="arrow"
+			<a class="inline-link" :href="'mailto:' + PROFILE.consultingEmail"
+				>Email {{ PROFILE.consultingEmail }} <Icon name="arrow"
 			/></a>
 		</PageIntro>
 		<TopicList title="What I help with" :items="helpAreas" />
