@@ -44,14 +44,24 @@ const router = createRouter({
 		},
 		{
 			path: '/writing',
-			alias: ['/writing/'],
+			alias: ['/writing/', '/blog', '/blog/'],
 			name: 'Writing',
 			component: () => import('@/views/WritingView.vue'),
 			meta: {
-				title: 'Writing | Danial Hasan',
+				title: 'Writing & Blogs | Danial Hasan',
 				description:
-					'Technical writing and field notes by Danial Hasan on inference engineering, formal verification, agentic workflows, and production AI evaluations.',
+					'Blogs and plain-English field notes by Danial Hasan on inference engineering, formal verification, agentic workflows, and building in Toronto.',
 				canonicalPath: '/writing',
+			},
+		},
+		{
+			path: '/blog/:slug',
+			alias: ['/writing/:slug'],
+			name: 'BlogPost',
+			component: () => import('@/views/BlogPostView.vue'),
+			meta: {
+				title: 'Blog | Danial Hasan',
+				description: 'Plain-English field logs and technical writing by Danial Hasan.',
 			},
 		},
 		{

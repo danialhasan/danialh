@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import PageIntro from '@/components/PageIntro.vue';
 import SiteLink from '@/components/SiteLink.vue';
+import Icon from '@/components/Icon.vue';
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
@@ -10,8 +11,10 @@ import {
 	type ResearchField,
 	type VerdictType,
 } from '@/data/research-stream';
+import { BLOG_POSTS } from '@/data/blogs';
 import ResearchReceiptCard from '@/components/ResearchReceiptCard.vue';
 import StackTracker from '@/components/StackTracker.vue';
+
 const field = ref<ResearchField | ''>('');
 const verdict = ref<VerdictType | ''>('');
 const route = useRoute(),
@@ -27,6 +30,12 @@ const shipped = RESEARCH_STREAM.reduce(
 		n + Object.values(r.verificationStack).filter((layer) => layer.status === 'shipped').length,
 	0,
 );
+const formatDate = new Intl.DateTimeFormat('en-US', {
+	month: 'short',
+	day: 'numeric',
+	year: 'numeric',
+	timeZone: 'UTC',
+});
 function reset() {
 	field.value = '';
 	verdict.value = '';
@@ -37,7 +46,15 @@ function clearAnchor() {
 watch(
 	() => route.hash,
 	(hash) => {
-		if (hash && !receipts.value.some((r) => '#' + r.id === hash)) reset();
+		if (
+			hash &&
+			hash !== '#experiments' &&
+			hash !== '#blogs' &&
+			hash !== '#protocol' &&
+			!receipts.value.some((r) => '#' + r.id === hash)
+		) {
+			reset();
+		}
 	},
 );
 </script>
@@ -46,71 +63,120 @@ watch(
 		<PageIntro :phase="0">
 			<h1>Open Research Lab</h1>
 			<p class="copy">
-				I test claims about AI systems on real hardware. Each experiment includes the original
-				prediction, the measured result, and the code to check it.
+				I test AI claims on real hardware and write plain notes about what happens. Each experiment
+				lists the prediction, the measured result, and the code.
 			</p>
-			<SiteLink class="inline-link" to="/research#protocol">How I run experiments ↓</SiteLink>
+			<nav class="lab-jumps" aria-label="Lab sections">
+				<SiteLink class="inline-link" to="/research#experiments"
+					>Experiments ({{ RESEARCH_STREAM.length }}) ↓</SiteLink
+				>
+				<SiteLink class="inline-link" to="/research#blogs"
+					>Blogs ({{ BLOG_POSTS.length }}) ↓</SiteLink
+				>
+				<SiteLink class="inline-link" to="/research#protocol">How I test ↓</SiteLink>
+			</nav>
 		</PageIntro>
-		<details class="matrix">
-			<summary>
-				Verification progress
-				<span>{{ shipped }} of {{ RESEARCH_STREAM.length * 3 }} layers shipped</span>
-			</summary>
-			<div class="table-scroll">
-				<table>
-					<thead>
-						<tr>
-							<th>Experiment</th>
-							<th>Commit</th>
-							<th>Paper or visual</th>
-							<th>Benchmark</th>
-							<th>RL environment</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr v-for="r in RESEARCH_STREAM" :key="r.id">
-							<td>
-								<SiteLink :to="'/research#' + r.id">{{ r.title }}</SiteLink>
-							</td>
-							<td>
-								<a :href="r.commitUrl">{{ r.commitShort }}</a>
-							</td>
-							<StackTracker :stack="r.verificationStack" compact />
-						</tr>
-					</tbody>
-				</table>
+
+		<section id="experiments" class="lab-section" aria-labelledby="experiments-heading">
+			<div class="lab-section-head">
+				<div>
+					<h2 id="experiments-heading">Experiments</h2>
+					<p class="lab-section-copy">
+						Hardware runs with pre-committed checks, raw receipts, and open code.
+					</p>
+				</div>
+				<span class="lab-count">{{ RESEARCH_STREAM.length }} runs</span>
 			</div>
-		</details>
-		<div class="filters">
-			<label
-				>Field<select v-model="field" @change="clearAnchor">
-					<option value="">All fields</option>
-					<option v-for="item in RESEARCH_FIELDS" :key="item" :value="item">
-						{{ item }} ({{ RESEARCH_STREAM.filter((r) => r.field === item).length }})
-					</option>
-				</select></label
+			<details class="matrix">
+				<summary>
+					Verification progress
+					<span>{{ shipped }} of {{ RESEARCH_STREAM.length * 3 }} layers shipped</span>
+				</summary>
+				<div class="table-scroll">
+					<table>
+						<thead>
+							<tr>
+								<th>Experiment</th>
+								<th>Commit</th>
+								<th>Paper or visual</th>
+								<th>Benchmark</th>
+								<th>RL environment</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr v-for="r in RESEARCH_STREAM" :key="r.id">
+								<td>
+									<SiteLink :to="'/research#' + r.id">{{ r.title }}</SiteLink>
+								</td>
+								<td>
+									<a :href="r.commitUrl">{{ r.commitShort }}</a>
+								</td>
+								<StackTracker :stack="r.verificationStack" compact />
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</details>
+			<div class="filters">
+				<label
+					>Field<select v-model="field" @change="clearAnchor">
+						<option value="">All fields</option>
+						<option v-for="item in RESEARCH_FIELDS" :key="item" :value="item">
+							{{ item }} ({{ RESEARCH_STREAM.filter((r) => r.field === item).length }})
+						</option>
+					</select></label
+				>
+				<label
+					>Verdict<select v-model="verdict" @change="clearAnchor">
+						<option value="">All verdicts</option>
+						<option value="VERIFIED">Verified</option>
+						<option value="CONFIRMED">Confirmed</option>
+						<option value="FALSIFIED">Falsified</option>
+					</select></label
+				>
+				<span aria-live="polite"
+					>{{ receipts.length }} of {{ RESEARCH_STREAM.length }} experiments</span
+				>
+				<button v-if="verdict || field" @click="reset">Reset filters</button>
+			</div>
+			<p v-if="!receipts.length" class="copy">No experiments match both filters.</p>
+			<ResearchReceiptCard
+				v-for="r in receipts"
+				:key="r.id"
+				:receipt="r"
+				:expanded="route.hash === '#' + r.id"
+				@close="clearAnchor"
+			/>
+		</section>
+
+		<section id="blogs" class="lab-section" aria-labelledby="blogs-heading">
+			<div class="lab-section-head">
+				<div>
+					<h2 id="blogs-heading">Blogs</h2>
+					<p class="lab-section-copy">
+						Short field logs and technical essays written in plain English.
+					</p>
+				</div>
+				<SiteLink class="inline-link" to="/writing">All writing <Icon name="next" /></SiteLink>
+			</div>
+			<SiteLink
+				v-for="post in BLOG_POSTS"
+				:key="post.slug"
+				v-reveal
+				v-sheen
+				class="blog-row"
+				:to="'/blog/' + post.slug"
 			>
-			<label
-				>Verdict<select v-model="verdict" @change="clearAnchor">
-					<option value="">All verdicts</option>
-					<option value="VERIFIED">Verified</option>
-					<option value="CONFIRMED">Confirmed</option>
-					<option value="FALSIFIED">Falsified</option>
-				</select></label
-			>
-			<span aria-live="polite"
-				>{{ receipts.length }} of {{ RESEARCH_STREAM.length }} experiments</span
-			>
-			<button v-if="verdict || field" @click="reset">Reset filters</button>
-		</div>
-		<p v-if="!receipts.length" class="copy">No experiments match both filters.</p>
-		<ResearchReceiptCard
-			v-for="r in receipts"
-			:key="r.id"
-			:receipt="r"
-			:expanded="route.hash === '#' + r.id"
-			@close="clearAnchor"
-		/>
+				<div>
+					<span class="eyeline">{{ post.category }} · {{ post.readTime }}</span>
+					<h3>{{ post.title }}</h3>
+					<p class="blog-summary">{{ post.summary }}</p>
+				</div>
+				<time :datetime="post.date">{{ formatDate.format(new Date(post.date)) }}</time>
+				<Icon name="arrow" />
+			</SiteLink>
+		</section>
+
 		<section id="protocol" class="topics">
 			<h2>AI Science Protocol</h2>
 			<div>

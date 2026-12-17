@@ -25,6 +25,7 @@ const format = new Intl.DateTimeFormat('en-US', {
 		<SiteLink
 			v-for="(entry, index) in RESEARCH_STREAM.slice(0, 3)"
 			:key="entry.id"
+			v-sheen
 			class="research-row"
 			v-reveal
 			:to="'/research#' + entry.id"

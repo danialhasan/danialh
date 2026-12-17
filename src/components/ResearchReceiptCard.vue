@@ -11,7 +11,7 @@ const index = ref(0);
 const plot = computed(() => props.receipt.plots[index.value]);
 </script>
 <template>
-	<article class="experiment" v-reveal :id="receipt.id">
+	<article class="experiment" v-reveal v-sheen :id="receipt.id">
 		<div class="eyeline">
 			<VerdictBadge :verdict="receipt.verdict" />{{ receipt.field
 			}}<time :datetime="receipt.date">{{ receipt.date }}</time>

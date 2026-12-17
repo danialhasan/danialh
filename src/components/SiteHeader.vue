@@ -68,7 +68,7 @@ function changeLook(value: Look) {
 			>
 		</nav>
 		<div class="actions">
-			<SiteLink to="/work" class="contact" @click="open = null"
+			<SiteLink v-sheen to="/work" class="contact" @click="open = null"
 				>Work with me <Icon name="arrow"
 			/></SiteLink>
 			<button

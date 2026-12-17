@@ -37,7 +37,7 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 					<a :href="PROFILE.links.remedys">Remedys.ai</a>.
 				</p>
 				<div class="hero-links">
-					<SiteLink class="lab-link" to="/research"
+					<SiteLink v-sheen class="lab-link" to="/research"
 						>Open Research Lab <Icon name="next"
 					/></SiteLink>
 					<SocialLinks />

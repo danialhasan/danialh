@@ -6,6 +6,7 @@ uniform float ribs;
 uniform float time;
 uniform float scroll;
 uniform vec3 pointer; // UV, strength
+uniform vec3 palette[7]; // iceA, iceB, iceC, violet, warm, warmWhite, violetGlow
 out vec4 pixel;
 
 float bell(float x) { return exp2(-x * x); }
@@ -58,11 +59,11 @@ vec3 metal(vec2 p, float dispersion, float light, float t) {
 
 	float violet = bell((x-.29-.035*sin(t))*8.);
 	float gold = smoothstep(.66, .94, x + .09*fold + .02*sin(t));
-	vec3 ice = mix(vec3(.27,.42,.84), vec3(.67,.85,1.), smoothstep(.24,.50,x));
-	ice = mix(ice, vec3(.29,.43,.67), smoothstep(.51,.70,x));
-	vec3 tint = mix(ice, vec3(.43,.19,.96), violet);
-	tint = mix(tint, vec3(1.,.68,.45), gold);
-	vec3 white = mix(vec3(.92,.96,1.), vec3(1.,.87,.65), gold);
+	vec3 ice = mix(palette[0], palette[1], smoothstep(.24,.50,x));
+	ice = mix(ice, palette[2], smoothstep(.51,.70,x));
+	vec3 tint = mix(ice, palette[3], violet);
+	tint = mix(tint, palette[4], gold);
+	vec3 white = mix(vec3(.92,.96,1.), palette[5], gold);
 
 	// Broad, defocused softboxes in the convex part of the metal.
 	float sky = .20 + .59*bell((w-.23)*6.) + .45*bell((w-.60)*9.);
@@ -72,7 +73,7 @@ vec3 metal(vec2 p, float dispersion, float light, float t) {
 	upper *= 1. - .71*bell((w-.1-.085*fold)*33.);
 	upper += .25*white*bell((w-.072-.085*fold)*63.);
 	upper *= .8+.22*sin(11.*x + 3.*w - t);
-	upper += violet*vec3(.24,.04,.21)*bell((w-.34)*8.);
+	upper += violet*palette[6]*bell((w-.34)*8.);
 	float cutoff = x - .17 - .105*y + .092*fold + .07*sin(y*4.6+t);
 	upper *= smoothstep(-.022,.048,cutoff);
 	upper += white*.76*bell(cutoff*168.) + tint*.53*bell(cutoff*57.);

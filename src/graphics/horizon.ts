@@ -1,4 +1,5 @@
 import fragment from './horizon.frag?raw';
+import { SURFACES, type SurfacePreset } from './surface';
 
 const vertex = `#version 300 es
 void main() {
@@ -43,38 +44,37 @@ export function createSurface(canvas: HTMLCanvasElement) {
 		ribs = uniform('ribs'),
 		time = uniform('time');
 	const pointer = uniform('pointer'),
-		scroll = uniform('scroll');
+		scroll = uniform('scroll'),
+		palette = uniform('palette');
 	return {
-		draw(seconds: number, count: number, [x, y, strength, offset]: number[]) {
+		draw(seconds: number, count: number, [x, y, strength, offset]: number[], colors: Float32Array) {
 			gl.viewport(0, 0, canvas.width, canvas.height);
 			gl.uniform2f(resolution, canvas.width, canvas.height);
 			gl.uniform1f(ribs, count);
 			gl.uniform1f(time, seconds);
 			gl.uniform3f(pointer, x, y, strength);
 			gl.uniform1f(scroll, offset);
+			gl.uniform3fv(palette, colors);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 		},
-		dispose: () => gl.deleteProgram(program),
+		dispose: () => {
+			gl.deleteProgram(program);
+			gl.getExtension('WEBGL_lose_context')?.loseContext();
+		},
 	};
 }
 
 // A still made of narrow gradient strips. A separate canvas also works after
 // context loss, when the browser can't give the WebGL canvas a 2D context.
-export function drawStill(canvas: HTMLCanvasElement, ribs: number) {
+export function drawStill(
+	canvas: HTMLCanvasElement,
+	ribs: number,
+	preset: SurfacePreset = 'spectral',
+) {
 	const ctx = canvas.getContext('2d');
 	if (!ctx) return;
 	const { width, height } = canvas;
-	const hues = [
-		'#333e73',
-		'#4951b7',
-		'#894ce2',
-		'#bdcaff',
-		'#9dd3ff',
-		'#688dbc',
-		'#596e91',
-		'#dfac8f',
-		'#ffcb87',
-	];
+	const hues = SURFACES[preset].stillHues;
 	for (let i = 0; i < width; i++) {
 		const x = i / width;
 		const center = (Math.floor(x * ribs) + 0.5) / ribs;
