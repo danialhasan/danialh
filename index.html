@@ -136,9 +136,7 @@
 					var look = new URLSearchParams(location.search).get('look');
 					if (look !== 'skyline' && look !== 'press' && look !== 'signal') look = 'liquid';
 					document.documentElement.dataset.look = look;
-					var surface = localStorage.getItem('danialh-surface');
-					if (surface !== 'platinum' && surface !== 'champagne') surface = 'spectral';
-					document.documentElement.dataset.surface = surface;
+					document.documentElement.dataset.surface = 'spectral';
 					var isDark =
 						look === 'liquid' || stored === 'dark' || (stored !== 'light' && (prefersDark || look === 'signal'));
 					document.documentElement.classList.toggle('dark', isDark);

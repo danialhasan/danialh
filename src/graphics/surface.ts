@@ -88,29 +88,12 @@ export function surfaceVector(name: SurfacePreset): Float32Array {
 	return new Float32Array(SURFACES[name].shaderPalette);
 }
 
-const STORAGE_KEY = 'danialh-surface';
-
-function readStored(): SurfacePreset {
-	try {
-		const raw = window.localStorage.getItem(STORAGE_KEY);
-		if (raw && raw in SURFACES) return raw as SurfacePreset;
-	} catch {
-		// Storage can be unavailable in private modes.
-	}
-	return 'spectral';
-}
-
-/** Shared across every horizon instance so hero and interior studies stay in sync. */
-export const surface = ref<SurfacePreset>(typeof window === 'undefined' ? 'spectral' : readStored());
+/** Locked to the default spectral finish across every horizon instance. */
+export const surface = ref<SurfacePreset>('spectral');
 
 export function applySurface(name: SurfacePreset) {
 	surface.value = name;
 	if (typeof document !== 'undefined') {
 		document.documentElement.dataset.surface = name;
-	}
-	try {
-		window.localStorage.setItem(STORAGE_KEY, name);
-	} catch {
-		// Ignore storage errors.
 	}
 }

@@ -1,14 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import { createSurface, drawStill } from '@/graphics/horizon';
-import {
-	SURFACES,
-	SURFACE_KEYS,
-	applySurface,
-	surface as activeSurface,
-	surfaceVector,
-	type SurfacePreset,
-} from '@/graphics/surface';
+import { surface as activeSurface, surfaceVector } from '@/graphics/surface';
 
 // Adaptive WebGL quality ladder: DPR cap steps down smoothly if frames run >24ms.
 const QUALITY_DPR = [2, 1.5, 1] as const;
@@ -20,7 +13,6 @@ const glass = ref<HTMLDivElement>();
 const canvas = ref<HTMLCanvasElement>();
 const still = ref<HTMLCanvasElement>();
 const live = ref(false);
-const paused = ref(false);
 const reduced = ref(false);
 const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 let renderer: ReturnType<typeof createSurface>;
@@ -40,11 +32,6 @@ const position = [0.5, 0.5, 0, 0];
 const target = [...position];
 const velocity = [0, 0, 0, 0];
 const palette = surfaceVector(activeSurface.value);
-let paletteTarget = surfaceVector(activeSurface.value);
-
-function snapPalette() {
-	palette.set(paletteTarget);
-}
 
 function redrawStatic() {
 	if (renderer) renderer.draw(seconds, ribs, position, palette);
@@ -53,7 +40,7 @@ function redrawStatic() {
 
 function render(now: number) {
 	frame = 0;
-	if (isStudy || !renderer || !visible || document.hidden || paused.value || reduced.value) return;
+	if (isStudy || !renderer || !visible || document.hidden || reduced.value) return;
 	const dt = Math.min(0.033, (now - (previous || now)) / 1000);
 	previous = now;
 	seconds += dt;
@@ -64,10 +51,6 @@ function render(now: number) {
 		const decay = Math.exp(-frequency * dt);
 		position[i] = target[i] + (displacement + dt * gradient) * decay;
 		velocity[i] = (velocity[i] - dt * frequency * gradient) * decay;
-	}
-	const blend = 1 - Math.exp(-dt * 4);
-	for (let i = 0; i < palette.length; i++) {
-		palette[i] += (paletteTarget[i] - palette[i]) * blend;
 	}
 	renderer.draw(seconds, ribs, position, palette);
 
@@ -95,8 +78,7 @@ function sync() {
 	reduced.value = media.matches;
 	previous = 0;
 	frames = 0;
-	if (reduced.value || paused.value) {
-		snapPalette();
+	if (reduced.value) {
 		redrawStatic();
 		return;
 	}
@@ -130,15 +112,6 @@ function lost(event: Event) {
 	sync();
 }
 
-function toggle() {
-	paused.value = !paused.value;
-	sync();
-}
-
-function chooseSurface(name: SurfacePreset) {
-	applySurface(name);
-}
-
 function move(event: PointerEvent) {
 	if (!frame) return;
 	const rect = glass.value!.getBoundingClientRect();
@@ -154,14 +127,6 @@ function leave() {
 function scroll() {
 	if (visible) target[3] = Math.min(1, window.scrollY / window.innerHeight);
 }
-
-watch(activeSurface, (name) => {
-	paletteTarget = surfaceVector(name);
-	if (isStudy || !live.value || paused.value || reduced.value || !visible) {
-		snapPalette();
-		redrawStatic();
-	}
-});
 
 onMounted(() => {
 	setup();
@@ -208,34 +173,6 @@ onUnmounted(() => {
 			@webglcontextrestored="setup"
 		/>
 		<canvas ref="still" v-show="!live" aria-hidden="true" />
-		<div v-if="!isStudy" class="wrap playback">
-			<div class="surface-bar">
-				<div class="surface-group" role="group" aria-label="Surface finish">
-					<button
-						v-for="key in SURFACE_KEYS"
-						:key="key"
-						type="button"
-						class="surface-btn"
-						:aria-pressed="activeSurface === key"
-						@click="chooseSurface(key)"
-					>
-						{{ SURFACES[key].label }}
-					</button>
-				</div>
-				<button
-					v-if="live && !reduced"
-					type="button"
-					class="pause-btn"
-					:aria-label="paused ? 'Play liquid metal animation' : 'Pause liquid metal animation'"
-					@click="toggle"
-				>
-					<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-						<path v-if="paused" d="M4 2.5v11L13 8z" />
-						<path v-else d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z" />
-					</svg>
-				</button>
-			</div>
-		</div>
 	</div>
 </template>
 
