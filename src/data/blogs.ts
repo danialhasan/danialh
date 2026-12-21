@@ -85,10 +85,10 @@ export const BLOG_POSTS: BlogPost[] = [
 				],
 			},
 			{
-				heading: 'Stand on Giants vs. DIY From Scratch',
+				heading: 'Reuse Open-Source vs. Build From Scratch',
 				paragraphs: [
 					'Inside the interactive guide at /stack-2027/, every one of the 24 workload-by-layer cells gives you two parallel paths.',
-					'Stand on Giants tells you which open-source repo or checkpoint gets you to a working outcome fastest today. DIY From Scratch gives you one small bounded exercise to build once so you keep real engineering intuition.',
+					'Reuse Open-Source tells you which open-source repo or checkpoint gets you to a working outcome fastest today. Build From Scratch gives you one small bounded exercise to write once so you keep real engineering intuition.',
 					'Every lab number in the guide and the explainer film above is loaded programmatically from raw JSON receipts and checked by an independent audit script.',
 				],
 			},
