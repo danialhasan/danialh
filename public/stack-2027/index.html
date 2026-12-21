@@ -88,8 +88,18 @@ h1{font-size:clamp(37px,3.25vw,48px);letter-spacing:-.048em}
 .flow-label{color:var(--muted);padding-top:3px;letter-spacing:.9px}
 .flow dt:last-of-type{color:var(--teal)}
 .flow dd:last-child{color:var(--ink)}
-.illustration{width:100%;margin-inline:auto}
-.illustration svg{width:100%;height:auto;overflow:visible}
+.illustration{width:100%;margin-inline:auto;position:relative;border:1px solid var(--line);border-radius:6px;background:#080a0e;overflow:hidden}
+.illustration canvas{display:block;width:100%;height:auto;aspect-ratio:450 / 278}
+.sim-hud{position:absolute;top:7px;right:7px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:4px 8px;border-radius:4px;background:rgba(8,10,14,.82);border:1px solid #242b36;backdrop-filter:blur(6px);font:9.5px/1.28 var(--mono);pointer-events:none;max-width:240px}
+.sim-hud-top{display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap}
+.sim-dot{width:5.5px;height:5.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:sim-pulse 1.5s ease-in-out infinite;flex-shrink:0}
+.sim-hud.paused .sim-dot{animation:none;opacity:.45;box-shadow:none}
+.sim-stat{color:var(--muted);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:224px}
+.sim-toggle{position:absolute;bottom:8px;right:8px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:3px;background:rgba(13,17,24,.88);border:1px solid #29313e;color:var(--copy);font:10px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.4px}
+.sim-toggle:hover{border-color:var(--accent);color:var(--ink)}
+.sim-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#161b23;pointer-events:none}
+.sim-bar i{display:block;height:100%;width:0;background:var(--accent);transition:none}
+@keyframes sim-pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .split{padding:21px 0 17px;border-block:1px solid #262b34}
 .inspector h3{font-size:16px;letter-spacing:-.25px;margin-bottom:15px;font-weight:560}
 .steps{list-style:none;padding:0;display:grid;gap:11px}
@@ -361,197 +371,615 @@ function icon(key,n=19) {
   return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+symbols[key]+'</svg>';
 }
 
-// Orthographic construction lines. All dimensions below are drawing coordinates.
-function schematic(route,level,focus) {
-  const mint="#42dbc4", steel="#9daebb", light="#c9d4db", quiet="#536474";
-  const active=level>3?"#f5ae38":mint;
-  let art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 242" role="img" aria-label="'+safe(route.name+" / "+focus)+'">'+
-    '<defs><pattern id="dot" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".75" fill="#303740"/></pattern></defs>'+
-    '<rect x="0" y="0" width="450" height="242" fill="url(#dot)"/><g stroke-linejoin="round" stroke-linecap="round">';
-  const f=n=>Number(n.toFixed(2));
-  const p=(x,y,z=0)=>[f(222+.94*x-.54*y),f(153+.265*x+.43*y-z)];
-  const a=(x,y,r,c,s,w=1)=>{art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'};
-  function path(v,c=steel,w=1,fill="none",dash="") {
-    art+='<path d="M'+v.map(t=>t.join(" ")).join("L")+(fill=="none"?"":"Z")+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+// Live 60 FPS 3D-projected workload execution engine (analytic 3D IK, live cloth fold, sliding drawer, Roborock handoff, flexing wire harness).
+const simState={routeId:"laundry",level:0,focus:"",paused:false,t0:performance.now(),elapsed:0,raf:0};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const lerp3=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const seg=(u,a,b)=>ease((u-a)/(b-a));
+
+// Analytic 3D two-link inverse kinematics with pole vector so articulated arms bend smoothly without stretching.
+function solveIK(base,wrist,L1,L2,pole){
+  const dx=wrist[0]-base[0],dy=wrist[1]-base[1],dz=wrist[2]-base[2];
+  const dist=Math.hypot(dx,dy,dz)||1e-4;
+  const maxD=Math.max(1e-3,L1+L2-2);
+  const minD=Math.abs(L1-L2)+2;
+  const d=clamp(dist,minD,maxD);
+  const ux=dx/dist,uy=dy/dist,uz=dz/dist;
+  const a=(L1*L1-L2*L2+d*d)/(2*d);
+  const h=Math.sqrt(Math.max(0,L1*L1-a*a));
+  // Gram-Schmidt pole orthogonalization
+  const dot=pole[0]*ux+pole[1]*uy+pole[2]*uz;
+  let px=pole[0]-dot*ux,py=pole[1]-dot*uy,pz=pole[2]-dot*uz;
+  const pn=Math.hypot(px,py,pz)||1;
+  px/=pn;py/=pn;pz/=pn;
+  return [base[0]+a*ux+h*px,base[1]+a*uy+h*py,base[2]+a*uz+h*pz];
+}
+
+function mountSim(route,lvl,focusText){
+  simState.routeId=route.id;
+  simState.level=lvl;
+  simState.focus=focusText;
+  const host=$("diagram");
+  if(!host.querySelector("canvas")){
+    host.innerHTML='<canvas width="900" height="556" role="img" aria-label="'+safe(route.name+" live simulation")+'"></canvas>'+
+      '<div class="sim-hud" id="sim-hud"><div class="sim-hud-top"><i class="sim-dot"></i><span id="sim-phase"></span></div>'+
+      '<div class="sim-stat" id="sim-stat"></div></div>'+
+      '<button type="button" class="sim-toggle" id="sim-toggle" aria-label="Pause or resume live simulation">Pause</button>'+
+      '<div class="sim-bar"><i id="sim-prog"></i></div>';
+    $("sim-toggle").onclick=()=>{
+      simState.paused=!simState.paused;
+      if(!simState.paused)simState.t0=performance.now()-simState.elapsed*1000;
+      $("sim-hud").classList.toggle("paused",simState.paused);
+      $("sim-toggle").textContent=simState.paused?"Play":"Pause";
+    };
   }
-  const line=(v,c=steel,w=1,d="")=>path(v.map(t=>p(...t)),c,w,"none",d);
-  const face=(v,fill,c=steel,w=.92)=>path(v.map(t=>p(...t)),c,w,fill);
+  const cv=host.querySelector("canvas");
+  cv.setAttribute("aria-label",route.name+" / "+focusText+" live simulation");
+  if(!simState.raf){
+    const tick=now=>{
+      if(!simState.paused)simState.elapsed=(now-simState.t0)/1000;
+      renderSimFrame(cv,simState.routeId,simState.level,simState.focus,simState.elapsed);
+      simState.raf=requestAnimationFrame(tick);
+    };
+    simState.raf=requestAnimationFrame(tick);
+  }else{
+    renderSimFrame(cv,simState.routeId,simState.level,simState.focus,simState.elapsed);
+  }
+}
+
+function renderSimFrame(cv,routeId,lvl,focusText,sec){
+  const W=450,H=278;
+  const dpr=Math.min(window.devicePixelRatio||2,2.5);
+  const rw=Math.round(W*dpr),rh=Math.round(H*dpr);
+  if(cv.width!==rw||cv.height!==rh){cv.width=rw;cv.height=rh;}
+  const ctx=cv.getContext("2d");
+  ctx.save();
+  ctx.scale(dpr,dpr);
+  ctx.lineJoin="round";
+  ctx.lineCap="round";
+
+  const mint="#42dbc4",amber="#f5ae38",steel="#9daebb",light="#c9d4db",quiet="#536474";
+  const active=lvl>3?amber:mint;
+  const cycle=11.0;
+  const u=(sec%cycle)/cycle;
+  if($("sim-prog"))$("sim-prog").style.width=(u*100).toFixed(1)+"%";
+
+  // Drafting dot background
+  ctx.fillStyle="#080a0e";
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#242b35";
+  for(let x=6;x<W;x+=13){
+    for(let y=6;y<H;y+=13){
+      ctx.fillRect(x-.5,y-.5,1.2,1.2);
+    }
+  }
+
+  const p=(x,y,z=0)=>[222+.94*x-.54*y,182+.265*x+.43*y-z];
+  const poly=(pts,fill,stroke,lw=1,dash=null)=>{
+    ctx.beginPath();
+    for(let i=0;i<pts.length;i++){
+      if(i===0)ctx.moveTo(pts[i][0],pts[i][1]);
+      else ctx.lineTo(pts[i][0],pts[i][1]);
+    }
+    if(fill)ctx.closePath();
+    if(dash)ctx.setLineDash(dash);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+    if(dash)ctx.setLineDash([]);
+  };
+  const line=(pts3,c=steel,w=1,dash=null)=>poly(pts3.map(t=>p(...t)),null,c,w,dash);
+  const face=(pts3,fill,c=steel,w=.92)=>poly(pts3.map(t=>p(...t)),fill,c,w);
+  const circ=(x,y,r,fill,stroke,w=1)=>{
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke();}
+  };
   const palettes=[
     ["#161c24","#232c36","#374451",steel],
     ["#101a20","#1a2730","#202f3c",quiet],
     ["#0b302e","#135048","#19665c",mint],
-    ["#293543","#455461","#647585",light]
+    ["#293543","#455461","#647585",light],
+    ["#352512","#543918","#6f4b1d",amber]
   ];
-  function box(x,y,z,dx,dy,dz,t=0) {
+  const box=(x,y,z,dx,dy,dz,t=0)=>{
     const [l,front,top,c]=palettes[t],X=x+dx,Y=y+dy,Z=z+dz;
     face([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],l,c);
     face([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],front,c);
     face([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],top,c);
-  }
-  function ring(x,y,z,w,d,c=steel,thick=1) {
-    line([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z]],c,thick);
-  }
-  function drum(x,y,z,r,h,t=0) {
-    const [l,front,top,c]=palettes[t], [u,v]=p(x,y,z),s=r*.45;
-    art+='<path d="M'+(u-r)+' '+(v-h)+'v'+h+'a'+r+' '+s+' 0 0 0 '+2*r+' 0v-'+h+'Z" fill="'+front+'" stroke="'+c+'"/>';
-    art+='<ellipse cx="'+u+'" cy="'+(v-h)+'" rx="'+r+'" ry="'+s+'" stroke="'+c+'" fill="'+top+'"/>';
-  }
-  function limb(from,to,w) {
-    const [x,y]=p(...from),[X,Y]=p(...to),d=Math.hypot(X-x,Y-y);
+  };
+  const ring=(x,y,z,w,d,c=steel,thick=1)=>line([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z]],c,thick);
+  const drum=(x,y,z,r,h,t=0)=>{
+    const [l,front,top,c]=palettes[t],[uu,vv]=p(x,y,z),s=r*.45;
+    ctx.beginPath();
+    ctx.moveTo(uu-r,vv-h);
+    ctx.lineTo(uu-r,vv);
+    ctx.ellipse(uu,vv,r,s,0,Math.PI,0,true);
+    ctx.lineTo(uu+r,vv-h);
+    ctx.closePath();
+    ctx.fillStyle=front;ctx.fill();
+    ctx.strokeStyle=c;ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(uu,vv-h,r,s,0,0,Math.PI*2);
+    ctx.fillStyle=top;ctx.fill();
+    ctx.strokeStyle=c;ctx.stroke();
+  };
+  const limb=(from,to,w)=>{
+    const [x,y]=p(...from),[X,Y]=p(...to),d=Math.hypot(X-x,Y-y)||1;
     const U=-(Y-y)/d*w,V=(X-x)/d*w;
-    path([[x+U,y+V],[X+U,Y+V],[X-U,Y-V],[x-U,y-V]],steel,1,"#354352");
-    path([[x-.55*U,y-.55*V],[X-.55*U,Y-.55*V]],light,1.4);
-    path([[x+.64*U,y+.64*V],[X+.64*U,Y+.64*V]],"#101822",2.4);
-  }
-  function bearing(pt,r=9) {
+    poly([[x+U,y+V],[X+U,Y+V],[X-U,Y-V],[x-U,y-V]],"#354352",steel,1);
+    poly([[x-.55*U,y-.55*V],[X-.55*U,Y-.55*V]],null,light,1.3);
+    poly([[x+.64*U,y+.64*V],[X+.64*U,Y+.64*V]],null,"#101822",2.2);
+  };
+  const bearing=(pt,r=8.5,glow=false)=>{
     const [x,y]=p(...pt);
-    a(x,y,r,"#1d2630",light);
-    a(x,y,r*.64,"#475567",steel,.9);
-    a(x,y,r*.27,"#101820",mint,.9);
-  }
-  function grip(x,y,z) {
-    box(x-7,y-5,z+15,14,10,8,3);
-    for(let s of [-1,1]){
-      line([[x+s*5,y+2,z+15],[x+s*6,y+2,z+6],[x+s*3,y+2,z+2]],light,2.5);
-      line([[x+s*3,y+2,z+2],[x+s*3,y+2,z-1]],mint,2);
+    circ(x,y,r,"#1d2630",glow?active:light,1);
+    circ(x,y,r*.64,"#475567",steel,.85);
+    circ(x,y,r*.27,"#101820",glow?active:mint,.9);
+  };
+  const grip=(x,y,z,openAmt=0.4,pinchGlow=false)=>{
+    const sp=3+openAmt*4.5;
+    box(x-7,y-5,z+14,14,10,7,3);
+    const padColor=pinchGlow?amber:mint;
+    for(const s of [-1,1]){
+      line([[x+s*5,y+2,z+14],[x+s*(sp+2.5),y+2,z+6],[x+s*sp,y+2,z+2]],light,2.3);
+      line([[x+s*sp,y+2,z+2],[x+s*sp,y+2,z-1]],padColor,2.1);
     }
-    drum(x,y,z+25,6,5);
-  }
-  function robot(base,elbow,end) {
-    const [x,y,z]=base, [u,v,w]=end;
-    drum(x,y,z,15,5);drum(x,y,z+5,11,12,3);
-    const b=[x,y,z+17],wrist=[u,v,w+31];
-    limb(b,elbow,8);limb(elbow,wrist,6.5);
-    bearing(b);bearing(elbow,10);grip(u,v,w);bearing(wrist,7);
-  }
-  function bench(x,y,w,d,h) {
-    for(let i of [x+4,x+w-10])for(let j of [y+4,y+d-9])box(i,j,0,6,5,h-5,1);
+    drum(x,y,z+23,5.5,4.5);
+    if(pinchGlow){
+      const [gx,gy]=p(x,y,z+1);
+      circ(gx,gy,6.5,"rgba(66,219,196,.14)",active,.9);
+    }
+  };
+  const robot=(base,end,L1,L2,pole,openAmt=0.4,pinchGlow=false)=>{
+    const [x,y,z]=base,[u1,v1,w1]=end;
+    drum(x,y,z,14,5);drum(x,y,z+5,10,11,3);
+    const b=[x,y,z+16],wrist=[u1,v1,w1+28];
+    const elbow=solveIK(b,wrist,L1,L2,pole);
+    limb(b,elbow,7.4);limb(elbow,wrist,6.0);
+    bearing(b,8.5,lvl===6);bearing(elbow,9.5,lvl===6);
+    grip(u1,v1,w1,openAmt,pinchGlow);
+    bearing(wrist,6.5,lvl===6);
+    return {b,elbow,wrist};
+  };
+  const bench=(x,y,w,d,h)=>{
+    for(const i of [x+4,x+w-10])for(const j of [y+4,y+d-9])box(i,j,0,6,5,h-5,1);
     box(x,y,h-6,w,d,6);
     ring(x+4,y+4,h+.1,w-8,d-8,"#637383",.65);
+  };
+
+  // Floor grid & corner registration brackets
+  for(let j=-72;j<=72;j+=24)line([[-178,j,0],[178,j,0]],"#1c252f",.65);
+  for(let i=-168;i<=168;i+=24)line([[i,-72,0],[i,72,0]],"#1c252f",.65);
+  for(const x of [6,W-6])for(const y of [6,H-6]){
+    poly([[x+(x<15?8:-8),y],[x,y],[x,y+(y<15?8:-8)]],null,quiet,.9);
   }
-  function tag(pos) {
-    const [x,y]=p(...pos);
-    const edge=20+focus.length*8;
-    path([[edge,222],[Math.max(edge+10,x-24),222],[x,y]],active,.9,"none","3 3");
-    a(x,y,5,"#0a181d",active,1.1); a(x,y,2,active,active,.5);
-    art+='<text x="12" y="226" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="'+active+'">'+safe(focus)+'</text>';
-  }
-  // Shared floor plane and registration marks.
-  for(let j=-72;j<=72;j+=24)line([[-178,j,0],[178,j,0]],"#25303b",.6);
-  for(let i=-168;i<=168;i+=24)line([[i,-72,0],[i,72,0]],"#25303b",.6);
-  for(let x of [5,445])for(let y of [5,237]){
-    path([[x+(x<10?7:-7),y],[x,y],[x,y+(y<10?7:-7)]],quiet,.85);
-  }
-  if(route.id==="laundry"){
-    // Three drawer fronts and sliding rails.
+
+  let phaseName="",statText="",tagPos=[0,0,40];
+
+  if(routeId==="laundry"){
+    // --- WORKLOAD 1: LIVE LAUNDRY HALF-FOLD -> MIDDLE DRAWER PUT-AWAY -> FLUSH CLOSE ---
+    // Phase schedule along u in [0,1):
+    // 0.00-0.14 approach & pinch | 0.14-0.42 AVBD half-fold | 0.42-0.56 open middle drawer
+    // 0.56-0.78 regrasp & carry to drawer | 0.78-0.91 close drawer flush | 0.91-1.00 verify & reset
+    let foldP=0, drawerD=0, carryP=0, towelInDrawer=false, lOpen=0.8, rOpen=0.8, lPinch=false, rPinch=false;
+    const lBase=[-78,36,42], rBase=[78,-26,42];
+    const lHome=[-66,22,74], rHome=[62,-12,74];
+    const lCorner=[-52,44,44], rCorner=[52,44,44];
+    const lFolded=[-52,-32,48], rFolded=[52,-32,48];
+    const drawerHandleClosed=[145,5,58], drawerHandleOpen=[145,35,58];
+    const trayCenter=[142,20,56];
+
+    let lEnd=lHome.slice(), rEnd=rHome.slice();
+
+    if(u<0.14){
+      const k=seg(u,0,0.14);
+      lEnd=lerp3(lHome,lCorner,k);
+      rEnd=lerp3(rHome,rCorner,k);
+      lOpen=lerp(0.85,0.08,seg(u,0.09,0.14));
+      rOpen=lOpen;
+      lPinch=rPinch=u>0.11;
+      phaseName="PINCH FRONT CORNERS";
+      statText=u>0.11?"PAD L/R 0.47 N / 0.50 N":"APPROACHING HEM";
+    }else if(u<0.42){
+      foldP=seg(u,0.14,0.38);
+      const lift=Math.sin(Math.PI*foldP)*44;
+      lEnd=[lerp(lCorner[0],lFolded[0],foldP),lerp(lCorner[1],lFolded[1],foldP),lerp(44,49,foldP)+lift];
+      rEnd=[lerp(rCorner[0],rFolded[0],foldP),lerp(rCorner[1],rFolded[1],foldP),lerp(44,49,foldP)+lift];
+      const rel=seg(u,0.38,0.42);
+      lOpen=lerp(0.08,0.75,rel);rOpen=lOpen;
+      lPinch=rPinch=u<0.38;
+      if(u>=0.38){lEnd[2]+=rel*18;rEnd[2]+=rel*18;}
+      const spanMm=Math.round(lerp(300,150,foldP));
+      phaseName="AVBD HALF-FOLD";
+      statText="SPAN "+spanMm+" MM | 0 PINS";
+    }else if(u<0.56){
+      foldP=1;
+      const k1=seg(u,0.42,0.48), k2=seg(u,0.48,0.56);
+      drawerD=lerp(0,30,k2);
+      lEnd=lerp3([-52,-32,67],[-48,-12,68],k1);
+      rEnd=u<0.48?lerp3([52,-32,67],drawerHandleClosed,k1):lerp3(drawerHandleClosed,drawerHandleOpen,k2);
+      rOpen=u<0.47?0.75:0.1;
+      rPinch=u>=0.47;
+      phaseName="PULL MIDDLE DRAWER";
+      statText="TRAVEL "+Math.round(drawerD*10.07)+" MM";
+    }else if(u<0.78){
+      foldP=1; drawerD=30;
+      const g1=seg(u,0.56,0.62);
+      const mv=seg(u,0.62,0.74);
+      const rl=seg(u,0.74,0.78);
+      carryP=mv;
+      towelInDrawer=mv>0.92;
+      const lPick=[-28,-12,48], rPick=[22,-12,48];
+      const rDrop=[trayCenter[0],trayCenter[1],trayCenter[2]+10];
+      if(u<0.62){
+        lEnd=lerp3([-48,-12,68],lPick,g1);
+        rEnd=lerp3(drawerHandleOpen,rPick,g1);
+        lOpen=rOpen=lerp(0.8,0.1,seg(u,0.59,0.62));
+      }else if(u<0.74){
+        // Left arm hands off cleanly at bench edge then returns home (stays well inside reach!) while right arm carries folded towel into the middle drawer
+        const handoff=seg(mv,0,0.45);
+        const lBack=seg(mv,0.45,1.0);
+        const lMid=[12,-10,72];
+        lEnd=mv<0.45?lerp3(lPick,lMid,handoff):lerp3(lMid,lHome,lBack);
+        lOpen=mv<0.42?0.1:lerp(0.1,0.8,seg(mv,0.42,0.55));
+        lPinch=mv<0.42;
+        const arcZ=Math.sin(Math.PI*mv)*42;
+        rEnd=[lerp(rPick[0],rDrop[0],mv),lerp(rPick[1],rDrop[1],mv),lerp(rPick[2],rDrop[2],mv)+arcZ];
+        rOpen=0.1; rPinch=true;
+      }else{
+        lEnd=lHome;
+        rEnd=[rDrop[0],rDrop[1],rDrop[2]+rl*20];
+        lOpen=0.8; rOpen=lerp(0.1,0.85,rl);
+      }
+      phaseName="CARRY TO MIDDLE TRAY";
+      statText=towelInDrawer?"130/130 VERTS IN TRAY":"SUPPORT 0.77 N";
+    }else if(u<0.91){
+      foldP=1; carryP=1; towelInDrawer=true;
+      const a1=seg(u,0.78,0.82), cl=seg(u,0.82,0.91);
+      drawerD=lerp(30,0,cl);
+      lEnd=lHome;
+      rEnd=u<0.82?lerp3([trayCenter[0],trayCenter[1],trayCenter[2]+30],drawerHandleOpen,a1):lerp3(drawerHandleOpen,drawerHandleClosed,cl);
+      rOpen=u<0.81?0.8:0.12; rPinch=u>=0.81&&u<0.90;
+      phaseName="CLOSE FLUSH";
+      statText="GAP "+(drawerD*10).toFixed(1)+" MM -> 0.00 MM";
+    }else{
+      const rst=seg(u,0.91,1.0);
+      foldP=0; carryP=0; towelInDrawer=false; drawerD=0;
+      lEnd=lerp3(lHome,lHome,rst);
+      rEnd=lerp3(drawerHandleClosed,rHome,rst);
+      lOpen=rOpen=0.8;
+      phaseName="PUT-AWAY VERIFIED";
+      statText="FLUSH 0.000017 MM | OK";
+    }
+
+    // Dresser cabinet + 3 sliding drawers (middle drawer j=1 actively animates!)
     box(104,-66,0,81,66,119);
     for(let j=2;j>=0;j--){
-      const z=6+36*j,d=j===0?30:0;
-      if(d){
+      const z=6+36*j, d=(j===1)?drawerD:0;
+      if(d>0.5){
         box(108,0,z,73,d,24,1);
-        box(112,3,z+24,65,d-5,1,1);
-        for(let h of [0,3,6])box(122,6,z+26+h,44,16,2.2,2);
+        box(112,3,z+24,65,Math.max(1,d-5),1,1);
+        if(towelInDrawer){
+          for(let h of [0,3,6])box(122,6,z+25+h,44,Math.min(16,Math.max(4,d-8)),2.4,2);
+        }
       }
-      box(107,d,z,75,3,32);
+      box(107,d,z,75,3,32,j===1&&lvl===5?4:0);
       box(134,d+3,z+20,22,4,2,3);
       line([[109,d+3,z+3],[180,d+3,z+3]],quiet,.6);
     }
     box(101,-68,119,87,71,3,3);
-    // Open hamper with a ribbed wall and a folded rim.
+    if(u>=0.91){
+      ring(106,3,42,77,3,mint,1.8);
+    }
+
+    // Open hamper left
     const X=-181,Y=-3,S=64;
     face([[X,Y,66],[X+S,Y,66],[X+S,Y+S,66],[X,Y+S,66]],"#0a1118",steel);
-    for(let j=10;j<50;j+=9){
-      line([[X+j,Y+5,65],[X+j+13,Y+25,57],[X+j+10,Y+45,65]],quiet);
-    }
+    for(let j=10;j<50;j+=9)line([[X+j,Y+5,65],[X+j+13,Y+25,57],[X+j+10,Y+45,65]],quiet);
     face([[X+S,Y,66],[X+S,Y+S,66],[X+S-6,Y+S-5,0],[X+S-6,Y+5,0]],"#19212b");
     face([[X,Y+S,66],[X+S,Y+S,66],[X+S-6,Y+S-5,0],[X+6,Y+S-5,0]],"#232f3a");
     for(let k=1;k<10;k++){
       line([[X+S*k/10,Y+S,60],[X+6+52*k/10,Y+S-5,6]],"#617180",.8);
       line([[X+S,Y+S*k/10,60],[X+S-6,Y+5+54*k/10,6]],quiet,.8);
     }
-    for(let k=1;k<5;k++)line([[X+k,Y+S-k,66-k*13],[X+S-k,Y+S-k,66-k*13],[X+S-k,Y+k,66-k*13]],quiet,.8);
-    ring(X,Y,66,S,S,light,1.4);ring(X+4,Y+4,66,S-8,S-8,quiet,.8);
-    line([[X,Y+S,61],[X+S,Y+S,61],[X+S,Y,61]],light,1.2);
-    // Two arms lift the near hem of a flexible mesh.
+    ring(X,Y,66,S,S,light,1.3);
+
+    // Folding bench
     bench(-94,-52,188,111,42);
-    const pt=(i,j)=>{
-      const t=i/20,u=j/15, curve=Math.max(0,u-.53)/.47;
-      return [(t-.5)*111,-34+156*u-92*u*u*u,43+curve*curve*(30-9*Math.sin(Math.PI*t))+
-          (Math.sin(t*19+u*3)+.8*Math.cos(t*10-u*4))*(.75+curve*1.5)*Math.sin(Math.PI*t)];
-    };
-    for(let j=0;j<15;j++){
-      const band=[];
-      for(let i=0;i<=20;i++)band.push(pt(i,j));
-      for(let i=20;i>=0;i--)band.push(pt(i,j+1));
-      face(band,j>=9?"#115149":"#0c3736",mint,.55);
-      for(let i=0;i<=20;i++)line([pt(i,j),pt(i,j+1)],mint,i%5?.5:1);
+
+    // Live deformable cloth mesh (on bench during fold, or carried in mid-air during transfer!)
+    if(!towelInDrawer){
+      const fadeIn=u>0.91?seg(u,0.92,0.98):1;
+      ctx.globalAlpha=fadeIn;
+      if(carryP>0.01){
+        // Folded towel stack carried cleanly by right wrist into the open middle drawer
+        const cx=rEnd[0]-4, cy=rEnd[1], cz=rEnd[2]-4;
+        box(cx-24,cy-12,cz,48,22,5,2);
+        box(cx-24,cy-12,cz+5,48,22,4,2);
+      }else{
+        const pt=(i,j)=>{
+          const tx=i/14, vv=j/10;
+          const x=(tx-.5)*104;
+          const yFlat=-34+vv*78;
+          if(vv<=0.5){
+            const ripple=Math.sin(tx*12+sec*1.5)*0.45*Math.sin(Math.PI*tx);
+            return [x,yFlat,43+ripple];
+          }
+          // Front half hinges smoothly around crease line (vv=0.5, y=5) as foldP goes 0->1
+          const s=(vv-0.5)*2; // 0 at crease .. 1 at near hem
+          const ang=foldP*Math.PI;
+          const r=s*39;
+          const sag=Math.sin(Math.PI*foldP)*Math.sin(Math.PI*s)*10*(0.7+0.3*Math.sin(Math.PI*tx));
+          const y=5+r*Math.cos(ang);
+          const z=43+r*Math.sin(ang)+foldP*3.2*s+sag;
+          return [x,y,z];
+        };
+        for(let j=0;j<10;j++){
+          const band=[];
+          for(let i=0;i<=14;i++)band.push(pt(i,j));
+          for(let i=14;i>=0;i--)band.push(pt(i,j+1));
+          face(band,j>=5?"#12564d":"#0c3736",mint,.55);
+        }
+        for(let i=0;i<=14;i+=2){
+          const col=[];
+          for(let j=0;j<=10;j++)col.push(pt(i,j));
+          line(col,mint,i===0||i===14?1.3:.5);
+        }
+      }
+      ctx.globalAlpha=1;
     }
-    for(let i=0;i<=20;i+=20)line(Array.from({length:16},(_,j)=>pt(i,j)),mint,1.4);
-    for(let side of [-1,1]){
-      const end=pt(side<0?0:20,15);
-      robot([side*78,side<0?36:-26,42],side<0?[-113,-10,97]:[95,-28,122],end);
-      line([[end[0],end[1],42],end],mint,.8,"2 3");
+
+    // Layer-aware live overlays on Laundry
+    if(lvl===0){
+      const scanY=lerp(-40,48,(sec*0.45)%1);
+      line([[-62,scanY,43],[62,scanY,43]],mint,1.5,[4,3]);
+    }else if(lvl===2){
+      // Dotted 30 Hz future trajectory arc
+      const arcPts=[];
+      for(let k=0;k<=12;k++){const fk=k/12;arcPts.push([lerp(lCorner[0],lFolded[0],fk),lerp(lCorner[1],lFolded[1],fk),44+Math.sin(Math.PI*fk)*44]);}
+      line(arcPts,mint,1.2,[3,3]);
+    }else if(lvl===4){
+      ring(-56,-36,44,112,84,amber,1.1);
     }
-    tag([pt(0,15),pt(10,10),pt(20,15),pt(0,9),pt(10,13),[140,34,28],[104,34,39],[178,3,87]][level]);
-  }else if(route.id==="den"){
-    // A shelf, an articulated pickup, the obstacle and the under-desk bay.
-    for(let x of [63,175])for(let y of [-72,-4])box(x,y,0,6,6,130,1);
+
+    // Render live IK dual arms
+    robot(lBase,lEnd,88,82,[-0.6,-0.2,1],lOpen,lPinch);
+    robot(rBase,rEnd,96,90,[0.6,-0.25,1],rOpen,rPinch);
+
+    tagPos=[lCorner,[0,5,54],rEnd,lEnd,[0,-10,56],[145,drawerD+3,62],[104,drawerD+3,52],[178,3,74]][lvl];
+  }else if(routeId==="den"){
+    // --- WORKLOAD 2: UNDOCK -> LIFT CARTON OVER FOOTREST -> SCAN FLOOR -> PARK -> START ROBOROCK ---
+    let baseX=-52, mastExt=1, cartonPos=[32,26,0], armEnd=[39,31,39], armOpen=0.6, armPinch=false;
+    let scanOn=false, roboX=147, roboY=49, handoffPulse=0;
+    const dockX=96, workX=-44;
+    const floorBox=[32,26,0], shelfBox=[-146,-26,51];
+
+    if(u<0.18){
+      const k=seg(u,0,0.18);
+      baseX=lerp(dockX,workX,k);
+      mastExt=seg(u,0.06,0.18);
+      cartonPos=floorBox;
+      armEnd=[baseX+28,16,52+mastExt*38];
+      phaseName="UNDOCK & TELESCOPE";
+      statText="MAST "+Math.round(lerp(491,693,mastExt))+" MM";
+    }else if(u<0.44){
+      baseX=workX; mastExt=1;
+      if(u<0.26){
+        const k=seg(u,0.18,0.26);
+        armEnd=lerp3([baseX+28,16,90],[42,32,38],k);
+        armOpen=lerp(0.8,0.1,seg(u,0.23,0.26));
+        armPinch=u>0.24;
+        cartonPos=floorBox;
+        phaseName="REACH OVER FOOTREST";
+        statText="DIVIDER GAP 112.5 MM";
+      }else{
+        const k=seg(u,0.26,0.44);
+        const arcZ=Math.sin(Math.PI*k)*52;
+        cartonPos=[lerp(floorBox[0],shelfBox[0],k),lerp(floorBox[1],shelfBox[1],k),lerp(floorBox[2],shelfBox[2],k)+arcZ];
+        armEnd=[cartonPos[0]+14,cartonPos[1]+10,cartonPos[2]+36];
+        armOpen=0.1; armPinch=true;
+        phaseName="TRANSFER TO SHELF";
+        statText="LOAD 1.4 N | OVER BAR";
+      }
+    }else if(u<0.58){
+      baseX=workX; mastExt=1; cartonPos=shelfBox;
+      const k=seg(u,0.44,0.54);
+      armEnd=lerp3([shelfBox[0]+14,shelfBox[1]+10,shelfBox[2]+36],[baseX+20,10,82],k);
+      armOpen=0.8; scanOn=true;
+      phaseName="SCAN FLOOR CLEARANCE";
+      statText="C5 VERIFY | 0 OBSTRUCTIONS";
+    }else if(u<0.76){
+      cartonPos=shelfBox;
+      mastExt=1-seg(u,0.58,0.68);
+      baseX=lerp(workX,dockX,seg(u,0.64,0.76));
+      armEnd=[baseX+18,6,48+mastExt*34];
+      phaseName="COLLAPSE & PARK";
+      statText="HEIGHT "+Math.round(lerp(693,491,1-mastExt))+" MM";
+    }else if(u<0.94){
+      baseX=dockX; mastExt=0; cartonPos=shelfBox;
+      armEnd=[baseX+18,6,48];
+      const sw=seg(u,0.79,0.94);
+      handoffPulse=u<0.84?(u-0.76)/0.08:0;
+      roboX=lerp(147,12,sw);
+      roboY=49-Math.sin(sw*Math.PI*2)*14;
+      phaseName="START ROBOROCK";
+      statText="HANDOFF 20/20 | 0 UNSAFE";
+    }else{
+      baseX=dockX; mastExt=0; cartonPos=shelfBox;
+      armEnd=[baseX+18,6,48];
+      const k=seg(u,0.94,1.0);
+      roboX=lerp(12,147,k); roboY=49;
+      phaseName="CYCLE COMPLETE";
+      statText="GAP 228.7 MM UNDER DESK";
+    }
+
+    // Oak desk & under-desk bay
+    for(const x of [63,175])for(const y of [-72,-4])box(x,y,0,6,6,130,1);
+    ring(73,-61,1,93,59,mint,1);
+    for(let i=0;i<4;i++)line([[-12+i*23,67,1],[7+i*23,17,1],[122+i*12,17,1]],scanOn||u>0.76?mint:"#1e3a38",.85,[4,4]);
+
+    // Left shelf + stored boxes
+    box(-178,-56,0,64,66,51);
+    for(const k of [15,27,39])line([[-174,10,k],[-119,10,k]],quiet,.7);
+    box(-171,-48,51,28,39,24,2);
+
+    // Live stereo floor clearance sweep overlay
+    if(scanOn||lvl===3){
+      const sweep=(sec*1.4)%1;
+      const sx=lerp(-10,120,sweep);
+      face([[baseX,0,104],[sx,10,1],[sx,64,1]],"rgba(66,219,196,.12)",mint,.7);
+    }
+
+    // Footrest divider
+    box(-33,30,0,17,35,36,1);box(-36,28,36,23,38,6);
+
+    // Mobile telescoping robot chassis (moves smoothly along baseX!)
+    box(baseX-34,-28,5,68,58,17);
+    for(const wx of [baseX-17,baseX+15])bearing([wx,32,10],9);
+    const mH=26+mastExt*48;
+    box(baseX-16,-21,22,26,26,mH);
+    box(baseX-13,-18,22+mH,20,20,16,3);
+    box(baseX-18,-17,38+mH,30,20,9,3);
+    for(const ex of [baseX-12,baseX+5])circ(...p(ex,3,43+mH),2.3,"#091b20",mint,1);
+
+    // Articulated arm solving live 3D IK over footrest (folds compactly below 720 mm desk top when mastExt=0!)
+    const armL1=lerp(42,76,mastExt), armL2=lerp(40,72,mastExt);
+    const armPole=mastExt<0.3?[0.75,0.2,0.18]:[0.15,-0.22,1];
+    robot([baseX+4,9,22+mH*0.78],armEnd,armL1,armL2,armPole,armOpen,armPinch);
+
+    // Active teal carton (moves from floor -> mid-air -> left shelf!)
+    box(cartonPos[0],cartonPos[1],cartonPos[2],30,22,34,2);
+    line([[cartonPos[0]+14,cartonPos[1],cartonPos[2]+34],[cartonPos[0]+14,cartonPos[1]+22,cartonPos[2]+34]],mint,1.5);
+
+    // Desk top drawn OVER robot when parked under the 720 mm desk!
     box(56,-79,130,135,90,7);
     box(78,-58,137,71,43,4,1);box(91,-46,141,45,27,2);
-    ring(73,-61,1,93,59,mint,1);
-    line([[77,-59,2],[161,-5,2]],quiet,.8,"2 4");
-    for(let i=0;i<4;i++)line([[-12+i*23,67,1],[7+i*23,17,1],[122+i*12,17,1]],mint,.85,"4 4");
-    box(-178,-56,0,64,66,51);
-    for(let k of [15,27,39])line([[-174,10,k],[-119,10,k]],quiet,.7);
-    box(-171,-48,51,28,39,24,2);box(-140,-39,51,23,32,35);
-    box(-77,-28,5,68,58,17);
-    for(let x of [-60,-28]){bearing([x,32,10],10)}
-    box(-63,-21,22,26,26,53);box(-60,-18,75,20,20,24,3);
-    box(-56,-13,99,12,12,14);
-    box(-65,-17,112,30,20,9,3);
-    for(let i of [-59,-42])a(...p(i,3,117),2.3,"#091b20",mint,1);
-    box(-33,30,0,17,35,36,1);box(-36,28,36,23,38,6);
-    robot([-40,9,65],[10,12,125],[39,31,39]);
-    box(24,20,0,32,24,39,2);line([[38,20,39],[38,44,39],[38,44,0]],mint,1.6);
-    drum(147,49,1,34,15);drum(147,49,16,31,2,3);drum(150,45,18,10,4);
-    line([[128,53,18],[138,60,18]],mint,2);
-    tag([[73,36,1],[41,44,11],[39,31,39],[18,35,1],[-140,0,71],[-160,-4,76],[-44,4,112],[147,49,21]][level]);
+
+    // Roborock vacuum (actively sweeps once authorized!)
+    drum(roboX,roboY,1,32,14);
+    drum(roboX,roboY,15,29,2,3);
+    drum(roboX+3,roboY-4,17,9,4,u>=0.76&&u<0.94?2:0);
+    if(handoffPulse>0){
+      const [hx,hy]=p(roboX,roboY,19);
+      circ(hx,hy,10+handoffPulse*34,null,mint,1.4*(1-handoffPulse));
+    }
+    tagPos=[[73,36,1],[cartonPos[0]+14,cartonPos[1]+10,cartonPos[2]+18],armEnd,[18,35,1],shelfBox,shelfBox,[baseX,0,42+mH],[roboX,roboY,20]][lvl];
   }else{
-    // Server tray, fan bank, bus slots, plug, harness and retaining clips.
+    // --- WORKLOAD 3: SERVER CHASSIS / WIRE-HARNESS LIVE INSERTION + SPINNING FANS ---
+    let plugPos=[-14,22,74], armEnd=[7,33,92], armOpen=0.6, armPinch=false, seated=false;
+    const plugStart=[-14,22,74], plugMid=[-14,22,56], plugSeated=[-14,22,34];
+    const armStandby=[62,18,108];
+
+    if(u<0.18){
+      const k=seg(u,0,0.18);
+      plugPos=plugStart;
+      armEnd=lerp3(armStandby,[plugStart[0]+20,plugStart[1]+11,plugStart[2]+16],k);
+      armOpen=lerp(0.85,0.12,seg(u,0.13,0.18));
+      armPinch=u>0.15;
+      phaseName="LOCATE & GRASP PLUG";
+      statText="5-PIN SOCKET ALIGNED";
+    }else if(u<0.50){
+      const k=seg(u,0.18,0.50);
+      const sway=Math.sin(Math.PI*k)*8;
+      plugPos=[lerp(plugStart[0],plugMid[0],k)+sway,lerp(plugStart[1],plugMid[1],k),lerp(plugStart[2],plugMid[2],k)];
+      armEnd=[plugPos[0]+20,plugPos[1]+11,plugPos[2]+16];
+      armOpen=0.12; armPinch=true;
+      phaseName="ROUTE WIRE HARNESS";
+      statText="6 STRANDS | CLIP CLEAR";
+    }else if(u<0.70){
+      const k=seg(u,0.50,0.68);
+      plugPos=lerp3(plugMid,plugSeated,k);
+      armEnd=[plugPos[0]+20,plugPos[1]+11,plugPos[2]+16];
+      armOpen=0.12; armPinch=true; seated=k>0.9;
+      phaseName="INSERT & SEAT";
+      statText="FORCE "+(4.0+k*10.2).toFixed(1)+" N | LATCH";
+    }else if(u<0.88){
+      plugPos=plugSeated; seated=true;
+      const k=seg(u,0.70,0.84);
+      armEnd=lerp3([plugSeated[0]+20,plugSeated[1]+11,plugSeated[2]+16],armStandby,k);
+      armOpen=lerp(0.12,0.85,seg(u,0.70,0.74));
+      phaseName="CONTINUITY VERIFIED";
+      statText="0 PIN SKEW | LOCKED";
+    }else{
+      const k=seg(u,0.88,1.0);
+      plugPos=lerp3(plugSeated,plugStart,k);
+      armEnd=armStandby; armOpen=0.8;
+      phaseName="NEXT HARNESS READY";
+      statText="UMI REPLAY LOOP";
+    }
+
+    // Chassis shell + 5 actively spinning cooling fans
     box(-153,-74,0,306,151,14);
     box(-151,-74,14,301,6,53,1);box(146,-71,12,7,148,52);
     for(let i=0;i<5;i++){
-      const x=-146+57*i;
-      box(x,-66,16,53,16,47);
-      const [u,v]=p(x+26,-50,39);
-      a(u,v,19,"#111922",steel); a(u,v,6,"#253441",quiet);
+      const fx=-146+57*i;
+      box(fx,-66,16,53,16,47);
+      const [fu,fv]=p(fx+26,-50,39);
+      circ(fu,fv,18.5,"#111922",steel,1);
+      circ(fu,fv,5.5,"#253441",quiet,1);
       for(let r=0;r<8;r++){
-        let theta=r*Math.PI/4;
-        path([[u+7*Math.cos(theta),v+7*Math.sin(theta)],[u+16*Math.cos(theta+.6),v+16*Math.sin(theta+.6)]],quiet,2.7);
+        const th=r*Math.PI/4+sec*5.2+i*0.35;
+        poly([[fu+6.5*Math.cos(th),fv+6.5*Math.sin(th)],[fu+15.5*Math.cos(th+.55),fv+15.5*Math.sin(th+.55)]],null,quiet,2.5);
       }
     }
     box(-138,-39,15,261,99,4,1);
     for(let i=0;i<8;i++)box(-106+i*9,-25,19,4,60,9,3);
     for(let i=0;i<8;i++)box(65+i*8,-26,19,4,80,16);
     box(-9,-25,19,40,32,10);box(-5,-21,29,32,24,4,3);
+    // Target socket
     box(-16,20,19,43,24,14,2);box(-12,23,33,35,18,1,1);
-    for(let i=0;i<5;i++)box(-10+i*7,26,34,3,7,6,3);
-    line([[-16,20,33],[-16,20,64]],mint,.9,"3 3");line([[27,44,33],[27,44,64]],mint,.9,"3 3");
+    for(let i=0;i<5;i++)box(-10+i*7,26,34,3,7,6,seated?2:3);
+    line([[-16,20,33],[-16,20,76]],mint,.85,[3,3]);line([[27,44,33],[27,44,76]],mint,.85,[3,3]);
+
+    // Dynamically flexing 6-strand wire harness from wall through retaining clip to moving plug!
+    const px=plugPos[0]+18, py=plugPos[1]+9, pz=plugPos[2]+16;
     for(let c=0;c<6;c++){
-      const points=[[-135,51,30],[-78,51,41],[-57,40,65],[-45,19,77],[-21,13,82],[5,31,78]];
-      const [start,b,c1,d,e,end]=points.map(([x,y,z])=>p(x,y+c*2,z+c*.8));
-      art+='<path d="M'+start+' Q'+b+' '+c1+' C'+d+' '+e+' '+end+'" stroke="'+(c%2?mint:"#227e76")+'" fill="none" stroke-width="1.8"/>';
+      const pts=[
+        [-135,51,30],[-98,51,36],[-72,42,48+(pz-44)*0.35],
+        [-45,22,52+(pz-44)*0.68],[px-24,py-8,pz+4],[px,py,pz]
+      ].map(([x,y,z])=>p(x,y+c*1.8,z+c*0.65));
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0],pts[0][1]);
+      ctx.quadraticCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1]);
+      ctx.bezierCurveTo(pts[3][0],pts[3][1],pts[4][0],pts[4][1],pts[5][0],pts[5][1]);
+      ctx.strokeStyle=c%2?mint:"#227e76";
+      ctx.lineWidth=1.75;
+      ctx.stroke();
     }
+    // Retaining clip
     box(-99,46,24,6,22,16);box(-100,46,40,7,22,4,3);
-    box(-14,22,60,40,22,18,2);
-    box(-9,45,66,21,6,8,3);
-    for(let i=0;i<5;i++)box(-10+i*7,30,52,4,9,8,3);
-    robot([127,-21,37],[110,6,135],[7,33,79]);
+    // Moving connector plug
+    box(plugPos[0],plugPos[1],plugPos[2],40,22,18,seated?2:2);
+    box(plugPos[0]+5,plugPos[1]+23,plugPos[2]+6,21,6,8,3);
+    if(!seated){
+      for(let i=0;i<5;i++)box(plugPos[0]+4+i*7,plugPos[1]+8,plugPos[2]-8,4,9,8,3);
+    }else{
+      const [sx,sy]=p(plugPos[0]+20,plugPos[1]+11,plugPos[2]+18);
+      circ(sx,sy,14,"rgba(66,219,196,.16)",mint,1.2);
+    }
+
+    // Live IK insertion robot arm
+    robot([127,-21,37],armEnd,102,96,[0.2,-0.15,1],armOpen,armPinch);
     box(-153,72,14,306,6,12);
     for(let j=0;j<16;j++)line([[66+j*5,78,16],[66+j*5,78,22]],light,.9);
-    tag([[4,34,58],[-54,43,64],[9,34,56],[-12,43,35],[-99,54,42],[4,46,70],[10,33,40],[4,47,65]][level]);
+    tagPos=[[px,py,pz],[-54,43,58],[px,py,pz],[-12,43,35],[-99,54,42],[px,py+10,pz],[10,33,40],[px,py+10,pz]][lvl];
   }
-  return art+"</g></svg>";
+
+  // Live focus callout tag tracking the active physical point
+  const [tx,ty]=p(...tagPos);
+  const edge=20+focusText.length*7.6;
+  poly([[edge,H-18],[Math.max(edge+10,tx-22),H-18],[tx,ty]],null,active,.9,[3,3]);
+  circ(tx,ty,5,"#0a181d",active,1.15);
+  circ(tx,ty,2.1,active,active,.5);
+  ctx.font='12px ui-monospace,Menlo,Consolas,monospace';
+  ctx.fillStyle=active;
+  ctx.fillText(focusText,12,H-14);
+
+  if($("sim-phase"))$("sim-phase").textContent=phaseName;
+  if($("sim-stat"))$("sim-stat").textContent=statText;
+  ctx.restore();
 }
 
 let wi=0, level=0, chosen=0;
@@ -609,7 +1037,7 @@ function showLayer(store=true) {
   $("flow").innerHTML=many(["input","step","output"],key=>'<dt class="flow-label">'+key+'</dt><dd data-key="'+key+'">'+safe(c[key])+'</dd>');
   $("steps").innerHTML=many(c.subworkflows,(s,i)=>'<li><span aria-hidden="true" class="index">'+pad(i+1)+'</span><span>'+safe(s)+'</span></li>');
   $("tools").innerHTML=many(c.tools,tool);
-  $("diagram").innerHTML=schematic(w,level,c.focus);
+  mountSim(w,level,c.focus);
   $("paths").innerHTML=many(Object.entries(c.paths),([name,item],i)=>'<div><button class="path-button" data-n="'+i+'" aria-controls="test">'+
     icon(i===0?"reuse":"diy",18)+safe(name)+'</button><p>'+safe(item.plan)+'</p></div>');
   setPath(chosen);
