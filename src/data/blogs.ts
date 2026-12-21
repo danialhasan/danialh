@@ -8,6 +8,15 @@ export interface BlogSection {
 	};
 }
 
+export interface BlogMedia {
+	videoSrc: string;
+	poster: string;
+	caption: string;
+	ariaLabel: string;
+	ctaLabel?: string;
+	ctaHref?: string;
+}
+
 export interface BlogPost {
 	slug: string;
 	date: string;
@@ -15,10 +24,138 @@ export interface BlogPost {
 	readTime: string;
 	title: string;
 	summary: string;
+	media?: BlogMedia;
 	sections: BlogSection[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+	{
+		slug: 'open-physical-ai-stack-2027',
+		date: '2026-12-21',
+		category: 'Physical AI',
+		readTime: '5 min read',
+		title: 'The 2027 Open-Source Physical AI Stack',
+		summary:
+			'Trace frontier home and factory robot chores across 8 open-source layers to see what commoditizes next year and where real engineering value sits.',
+		media: {
+			videoSrc: '/media/robotics/open-physical-ai-stack-2027.mp4',
+			poster: '/research/stack-2027-film-poster.png',
+			caption:
+				'48-second explainer film built with HyperFrames, weaving real lab receipts from visloc-rs, better-mujoco Phase 6 AVBD, Butterfly v3A and v3B, and Roborock handoff verification.',
+			ariaLabel: 'The 2027 Open-Source Physical AI Stack explainer film',
+			ctaLabel: 'Open the interactive 8-layer guide (/stack-2027/)',
+			ctaHref: '/stack-2027/',
+		},
+		sections: [
+			{
+				heading: 'Why start from a full chore instead of a model benchmark',
+				paragraphs: [
+					'Most robotics discussions start with a policy name or a short demo clip. A 10-second pick-and-place clip hides the real failure modes that stop a home or factory robot from finishing a 5-minute chore.',
+					'I mapped three complete physical workloads from raw pixels to verified completion: folding laundry into a 3-tier dresser, clearing a cluttered den before starting a Roborock vacuum, and routing a wire harness into a server chassis.',
+					'When you break a full chore into 8 connected layers and attach real open-source repos and hardware receipts to each step, the 2027 landscape splits cleanly in half.',
+				],
+				example: {
+					label: 'How the 8-layer signal chain works',
+					steps: [
+						'Input: Raw color cameras, stereo views, IMU readings, and a plain-English goal.',
+						'Step: Pass typed contracts across 8 layers: Capture -> Simulation -> Motion Policy -> Live Perception -> 4D Spatial Memory -> Task Reasoning -> Control & Hardware -> Evaluation.',
+						'Output: Either a verified finished chore (like 130/130 towel vertices inside the assigned drawer closed flush to 0.000017 mm) or an explicit hold with a clear reason.',
+					],
+				},
+			},
+			{
+				heading: 'Layers 0 to 3 are commoditizing fast',
+				paragraphs: [
+					'Four layers that felt impossible two years ago now have strong open-source code under MIT or Apache-2.0 licenses. You should stand on these tools first instead of rebuilding them from scratch.',
+					'In Capture and Mapping (Layer 0), open tools like LingBot-Map (~20 FPS depth from one camera) and visloc-rs (Rust stereo VO + IMU + sparse pose graph) already reconstruct rooms and city blocks. In our downtown Toronto 3-drone simulation from 55 Mercer Street to The Well, visloc-rs linked 44 loops, cut pooled error from 0.971 m to 0.572 m, and rejected 6/6 injected outlier loops.',
+					'In Simulation (Layer 1), GPU and Rust engines like Newton and better-mujoco make contact rollouts cheap. Our clean-room Phase 6 AVBD soft-body solver ran cloth at 1.12x and soft boxes at 6.72x MuJoCo 4.1.0 on an Apple M2 Pro while cutting drawstring cord stretch 4.57x over plain VBD.',
+					'In Motion Policies (Layer 2) and Live Perception (Layer 3), Hugging Face LeRobot (now with persistent language memory, tool calls, and automatic episode annotation) and NVIDIA SceneFields (9.73 ms stereo-to-ESDF collision fields on RTX 6000 Ada) turn short skills and surface depth into reusable building blocks.',
+				],
+			},
+			{
+				heading: 'Layers 4 to 7 hold the real 2027 bottlenecks',
+				paragraphs: [
+					'Open building blocks do not finish a long-horizon chore on their own. Four hard problems still separate viral demos from robots people trust every day:',
+				],
+				bullets: [
+					'Automated Real -> Sim -> Failure-Data -> Real loops: Replaying a field drop inside simulation, generating recovery traces, and testing the fix on the same hardware.',
+					'4D spatial memory (Layer 4): Remembering where an object went when it leaves camera view, and knowing when a record is stale instead of guessing.',
+					'Verified handoffs and exception handling (Layers 5 and 7): Answering "Can the next machine start?" In our den benchmark, a brittle upright check passed 0/20 missions even after storing 100/100 objects, while a pose-invariant floor-clearance verifier passed 20/20 with 0 unsafe vacuum starts.',
+					'Compact, stable hardware (Layer 6): Fitting under a 720 mm oak desk without tipping over at full reach. Unconstrained free-body simulation proved +200 mm retractable outriggers cut forward pitch from a 49.88 deg tip-over down to 0.0011 deg.',
+				],
+			},
+			{
+				heading: 'Stand on Giants vs. DIY From Scratch',
+				paragraphs: [
+					'Inside the interactive guide at /stack-2027/, every one of the 24 workload-by-layer cells gives you two parallel paths.',
+					'Stand on Giants tells you which open-source repo or checkpoint gets you to a working outcome fastest today. DIY From Scratch gives you one small bounded exercise to build once so you keep real engineering intuition.',
+					'Every lab number in the guide and the explainer film above is loaded programmatically from raw JSON receipts and checked by an independent audit script.',
+				],
+			},
+		],
+	},
+	{
+		slug: 'compact-home-robot-simulation-pov',
+		date: '2026-12-21',
+		category: 'Field Log',
+		readTime: '4 min read',
+		title: 'Modeling a compact home robot from its own cameras',
+		summary:
+			'Seeing a simulation only from a third-person camera hides what makes manipulation hard. Adding live head stereo, dual wrist cameras, 360-degree LiDAR, and real cloth physics exposes every constraint.',
+		media: {
+			videoSrc: '/media/robotics/v3b-robot-pov-avbd.mp4',
+			poster: '/research/v3b-robot-pov-poster.png',
+			caption:
+				'Butterfly v3B (52 s): real Phase 6 AVBD 130-vertex cloth folding and middle-drawer put-away with live head stereo, left and right wrist cameras, 112,320 real mj_ray LiDAR rays, and Wireless Fleet Bus telemetry.',
+			ariaLabel: 'Butterfly v3B Robot POV simulation',
+			ctaLabel: 'Inspect all Butterfly v3B metrics and contact sheets',
+			ctaHref: '/research#butterfly-v3b-robot-pov-avbd',
+		},
+		sections: [
+			{
+				heading: 'Why third-person demos lie to the builder',
+				paragraphs: [
+					'When you watch a robot simulation from a floating third-person camera, every obstacle, towel corner, and drawer lip looks obvious. The robot does not have that camera.',
+					'A real home robot only sees through its onboard stereo head, narrow wrist cameras that get blocked by its own fingers and arms, a low 2D LiDAR ring, and joint or contact limits.',
+					'Once we mounted a live Robot POV edge rail directly beside the third-person view in Butterfly v3B, sensor blind spots became obvious immediately. You can watch the white shoulder links frame the head stereo view, see both wrist cameras lock onto the striped towel corners at pinch time, and watch the 72-ray Base LiDAR trace the oak desk legs and dresser walls.',
+				],
+			},
+			{
+				heading: 'Four iterations from floor handoff to real soft cloth',
+				paragraphs: [
+					'Each version isolated one physical risk instead of faking a flashy demo:',
+				],
+				bullets: [
+					'v1 (Handoff verification): Proved that checking pose-invariant floor clearance instead of upright shelf orientation moved completed Roborock handoffs from 0/20 to 20/20 with 0 unsafe starts.',
+					'v2 (Compact Robot Home): Replaced a tall rigid post with a 2-stage telescoping mast, a spring-loaded cable reel, and collar tolerances. The folded robot parked at 491.3 mm under a 720 mm desk, and tight collars cut tip deflection 10.1x (7.48 mm to 0.74 mm).',
+					'v3A (Dual-arm stability): Modeled a butterfly-folding dual-arm chassis in unconstrained free-body physics. At full reach, retracted supports pitched over to 49.88 deg, while +200 mm front outriggers held 0.0011 deg with 23.66 N rear contact force matched across better-mujoco and MuJoCo 4.1.0.',
+					'v3B (Real AVBD cloth + Robot POV): Coupled our clean-room Rust Phase 6 AVBD solver with 130 cloth vertices, zero pins, and zero welds. High-friction pads (mu=1.7) lifted the towel 131.09 mm and half-folded it to 1.91 mm edge offset, while the identical-command low-friction control (mu=0.05) slipped at 1.80 mm. All 130 vertices entered the middle drawer and closed flush to 0.000017 mm.',
+				],
+			},
+			{
+				heading: 'Why robot-to-robot wireless telemetry changes debugging',
+				paragraphs: [
+					'Humans have to look across a room or talk out loud to coordinate. Robots on a local wireless mesh can exchange exact geometric states and sensor confirmations instantaneously.',
+					'In v3B, the right-hand Fleet Bus logs every concrete handoff milestone from the same simulation clock: undock clearance (219.9 mm), outrigger lock (+200 mm), dual wrist pinch, head-cam fold offset (1.91 mm), drawer travel (302.0 mm), 130/130 vertices contained, flush close (0.000017 mm), and final Roborock floor-clear authorization.',
+				],
+				example: {
+					label: 'How Robot POV inspection catches sensor blind spots early',
+					steps: [
+						'Input: Recorded joint states and 130 AVBD cloth vertex coordinates at every 0.002 s step.',
+						'Step: Render head_stereo_left, left_wrist_cam, right_wrist_cam, and 72 horizontal mj_ray Base LiDAR rays side-by-side with the third-person camera.',
+						'Output: Every occlusion, wrist-angle crop, and LiDAR shadow shows up immediately so sensor placement can be tuned before cutting hardware.',
+					],
+				},
+			},
+			{
+				heading: 'Honest simulation limits',
+				paragraphs: [
+					'Simulation does not prove physical hardware reliability. In v3B, the folding poses are scripted, the horizontal base drive is guided, and AVBD samples contact at discrete cloth vertices rather than continuous woven threads.',
+					'The point of the sim is to kill bad geometry, tipping failures, and blind camera mounts in minutes before spending money and weeks on physical parts.',
+				],
+			},
+		],
+	},
 	{
 		slug: 'grounded-agent-workflows',
 		date: '2026-12-17',

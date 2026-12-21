@@ -1,4 +1,5 @@
 export type ResearchField =
+	| 'Physical AI & Robotics'
 	| 'Inference Engineering'
 	| 'Post-Training'
 	| 'Mechanistic Interpretability'
@@ -28,6 +29,13 @@ export interface ResearchMetric {
 	sublabel: string;
 }
 
+export interface ResearchVideo {
+	src: string;
+	poster: string;
+	caption: string;
+	ariaLabel: string;
+}
+
 export interface ResearchReceipt {
 	id: string;
 	date: string;
@@ -49,6 +57,7 @@ export interface ResearchReceipt {
 	primaryActionLabel?: string;
 	hardware: string[];
 	metrics: ResearchMetric[];
+	video?: ResearchVideo;
 	plots: ResearchPlot[];
 	verificationStack: {
 		paperVideo: VerificationStackLayer;
@@ -65,6 +74,7 @@ export interface ProtocolPillar {
 }
 
 export const RESEARCH_FIELDS: ResearchField[] = [
+	'Physical AI & Robotics',
 	'Inference Engineering',
 	'Post-Training',
 	'Mechanistic Interpretability',
@@ -116,6 +126,330 @@ export const AI_SCIENCE_PROTOCOL_PILLARS: ProtocolPillar[] = [
 ];
 
 export const RESEARCH_STREAM: ResearchReceipt[] = [
+	{
+		id: 'butterfly-v3b-robot-pov-avbd',
+		date: '2026-12-21',
+		field: 'Physical AI & Robotics',
+		title: 'Butterfly v3B: real AVBD soft-cloth fold, Robot POV rail, and flush drawer put-away',
+		verdict: 'VERIFIED',
+		secondaryTag: '130/130 vertices · 1.91 mm offset · 360 deg LiDAR',
+		headlineTakeaway:
+			'Inside a compact dual-arm home robot that parks under a 720 mm oak desk, real Phase 6 AVBD frictional contact folds a 130-vertex soft towel with zero pins or welds, stores all 130 vertices inside the assigned middle drawer, and closes flush to 0.000017 mm alongside live 3-camera Robot POV and 360-degree Base LiDAR telemetry.',
+		preCommittedClaim:
+			'Replacing rigid proxy laundry with a real 13x10 AVBD deformable towel mesh, zero equality constraints, and real Coulomb pad friction must lift and half-fold cleanly at mu=1.7 while failing a matched low-friction slip control at mu=0.05 under identical actuator commands.',
+		measuredReality:
+			'Across 23,345 coupled rigid-plus-AVBD steps (0.002 s dt, 0 equality constraints, 0 pins, 0 mocap bodies), the main run (mu=1.7) lifted the front edge 131.09 mm vs 1.80 mm in the identical-command slip control (mu=0.05), folded span from 300.0 mm to 150.00 mm with 1.91 mm mean edge offset and 0 edge-triangle self-crossings, pulled the passive middle drawer open 302.01 mm, placed 130/130 cloth vertices inside, closed to 0.000017 mm gap, and returned to 500.0 mm under-desk height with 0 desk collisions. The showcase renders live head_stereo_left, left_wrist_cam, right_wrist_cam, and 112,320 real mj_ray Base LiDAR raycasts (0 self-hits).',
+		repoName: '2027 Physical AI Stack Guide',
+		repoUrl: '/stack-2027/',
+		commitSha: '274a456',
+		commitShort: 'local v3B',
+		commitUrl: '',
+		receiptJsonLabel: 'Interactive receipt inspector',
+		receiptJsonUrl: '/stack-2027/#proof-v3b',
+		colabUrl: '/blog/compact-home-robot-simulation-pov',
+		primaryActionLabel: 'Read plain-English build note',
+		hardware: ['Apple M2 Pro (Rust Phase 6 AVBD)', 'MuJoCo 4.1.0 Renderer', '3 VLA Cameras + 360 deg LiDAR'],
+		metrics: [
+			{
+				label: 'Friction vs slip lift',
+				value: '131.1 vs 1.8 mm',
+				sublabel: 'mu=1.7 vs mu=0.05 · 0 pins',
+			},
+			{
+				label: 'Half-fold accuracy',
+				value: '1.91 mm offset',
+				sublabel: '0 self-crossings · 4.62 mm gap',
+			},
+			{
+				label: 'Drawer put-away',
+				value: '130 / 130 verts',
+				sublabel: '0.000017 mm final flush gap',
+			},
+			{
+				label: 'Robot POV telemetry',
+				value: '3 cams + 112K rays',
+				sublabel: '0 self-hits · 500.0 mm parked',
+			},
+		],
+		video: {
+			src: '/media/robotics/v3b-robot-pov-avbd.mp4',
+			poster: '/research/v3b-robot-pov-poster.png',
+			caption:
+				'Butterfly v3B 52 s showcase: third-person cinema view paired with live head stereo, left and right wrist cameras, 72-ray 360-degree Base LiDAR, sensor bars, and Wireless Fleet Bus telemetry.',
+			ariaLabel: 'Butterfly v3B Robot POV and soft-cloth fold simulation',
+		},
+		plots: [
+			{
+				id: 'v3b-pov-fold',
+				label: 'Mid-fold Robot POV frame',
+				src: '/research/v3b-robot-pov-fold.png',
+				alt: 'Butterfly v3B mid-fold frame showing 131.1 mm deformable cloth lift alongside live head stereo, left and right wrist cameras, 360 degree Base LiDAR, and Fleet Wireless Bus',
+				caption:
+					'Decoded 1920x1080 mid-fold frame showing real Phase 6 AVBD towel drape on the left and live synchronized onboard cameras, 72-ray mj_ray LiDAR scan, and sensor telemetry on the right.',
+			},
+			{
+				id: 'v3b-pov-drawer',
+				label: 'Middle-drawer placement frame',
+				src: '/research/v3b-robot-pov-drawer.png',
+				alt: 'Butterfly v3B placing the folded 130-vertex towel into the open middle wooden dresser drawer with wrist cameras and LiDAR telemetry',
+				caption:
+					'All 130 cloth vertices settle inside the passive middle drawer before the left gripper closes the handle flush to 0.000017 mm.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: '52 s Robot POV showcase, 9-panel contact sheet, and plain-English field note',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: 'verify_v3b.py full trajectory replay + slip control + 1,560-frame pixel check',
+			},
+			rlEnvironment: {
+				status: 'in_progress',
+				detail: '3-camera + 360 deg LiDAR observation bus for end-to-end policy training',
+			},
+		},
+	},
+	{
+		id: 'better-mujoco-phase6-avbd',
+		date: '2026-12-21',
+		field: 'Physical AI & Robotics',
+		title: 'better-mujoco v0.5.0 + Phase 6 AVBD: Rust rigid and soft-body physics on Apple Silicon',
+		verdict: 'VERIFIED',
+		secondaryTag: '1.12x cloth · 6.72x soft box · 89.36x tray',
+		headlineTakeaway:
+			'Clean-room Rust rigid-body simulation matches MuJoCo 4.1.0 to 50.3 nm RMS while running up to 89.36x faster on hub-last scenes, and a clean-room SIGGRAPH 2025 AVBD soft-body solver runs 1.12x faster on cloth and 6.72x faster on soft volumes with 4.57x lower cord stretch than plain VBD.',
+		preCommittedClaim:
+			'Adding an isolated clean-room Augmented Vertex Block Descent (AVBD) soft-body module in Rust should model dual-gripper cloth folding, volumetric detergent pod rupture thresholds, and stiff-to-soft 1000x drawstring pouches without slowing rigid stepping or linking libmujoco.',
+		measuredReality:
+			'On Apple M2 Pro against MuJoCo 4.1.0, better-mujoco v0.5.0 ran the 190 lb humanoid duel at 1.53x (50.3 nm final body RMS drift) and hub-last tray scaling at 89.36x. Phase 6 AVBD passed 82/82 Rust and 20/20 Python tests with zero libmujoco linkage and byte-identical rigid Data::step: cloth drops ran at 1.12x (6,044 vs 5,397 steps/s), soft boxes at 6.72x (17,597 vs 2,617 steps/s), half-fold edge offset hit 1.90 mm (low-friction mu=0.05 slipped at 2.65 mm), the volumetric pod flagged 4,537 Pa INTACT vs 12,572 Pa RUPTURED, and AVBD cut drawstring RMS cord stretch 4.57x versus plain VBD.',
+		repoName: 'danialhasan/better-mujoco',
+		repoUrl: 'https://github.com/danialhasan/better-mujoco',
+		commitSha: '274a456',
+		commitShort: '274a456',
+		commitUrl: 'https://github.com/danialhasan/better-mujoco/commit/274a456',
+		receiptJsonLabel: 'Interactive receipt inspector',
+		receiptJsonUrl: '/stack-2027/#proof-soft',
+		colabUrl: 'https://github.com/danialhasan/better-mujoco',
+		primaryActionLabel: 'View better-mujoco repo',
+		hardware: ['Apple M2 Pro (Rust + PyO3)', 'MuJoCo 4.1.0 Reference', '0 libmujoco Linkage'],
+		metrics: [
+			{
+				label: 'AVBD cloth / soft box',
+				value: '1.12x / 6.72x',
+				sublabel: 'vs MuJoCo 4.1.0 <flexcomp>',
+			},
+			{
+				label: 'AVBD vs plain VBD cord',
+				value: '4.57x tighter',
+				sublabel: '1000x stiffness ratio · 81.7% cinch',
+			},
+			{
+				label: 'Pod rupture telemetry',
+				value: '4,537 vs 12,572 Pa',
+				sublabel: '18.8% INTACT vs 40.0% RUPTURED',
+			},
+			{
+				label: 'Rigid v0.5.0 parity',
+				value: '1.53x / 89.36x',
+				sublabel: '50.3 nm duel RMS · hub-last tray',
+			},
+		],
+		video: {
+			src: '/media/robotics/phase6-avbd-laundry.mp4',
+			poster: '/research/phase6-avbd-poster.png',
+			caption:
+				'Phase 6 AVBD clean-room Rust soft-body suite: dual-gripper friction cloth fold (zero pins), volumetric detergent pod stress heatmap (INTACT vs RUPTURED), and 1000x stiffness-ratio drawstring hamper pouch.',
+			ariaLabel: 'Phase 6 AVBD soft-body laundry mechanics demo',
+		},
+		plots: [
+			{
+				id: 'phase6-avbd-chart',
+				label: 'AVBD speed, stretch, and pod stress',
+				src: '/research/phase6-avbd-chart.png',
+				alt: 'Phase 6 AVBD benchmark chart comparing Apple M2 Pro cloth and soft box speed against MuJoCo 4.1.0, AVBD versus plain VBD drawstring stretch, and detergent pod stress',
+				caption:
+					'Matched Apple M2 Pro speed against MuJoCo 4.1.0 alongside AVBD vs plain VBD cord stretch (4.57x reduction) and volumetric pod stress separation. Source: results/phase6_avbd/metrics.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'Phase 6 AVBD demo film, contact sheet, and multi-panel benchmark chart',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: '82/82 Rust + 20/20 Python tests, matched MuJoCo 4.1.0 speed & parity gates',
+			},
+			rlEnvironment: {
+				status: 'shipped',
+				detail: 'Zero-pin cloth, pod, and drawstring contact rollouts for laundry RL',
+			},
+		},
+	},
+	{
+		id: 'toronto-well-3drone-slam',
+		date: '2026-12-21',
+		field: 'Physical AI & Robotics',
+		title: 'Toronto 3-drone collaborative visual SLAM (visloc-rs): 55 Mercer St to The Well',
+		verdict: 'VERIFIED',
+		secondaryTag: '0.971 m -> 0.572 m RMSE · 6/6 outliers rejected',
+		headlineTakeaway:
+			'Running real Rust stereo visual odometry, IMU fusion, and sparse 6-DoF pose-graph loop closure (visloc-rs) across OpenStreetMap blocks from 55 Mercer Street through The Well cuts pooled drift from 0.971 m to 0.572 m and rejects 6/6 injected outlier loops.',
+		preCommittedClaim:
+			'Fusing overlapping stereo trajectories from three independent drones walking real downtown Toronto street geometry should reduce pooled trajectory RMSE over solo odometry while rejecting storefront perceptual aliasing and synthetic false loop closures.',
+		measuredReality:
+			'Using real rsasaki0109/visloc-rs Rust stereo VO + IMU + sparse pose graph on OpenStreetMap geometry (55 Mercer St, Blue Jays Way, Front St W, The Well Promenade), 903 keyframes produced 44 verified loop closures after filtering 2 storefront alias candidates. Pooled RMSE fell from 0.971 m solo to 0.572 m joint, and the Mercer drone improved from 1.305 m to 0.432 m. In the separate stress test, the robust pose graph rejected 6/6 injected outlier edges. Honest caveat: Front Street solo error rose slightly under joint optimization, and flights used rendered views rather than live drone cameras.',
+		repoName: '2027 Physical AI Stack Guide',
+		repoUrl: '/stack-2027/',
+		commitSha: 'e7dde0c',
+		commitShort: 'visloc-rs',
+		commitUrl: '',
+		receiptJsonLabel: 'Interactive receipt inspector',
+		receiptJsonUrl: '/stack-2027/#proof-map',
+		colabUrl: '/stack-2027/#proof-map',
+		primaryActionLabel: 'Inspect SLAM receipt in guide',
+		hardware: ['Apple M2 Pro (Rust visloc-rs)', 'OpenStreetMap Toronto Geometry', 'Stereo VO + IMU + 6-DoF Graph'],
+		metrics: [
+			{
+				label: 'Pooled trajectory RMSE',
+				value: '0.971 → 0.572 m',
+				sublabel: '3-drone joint pose graph',
+			},
+			{
+				label: 'Mercer drone drift',
+				value: '1.305 → 0.432 m',
+				sublabel: '66.9% position error drop',
+			},
+			{
+				label: 'Verified loop closures',
+				value: '44 loops',
+				sublabel: '903 keyframes · 2 aliases filtered',
+			},
+			{
+				label: 'Outlier stress test',
+				value: '6 / 6 rejected',
+				sublabel: 'Synthetic false-loop defense',
+			},
+		],
+		video: {
+			src: '/media/robotics/toronto-well-3drone-slam.mp4',
+			poster: '/research/toronto-slam-poster.png',
+			caption:
+				'Three drones mapping 55 Mercer Street to The Well in downtown Toronto with real Rust visloc-rs stereo visual odometry, live inter-drone loop closures, and synced onboard views.',
+			ariaLabel: 'Toronto 3-drone collaborative visual SLAM replay',
+		},
+		plots: [
+			{
+				id: 'toronto-slam-drift',
+				label: 'Solo vs joint RMSE & outlier stress',
+				src: '/research/toronto-well-slam-drift-chart.png',
+				alt: 'Toronto 3-drone visual SLAM drift comparison showing solo versus joint RMSE across Mercer, Blue Jays Way, and Front routes plus 6 of 6 outlier rejection',
+				caption:
+					'Solo odometry versus collaborative 6-DoF pose graph RMSE across all three downtown Toronto routes (noting the honest Front Street caveat). Source: toronto-well-slam/outputs/metrics.json.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: '44 s multi-drone Toronto SLAM film, contact sheet, and drift chart',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: '903-keyframe real Rust visloc-rs replay + 6-edge outlier injection test',
+			},
+			rlEnvironment: {
+				status: 'queued',
+				detail: 'Live camera capture pass along Mercer St and The Well promenade',
+			},
+		},
+	},
+	{
+		id: 'next-machine-start-v1-v3a',
+		date: '2026-12-21',
+		field: 'Physical AI & Robotics',
+		title: 'Can the next machine start? Handoff verification and outrigger tipping proof (v1 to v3A)',
+		verdict: 'CONFIRMED',
+		secondaryTag: '0/20 -> 20/20 handoff · 49.88 deg -> 0.0011 deg',
+		headlineTakeaway:
+			'In multi-robot home workflows, checking pose-invariant floor clearance instead of upright object angles lifts completed Roborock handoffs from 0/20 to 20/20 with 0 unsafe starts, while +200 mm retractable outriggers cut full-reach free-body chassis tip-over from 49.88 deg to 0.0011 deg.',
+		preCommittedClaim:
+			'First, a static upright check (C4) should falsely withhold the Roborock vacuum even when all 100/100 shelf items are cleared, whereas a floor-clearance verifier (C5) should clear all 20/20 missions safely. Second, compact under-desk dual-arm bases will pitch over at full forward reach unless stabilizer outriggers shift the support polygon forward.',
+		measuredReality:
+			'In v1 (20 held-out noisy seeds, 100 assigned pickups), both C4 and C5 stored 100/100 objects, yet C4 passed 0/20 missions (20/20 false withholds on sideways cartons) while C5 passed 20/20 (77.31 s median) with 0/20 unsafe starts and 62.84 nm engine parity. In v2, the 2-stage telescoping mast + key-reel cable folded to 491.3 mm (228.7 mm under-desk clearance) and tight collars cut tip deflection from 7.48 mm to 0.74 mm. In v3A, an unconstrained 16.771 kg free-body tipping test pitched 49.88 deg over with retracted supports vs 0.0011 deg planted with +200 mm outriggers (23.66 N rear contact force matched across better-mujoco and MuJoCo 4.1.0), and prompt-mapped drawers closed to 0.0 mm across 3/3 garments.',
+		repoName: '2027 Physical AI Stack Guide',
+		repoUrl: '/stack-2027/',
+		commitSha: '274a456',
+		commitShort: 'local v1-v3A',
+		commitUrl: '',
+		receiptJsonLabel: 'Interactive receipt inspector',
+		receiptJsonUrl: '/stack-2027/#proof-v3a',
+		colabUrl: '/stack-2027/#den-7-giants',
+		primaryActionLabel: 'Trace handoff in 2027 guide',
+		hardware: ['Apple M2 Pro (better-mujoco v0.5.0)', 'MuJoCo 4.1.0 Cross-Check', 'Free-Body Tipping Harness'],
+		metrics: [
+			{
+				label: 'Roborock handoff (C4 → C5)',
+				value: '0/20 → 20/20',
+				sublabel: '100/100 placed · 0 unsafe starts',
+			},
+			{
+				label: 'Free-body forward pitch',
+				value: '49.88 → 0.0011 deg',
+				sublabel: 'Retracted vs +200 mm outriggers',
+			},
+			{
+				label: 'Under-desk parking (v2/v3A)',
+				value: '491.3 / 500.1 mm',
+				sublabel: '228.7 / 219.9 mm gap under 720 mm',
+			},
+			{
+				label: 'Collar stiffness ablation',
+				value: '7.48 → 0.74 mm',
+				sublabel: '10.1x tip deflection reduction',
+			},
+		],
+		video: {
+			src: '/media/robotics/v3a-bimanual-tipping.mp4',
+			poster: '/research/v3a-tipping-poster.png',
+			caption:
+				'Butterfly v3A compact dual-arm home robot: under-desk exit, telescoping mast + twin spring cable reels, unconstrained free-body tipping proof (retracted vs +200 mm outriggers), and 3-tier prompt-mapped dresser routing.',
+			ariaLabel: 'Butterfly v3A tipping proof and dual-arm drawer showcase',
+		},
+		plots: [
+			{
+				id: 'v3a-tipping-chart',
+				label: 'v3A free-body tipping proof',
+				src: '/research/v3a-tipping-chart.png',
+				alt: 'Free-body chassis forward pitch chart comparing retracted supports tipping to 49.88 degrees against deployed +200 mm outriggers staying planted at 0.0011 degrees',
+				caption:
+					'Unconstrained 16.771 kg chassis tipping test matched across better-mujoco and MuJoCo 4.1.0: retracted supports tip to 49.88 deg while +200 mm outriggers hold 0.0011 deg and 23.66 N rear contact force.',
+			},
+			{
+				id: 'v1-handoff-ablation',
+				label: 'v1 C4 vs C5 handoff ablation',
+				src: '/research/next-machine-start-ablation-chart.png',
+				alt: 'Handoff ablation comparing C4 upright check against C5 pose-invariant floor clearance across 20 held-out den cleanup missions',
+				caption:
+					'Held-out 20-seed Roborock handoff ablation: both controllers store 100/100 objects, while pose-invariant floor clearance unlocks 20/20 completions with 0 unsafe starts.',
+			},
+		],
+		verificationStack: {
+			paperVideo: {
+				status: 'shipped',
+				detail: 'v1, v2, and v3A showcase films, tipping charts, and ablation receipts',
+			},
+			benchmark: {
+				status: 'shipped',
+				detail: '20-seed handoff suite + dual-engine free-body tipping verifier',
+			},
+			rlEnvironment: {
+				status: 'shipped',
+				detail: 'Parameterized multi-machine handoff gate (Can the next machine start?)',
+			},
+		},
+	},
 	{
 		id: 'looped-r3-pr69181-serving',
 		date: '2026-12-01',

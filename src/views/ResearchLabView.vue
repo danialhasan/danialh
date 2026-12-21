@@ -74,8 +74,21 @@ watch(
 					>Blogs ({{ BLOG_POSTS.length }}) ↓</SiteLink
 				>
 				<SiteLink class="inline-link" to="/research#protocol">How I test ↓</SiteLink>
+				<a class="inline-link" href="/stack-2027/">2027 Physical AI Stack Guide ↗</a>
 			</nav>
 		</PageIntro>
+
+		<a v-reveal v-sheen class="stack-banner" href="/stack-2027/">
+			<div>
+				<span class="eyeline">Interactive Architecture Guide · Dec 2026</span>
+				<h2>The 2027 Open-Source Physical AI Stack</h2>
+				<p class="lab-section-copy">
+					Trace three frontier robotics workloads end to end across 8 layers, 72 substeps, Stand on
+					Giants vs. DIY paths, and 56 verified lab receipts.
+				</p>
+			</div>
+			<span class="stack-banner-cta">Open guide <Icon name="arrow" /></span>
+		</a>
 
 		<section id="experiments" class="lab-section" aria-labelledby="experiments-heading">
 			<div class="lab-section-head">
@@ -109,7 +122,8 @@ watch(
 									<SiteLink :to="'/research#' + r.id">{{ r.title }}</SiteLink>
 								</td>
 								<td>
-									<a :href="r.commitUrl">{{ r.commitShort }}</a>
+									<a v-if="r.commitUrl" :href="r.commitUrl">{{ r.commitShort }}</a>
+									<span v-else>{{ r.commitShort }}</span>
 								</td>
 								<StackTracker :stack="r.verificationStack" compact />
 							</tr>

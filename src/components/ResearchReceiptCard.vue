@@ -46,6 +46,18 @@ const plot = computed(() => props.receipt.plots[index.value]);
 					<p>{{ receipt.measuredReality }}</p>
 				</div>
 			</div>
+			<figure v-if="receipt.video" class="report-video">
+				<video
+					controls
+					playsinline
+					preload="metadata"
+					:poster="receipt.video.poster"
+					:aria-label="receipt.video.ariaLabel"
+				>
+					<source :src="receipt.video.src" type="video/mp4" />
+				</video>
+				<figcaption>{{ receipt.video.caption }}</figcaption>
+			</figure>
 			<section v-if="plot" aria-label="Experiment figures">
 				<div v-if="receipt.plots.length > 1" class="plot-tabs">
 					<button
@@ -70,7 +82,7 @@ const plot = computed(() => props.receipt.plots[index.value]);
 					>{{ receipt.primaryActionLabel ?? 'Open in Google Colab' }} ↗</a
 				>
 				<a :href="receipt.repoUrl">{{ receipt.repoName }} ↗</a>
-				<a :href="receipt.commitUrl" :title="receipt.commitSha"
+				<a v-if="receipt.commitUrl" :href="receipt.commitUrl" :title="receipt.commitSha"
 					>Commit {{ receipt.commitShort }} ↗</a
 				>
 				<a :href="receipt.receiptJsonUrl">{{ receipt.receiptJsonLabel }} ↗</a>

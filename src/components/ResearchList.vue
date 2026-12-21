@@ -5,6 +5,10 @@ import { useTheme } from '@/composables/useTheme';
 import Icon from './Icon.vue';
 const { look } = useTheme();
 const displayTitles: Record<string, string> = {
+	'butterfly-v3b-robot-pov-avbd': 'Folding real soft cloth from a compact robot’s own cameras',
+	'better-mujoco-phase6-avbd': 'Clean-room Rust rigid and AVBD soft-body physics on Apple Silicon',
+	'toronto-well-3drone-slam': 'Mapping 55 Mercer to The Well with three Rust SLAM drones',
+	'next-machine-start-v1-v3a': 'Can the next machine start? Handoff checks and tipping proof',
 	'looped-r3-pr69181-serving': 'Reducing vLLM memory reservations on Blackwell',
 	'kernel-grpo-sft-rl': 'Training a language model to write faster GPU kernels',
 	'sglang-vs-vllm-t4': 'Comparing vLLM and SGLang on a T4 GPU',

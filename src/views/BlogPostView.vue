@@ -39,6 +39,24 @@ watchEffect(() => {
 				<p class="copy">{{ post.summary }}</p>
 			</PageIntro>
 
+			<figure v-if="post.media" v-reveal class="blog-media">
+				<video
+					controls
+					playsinline
+					preload="metadata"
+					:poster="post.media.poster"
+					:aria-label="post.media.ariaLabel"
+				>
+					<source :src="post.media.videoSrc" type="video/mp4" />
+				</video>
+				<figcaption>{{ post.media.caption }}</figcaption>
+				<div v-if="post.media.ctaHref && post.media.ctaLabel" class="blog-media-cta">
+					<a v-sheen class="lab-link" :href="post.media.ctaHref"
+						>{{ post.media.ctaLabel }} <Icon name="arrow"
+					/></a>
+				</div>
+			</figure>
+
 			<article class="blog-body">
 				<section v-for="section in post.sections" :key="section.heading" v-reveal class="blog-section">
 					<h2>{{ section.heading }}</h2>
