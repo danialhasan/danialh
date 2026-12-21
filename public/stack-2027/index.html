@@ -456,7 +456,7 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
     }
   }
 
-  const p=(x,y,z=0)=>[222+.94*x-.54*y,182+.265*x+.43*y-z];
+  const p=(x,y,z=0)=>[222+.94*x-.54*y,186+.265*x+.43*y-z];
   const poly=(pts,fill,stroke,lw=1,dash=null)=>{
     ctx.beginPath();
     for(let i=0;i<pts.length;i++){
@@ -471,6 +471,7 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
   };
   const line=(pts3,c=steel,w=1,dash=null)=>poly(pts3.map(t=>p(...t)),null,c,w,dash);
   const face=(pts3,fill,c=steel,w=.92)=>poly(pts3.map(t=>p(...t)),fill,c,w);
+  const shadow=(x,y,dx,dy,alpha=0.42)=>poly([[x,y,0],[x+dx,y,0],[x+dx,y+dy,0],[x,y+dy,0]].map(t=>p(...t)),"rgba(0,0,0,"+alpha+")",null,0);
   const circ=(x,y,r,fill,stroke,w=1)=>{
     ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
     if(fill){ctx.fillStyle=fill;ctx.fill();}
@@ -537,20 +538,25 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
     drum(x,y,z,14,5);drum(x,y,z+5,10,11,3);
     const b=[x,y,z+16],wrist=[u1,v1,w1+28];
     const elbow=solveIK(b,wrist,L1,L2,pole);
-    limb(b,elbow,7.4);limb(elbow,wrist,6.0);
-    bearing(b,8.5,lvl===6);bearing(elbow,9.5,lvl===6);
+    limb(b,elbow,7.2);limb(elbow,wrist,5.8);
+    bearing(b,8.2,lvl===6);bearing(elbow,9.2,lvl===6);
     grip(u1,v1,w1,openAmt,pinchGlow);
-    bearing(wrist,6.5,lvl===6);
+    bearing(wrist,6.3,lvl===6);
     return {b,elbow,wrist};
   };
   const bench=(x,y,w,d,h)=>{
-    for(const i of [x+4,x+w-10])for(const j of [y+4,y+d-9])box(i,j,0,6,5,h-5,1);
+    // Grounded contact shadow beneath the whole bench + crisp foot pads at z=0
+    shadow(x-2,y-2,w+6,d+6,0.34);
+    for(const [lx,ly] of [[x+4,y+4],[x+w-10,y+4],[x+4,y+d-9],[x+w-10,y+d-9]]){
+      shadow(lx-2,ly-2,10,9,0.55);
+      box(lx,ly,0,6,5,h-5,1);
+    }
     box(x,y,h-6,w,d,6);
     ring(x+4,y+4,h+.1,w-8,d-8,"#637383",.65);
   };
 
   // Floor grid & corner registration brackets
-  for(let j=-72;j<=72;j+=24)line([[-178,j,0],[178,j,0]],"#1c252f",.65);
+  for(let j=-72;j<=72;j+=24)line([[-186,j,0],[186,j,0]],"#1c252f",.65);
   for(let i=-168;i<=168;i+=24)line([[i,-72,0],[i,72,0]],"#1c252f",.65);
   for(const x of [6,W-6])for(const y of [6,H-6]){
     poly([[x+(x<15?8:-8),y],[x,y],[x,y+(y<15?8:-8)]],null,quiet,.9);
@@ -560,16 +566,14 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
 
   if(routeId==="laundry"){
     // --- WORKLOAD 1: LIVE LAUNDRY HALF-FOLD -> MIDDLE DRAWER PUT-AWAY -> FLUSH CLOSE ---
-    // Phase schedule along u in [0,1):
-    // 0.00-0.14 approach & pinch | 0.14-0.42 AVBD half-fold | 0.42-0.56 open middle drawer
-    // 0.56-0.78 regrasp & carry to drawer | 0.78-0.91 close drawer flush | 0.91-1.00 verify & reset
+    // Bench sits cleanly at x=-108..+64 (w=172) with a real 44-unit physical aisle before the dresser at x=108..186 so ZERO leg/drawer z-overlap occurs!
     let foldP=0, drawerD=0, carryP=0, towelInDrawer=false, lOpen=0.8, rOpen=0.8, lPinch=false, rPinch=false;
-    const lBase=[-78,36,42], rBase=[78,-26,42];
-    const lHome=[-66,22,74], rHome=[62,-12,74];
-    const lCorner=[-52,44,44], rCorner=[52,44,44];
-    const lFolded=[-52,-32,48], rFolded=[52,-32,48];
-    const drawerHandleClosed=[145,5,58], drawerHandleOpen=[145,35,58];
-    const trayCenter=[142,20,56];
+    const lBase=[-90,34,42], rBase=[48,-24,42];
+    const lHome=[-78,20,72], rHome=[38,-10,72];
+    const lCorner=[-70,40,44], rCorner=[26,40,44];
+    const lFolded=[-70,-30,48], rFolded=[26,-30,48];
+    const drawerHandleClosed=[146,5,58], drawerHandleOpen=[146,35,58];
+    const trayCenter=[144,18,56];
 
     let lEnd=lHome.slice(), rEnd=rHome.slice();
 
@@ -584,13 +588,13 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       statText=u>0.11?"PAD L/R 0.47 N / 0.50 N":"APPROACHING HEM";
     }else if(u<0.42){
       foldP=seg(u,0.14,0.38);
-      const lift=Math.sin(Math.PI*foldP)*44;
+      const lift=Math.sin(Math.PI*foldP)*40;
       lEnd=[lerp(lCorner[0],lFolded[0],foldP),lerp(lCorner[1],lFolded[1],foldP),lerp(44,49,foldP)+lift];
       rEnd=[lerp(rCorner[0],rFolded[0],foldP),lerp(rCorner[1],rFolded[1],foldP),lerp(44,49,foldP)+lift];
       const rel=seg(u,0.38,0.42);
       lOpen=lerp(0.08,0.75,rel);rOpen=lOpen;
       lPinch=rPinch=u<0.38;
-      if(u>=0.38){lEnd[2]+=rel*18;rEnd[2]+=rel*18;}
+      if(u>=0.38){lEnd[2]+=rel*16;rEnd[2]+=rel*16;}
       const spanMm=Math.round(lerp(300,150,foldP));
       phaseName="AVBD HALF-FOLD";
       statText="SPAN "+spanMm+" MM | 0 PINS";
@@ -598,8 +602,8 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       foldP=1;
       const k1=seg(u,0.42,0.48), k2=seg(u,0.48,0.56);
       drawerD=lerp(0,30,k2);
-      lEnd=lerp3([-52,-32,67],[-48,-12,68],k1);
-      rEnd=u<0.48?lerp3([52,-32,67],drawerHandleClosed,k1):lerp3(drawerHandleClosed,drawerHandleOpen,k2);
+      lEnd=lerp3([-70,-30,65],[-66,-10,66],k1);
+      rEnd=u<0.48?lerp3([26,-30,65],drawerHandleClosed,k1):lerp3(drawerHandleClosed,drawerHandleOpen,k2);
       rOpen=u<0.47?0.75:0.1;
       rPinch=u>=0.47;
       phaseName="PULL MIDDLE DRAWER";
@@ -611,26 +615,25 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       const rl=seg(u,0.74,0.78);
       carryP=mv;
       towelInDrawer=mv>0.92;
-      const lPick=[-28,-12,48], rPick=[22,-12,48];
+      const lPick=[-46,-12,48], rPick=[2,-12,48];
       const rDrop=[trayCenter[0],trayCenter[1],trayCenter[2]+10];
       if(u<0.62){
-        lEnd=lerp3([-48,-12,68],lPick,g1);
+        lEnd=lerp3([-66,-10,66],lPick,g1);
         rEnd=lerp3(drawerHandleOpen,rPick,g1);
         lOpen=rOpen=lerp(0.8,0.1,seg(u,0.59,0.62));
       }else if(u<0.74){
-        // Left arm hands off cleanly at bench edge then returns home (stays well inside reach!) while right arm carries folded towel into the middle drawer
         const handoff=seg(mv,0,0.45);
         const lBack=seg(mv,0.45,1.0);
-        const lMid=[12,-10,72];
+        const lMid=[-12,-10,68];
         lEnd=mv<0.45?lerp3(lPick,lMid,handoff):lerp3(lMid,lHome,lBack);
         lOpen=mv<0.42?0.1:lerp(0.1,0.8,seg(mv,0.42,0.55));
         lPinch=mv<0.42;
-        const arcZ=Math.sin(Math.PI*mv)*42;
+        const arcZ=Math.sin(Math.PI*mv)*36;
         rEnd=[lerp(rPick[0],rDrop[0],mv),lerp(rPick[1],rDrop[1],mv),lerp(rPick[2],rDrop[2],mv)+arcZ];
         rOpen=0.1; rPinch=true;
       }else{
         lEnd=lHome;
-        rEnd=[rDrop[0],rDrop[1],rDrop[2]+rl*20];
+        rEnd=[rDrop[0],rDrop[1],rDrop[2]+rl*16];
         lOpen=0.8; rOpen=lerp(0.1,0.85,rl);
       }
       phaseName="CARRY TO MIDDLE TRAY";
@@ -640,118 +643,119 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       const a1=seg(u,0.78,0.82), cl=seg(u,0.82,0.91);
       drawerD=lerp(30,0,cl);
       lEnd=lHome;
-      rEnd=u<0.82?lerp3([trayCenter[0],trayCenter[1],trayCenter[2]+30],drawerHandleOpen,a1):lerp3(drawerHandleOpen,drawerHandleClosed,cl);
+      rEnd=u<0.82?lerp3([trayCenter[0],trayCenter[1],trayCenter[2]+26],drawerHandleOpen,a1):lerp3(drawerHandleOpen,drawerHandleClosed,cl);
       rOpen=u<0.81?0.8:0.12; rPinch=u>=0.81&&u<0.90;
       phaseName="CLOSE FLUSH";
       statText="GAP "+(drawerD*10).toFixed(1)+" MM -> 0.00 MM";
     }else{
       const rst=seg(u,0.91,1.0);
       foldP=0; carryP=0; towelInDrawer=false; drawerD=0;
-      lEnd=lerp3(lHome,lHome,rst);
+      lEnd=lHome;
       rEnd=lerp3(drawerHandleClosed,rHome,rst);
       lOpen=rOpen=0.8;
       phaseName="PUT-AWAY VERIFIED";
       statText="FLUSH 0.000017 MM | OK";
     }
 
-    // Dresser cabinet + 3 sliding drawers (middle drawer j=1 actively animates!)
-    box(104,-66,0,81,66,119);
-    for(let j=2;j>=0;j--){
-      const z=6+36*j, d=(j===1)?drawerD:0;
-      if(d>0.5){
-        box(108,0,z,73,d,24,1);
-        box(112,3,z+24,65,Math.max(1,d-5),1,1);
-        if(towelInDrawer){
-          for(let h of [0,3,6])box(122,6,z+25+h,44,Math.min(16,Math.max(4,d-8)),2.4,2);
-        }
-      }
-      box(107,d,z,75,3,32,j===1&&lvl===5?4:0);
-      box(134,d+3,z+20,22,4,2,3);
-      line([[109,d+3,z+3],[180,d+3,z+3]],quiet,.6);
+    // Strict back-to-front Painter's Order by true camera depth (0.265*x + 0.43*y):
+    // 1. Open hamper (far left, depth ~ -24)
+    const X=-186,Y=-6,S=58;
+    shadow(X-2,Y-2,S+6,S+6,0.45);
+    face([[X,Y,62],[X+S,Y,62],[X+S,Y+S,62],[X,Y+S,62]],"#0a1118",steel);
+    for(let j=10;j<46;j+=9)line([[X+j,Y+5,61],[X+j+11,Y+22,54],[X+j+9,Y+40,61]],quiet);
+    face([[X+S,Y,62],[X+S,Y+S,62],[X+S-5,Y+S-5,0],[X+S-5,Y+5,0]],"#19212b");
+    face([[X,Y+S,62],[X+S,Y+S,62],[X+S-5,Y+S-5,0],[X+5,Y+S-5,0]],"#232f3a");
+    for(let k=1;k<9;k++){
+      line([[X+S*k/9,Y+S,56],[X+5+(S-10)*k/9,Y+S-5,6]],"#617180",.8);
+      line([[X+S,Y+S*k/9,56],[X+S-5,Y+5+(S-10)*k/9,6]],quiet,.8);
     }
-    box(101,-68,119,87,71,3,3);
-    if(u>=0.91){
-      ring(106,3,42,77,3,mint,1.8);
-    }
+    ring(X,Y,62,S,S,light,1.3);
 
-    // Open hamper left
-    const X=-181,Y=-3,S=64;
-    face([[X,Y,66],[X+S,Y,66],[X+S,Y+S,66],[X,Y+S,66]],"#0a1118",steel);
-    for(let j=10;j<50;j+=9)line([[X+j,Y+5,65],[X+j+13,Y+25,57],[X+j+10,Y+45,65]],quiet);
-    face([[X+S,Y,66],[X+S,Y+S,66],[X+S-6,Y+S-5,0],[X+S-6,Y+5,0]],"#19212b");
-    face([[X,Y+S,66],[X+S,Y+S,66],[X+S-6,Y+S-5,0],[X+6,Y+S-5,0]],"#232f3a");
-    for(let k=1;k<10;k++){
-      line([[X+S*k/10,Y+S,60],[X+6+52*k/10,Y+S-5,6]],"#617180",.8);
-      line([[X+S,Y+S*k/10,60],[X+S-6,Y+5+54*k/10,6]],quiet,.8);
-    }
-    ring(X,Y,66,S,S,light,1.3);
+    // 2. Folding bench (x=-108..+64, y=-52..+59, cleanly separated from dresser by 44 units!)
+    bench(-108,-52,172,111,42);
 
-    // Folding bench
-    bench(-94,-52,188,111,42);
-
-    // Live deformable cloth mesh (on bench during fold, or carried in mid-air during transfer!)
-    if(!towelInDrawer){
+    // 3. Cloth mesh on bench (drawn before dresser & arms so carried towel renders cleanly on top later)
+    if(!towelInDrawer&&carryP<=0.01){
       const fadeIn=u>0.91?seg(u,0.92,0.98):1;
       ctx.globalAlpha=fadeIn;
-      if(carryP>0.01){
-        // Folded towel stack carried cleanly by right wrist into the open middle drawer
-        const cx=rEnd[0]-4, cy=rEnd[1], cz=rEnd[2]-4;
-        box(cx-24,cy-12,cz,48,22,5,2);
-        box(cx-24,cy-12,cz+5,48,22,4,2);
-      }else{
-        const pt=(i,j)=>{
-          const tx=i/14, vv=j/10;
-          const x=(tx-.5)*104;
-          const yFlat=-34+vv*78;
-          if(vv<=0.5){
-            const ripple=Math.sin(tx*12+sec*1.5)*0.45*Math.sin(Math.PI*tx);
-            return [x,yFlat,43+ripple];
-          }
-          // Front half hinges smoothly around crease line (vv=0.5, y=5) as foldP goes 0->1
-          const s=(vv-0.5)*2; // 0 at crease .. 1 at near hem
-          const ang=foldP*Math.PI;
-          const r=s*39;
-          const sag=Math.sin(Math.PI*foldP)*Math.sin(Math.PI*s)*10*(0.7+0.3*Math.sin(Math.PI*tx));
-          const y=5+r*Math.cos(ang);
-          const z=43+r*Math.sin(ang)+foldP*3.2*s+sag;
-          return [x,y,z];
-        };
-        for(let j=0;j<10;j++){
-          const band=[];
-          for(let i=0;i<=14;i++)band.push(pt(i,j));
-          for(let i=14;i>=0;i--)band.push(pt(i,j+1));
-          face(band,j>=5?"#12564d":"#0c3736",mint,.55);
+      const pt=(i,j)=>{
+        const tx=i/14, vv=j/10;
+        const x=-22+(tx-.5)*96;
+        const yFlat=-32+vv*72;
+        if(vv<=0.5){
+          const ripple=Math.sin(tx*12+sec*1.5)*0.45*Math.sin(Math.PI*tx);
+          return [x,yFlat,43+ripple];
         }
-        for(let i=0;i<=14;i+=2){
-          const col=[];
-          for(let j=0;j<=10;j++)col.push(pt(i,j));
-          line(col,mint,i===0||i===14?1.3:.5);
-        }
+        const s=(vv-0.5)*2;
+        const ang=foldP*Math.PI;
+        const r=s*36;
+        const sag=Math.sin(Math.PI*foldP)*Math.sin(Math.PI*s)*9*(0.7+0.3*Math.sin(Math.PI*tx));
+        const y=4+r*Math.cos(ang);
+        const z=43+r*Math.sin(ang)+foldP*3.2*s+sag;
+        return [x,y,z];
+      };
+      for(let j=0;j<10;j++){
+        const band=[];
+        for(let i=0;i<=14;i++)band.push(pt(i,j));
+        for(let i=14;i>=0;i--)band.push(pt(i,j+1));
+        face(band,j>=5?"#12564d":"#0c3736",mint,.55);
+      }
+      for(let i=0;i<=14;i+=2){
+        const col=[];
+        for(let j=0;j<=10;j++)col.push(pt(i,j));
+        line(col,mint,i===0||i===14?1.3:.5);
       }
       ctx.globalAlpha=1;
     }
 
-    // Layer-aware live overlays on Laundry
-    if(lvl===0){
-      const scanY=lerp(-40,48,(sec*0.45)%1);
-      line([[-62,scanY,43],[62,scanY,43]],mint,1.5,[4,3]);
-    }else if(lvl===2){
-      // Dotted 30 Hz future trajectory arc
-      const arcPts=[];
-      for(let k=0;k<=12;k++){const fk=k/12;arcPts.push([lerp(lCorner[0],lFolded[0],fk),lerp(lCorner[1],lFolded[1],fk),44+Math.sin(Math.PI*fk)*44]);}
-      line(arcPts,mint,1.2,[3,3]);
-    }else if(lvl===4){
-      ring(-56,-36,44,112,84,amber,1.1);
+    // 4. Dresser cabinet (x=108..187, y=-66..0, depth +25..+52 -> strictly in front of bench's far right edge!)
+    shadow(106,-68,85,72,0.45);
+    box(108,-66,0,79,66,116);
+    for(let j=0;j<=2;j++){
+      const z=6+35*j, d=(j===1)?drawerD:0;
+      if(d>0.5){
+        box(112,0,z,71,d,23,1);
+        box(116,3,z+23,63,Math.max(1,d-5),1,1);
+        if(towelInDrawer){
+          for(let h of [0,3,6])box(124,6,z+24+h,44,Math.min(16,Math.max(4,d-8)),2.4,2);
+        }
+      }
+      box(111,d,z,73,3,31,j===1&&lvl===5?4:0);
+      box(137,d+3,z+19,22,4,2,3);
+      line([[113,d+3,z+3],[182,d+3,z+3]],quiet,.6);
+    }
+    box(105,-68,116,85,71,3,3);
+    if(u>=0.91){
+      ring(110,3,41,75,3,mint,1.8);
     }
 
-    // Render live IK dual arms
-    robot(lBase,lEnd,88,82,[-0.6,-0.2,1],lOpen,lPinch);
-    robot(rBase,rEnd,96,90,[0.6,-0.25,1],rOpen,rPinch);
+    // 5. Carried folded towel stack (when in transit from bench -> open middle drawer)
+    if(!towelInDrawer&&carryP>0.01){
+      const cx=rEnd[0]-4, cy=rEnd[1], cz=rEnd[2]-4;
+      box(cx-22,cy-11,cz,44,20,5,2);
+      box(cx-22,cy-11,cz+5,44,20,4,2);
+    }
 
-    tagPos=[lCorner,[0,5,54],rEnd,lEnd,[0,-10,56],[145,drawerD+3,62],[104,drawerD+3,52],[178,3,74]][lvl];
+    // Layer-aware live overlays on Laundry
+    if(lvl===0){
+      const scanY=lerp(-38,46,(sec*0.45)%1);
+      line([[-74,scanY,43],[32,scanY,43]],mint,1.5,[4,3]);
+    }else if(lvl===2){
+      const arcPts=[];
+      for(let k=0;k<=12;k++){const fk=k/12;arcPts.push([lerp(lCorner[0],lFolded[0],fk),lerp(lCorner[1],lFolded[1],fk),44+Math.sin(Math.PI*fk)*40]);}
+      line(arcPts,mint,1.2,[3,3]);
+    }else if(lvl===4){
+      ring(-74,-34,44,104,78,amber,1.1);
+    }
+
+    // 6. Dual articulated arms (matched compact IK lengths so elbows stay cleanly inside frame and below top-right HUD!)
+    robot(lBase,lEnd,68,64,[-0.65,-0.25,0.68],lOpen,lPinch);
+    robot(rBase,rEnd,70,68,[-0.18,-0.52,0.62],rOpen,rPinch);
+
+    tagPos=[lCorner,[-22,4,54],rEnd,lEnd,[-22,-10,56],[146,drawerD+3,60],[108,drawerD+3,50],[182,3,72]][lvl];
   }else if(routeId==="den"){
     // --- WORKLOAD 2: UNDOCK -> LIFT CARTON OVER FOOTREST -> SCAN FLOOR -> PARK -> START ROBOROCK ---
-    let baseX=-52, mastExt=1, cartonPos=[32,26,0], armEnd=[39,31,39], armOpen=0.6, armPinch=false;
+    let baseX=-44, mastExt=1, cartonPos=[32,26,0], armEnd=[39,31,39], armOpen=0.6, armPinch=false;
     let scanOn=false, roboX=147, roboY=49, handoffPulse=0;
     const dockX=96, workX=-44;
     const floorBox=[32,26,0], shelfBox=[-146,-26,51];
@@ -761,14 +765,14 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       baseX=lerp(dockX,workX,k);
       mastExt=seg(u,0.06,0.18);
       cartonPos=floorBox;
-      armEnd=[baseX+28,16,52+mastExt*38];
+      armEnd=[baseX+28,16,50+mastExt*34];
       phaseName="UNDOCK & TELESCOPE";
       statText="MAST "+Math.round(lerp(491,693,mastExt))+" MM";
     }else if(u<0.44){
       baseX=workX; mastExt=1;
       if(u<0.26){
         const k=seg(u,0.18,0.26);
-        armEnd=lerp3([baseX+28,16,90],[42,32,38],k);
+        armEnd=lerp3([baseX+28,16,84],[42,32,38],k);
         armOpen=lerp(0.8,0.1,seg(u,0.23,0.26));
         armPinch=u>0.24;
         cartonPos=floorBox;
@@ -776,9 +780,9 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
         statText="DIVIDER GAP 112.5 MM";
       }else{
         const k=seg(u,0.26,0.44);
-        const arcZ=Math.sin(Math.PI*k)*52;
+        const arcZ=Math.sin(Math.PI*k)*42;
         cartonPos=[lerp(floorBox[0],shelfBox[0],k),lerp(floorBox[1],shelfBox[1],k),lerp(floorBox[2],shelfBox[2],k)+arcZ];
-        armEnd=[cartonPos[0]+14,cartonPos[1]+10,cartonPos[2]+36];
+        armEnd=[cartonPos[0]+14,cartonPos[1]+10,cartonPos[2]+34];
         armOpen=0.1; armPinch=true;
         phaseName="TRANSFER TO SHELF";
         statText="LOAD 1.4 N | OVER BAR";
@@ -786,7 +790,7 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
     }else if(u<0.58){
       baseX=workX; mastExt=1; cartonPos=shelfBox;
       const k=seg(u,0.44,0.54);
-      armEnd=lerp3([shelfBox[0]+14,shelfBox[1]+10,shelfBox[2]+36],[baseX+20,10,82],k);
+      armEnd=lerp3([shelfBox[0]+14,shelfBox[1]+10,shelfBox[2]+34],[baseX+22,12,74],k);
       armOpen=0.8; scanOn=true;
       phaseName="SCAN FLOOR CLEARANCE";
       statText="C5 VERIFY | 0 OBSTRUCTIONS";
@@ -794,12 +798,12 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       cartonPos=shelfBox;
       mastExt=1-seg(u,0.58,0.68);
       baseX=lerp(workX,dockX,seg(u,0.64,0.76));
-      armEnd=[baseX+18,6,48+mastExt*34];
+      armEnd=[baseX+18,6,46+mastExt*28];
       phaseName="COLLAPSE & PARK";
       statText="HEIGHT "+Math.round(lerp(693,491,1-mastExt))+" MM";
     }else if(u<0.94){
       baseX=dockX; mastExt=0; cartonPos=shelfBox;
-      armEnd=[baseX+18,6,48];
+      armEnd=[baseX+18,6,46];
       const sw=seg(u,0.79,0.94);
       handoffPulse=u<0.84?(u-0.76)/0.08:0;
       roboX=lerp(147,12,sw);
@@ -808,17 +812,24 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       statText="HANDOFF 20/20 | 0 UNSAFE";
     }else{
       baseX=dockX; mastExt=0; cartonPos=shelfBox;
-      armEnd=[baseX+18,6,48];
+      armEnd=[baseX+18,6,46];
       const k=seg(u,0.94,1.0);
       roboX=lerp(12,147,k); roboY=49;
       phaseName="CYCLE COMPLETE";
       statText="GAP 228.7 MM UNDER DESK";
     }
 
-    // Oak desk & under-desk bay
-    for(const x of [63,175])for(const y of [-72,-4])box(x,y,0,6,6,130,1);
+    // Ground contact shadows + under-desk bay & sweep lanes
+    shadow(-180,-58,68,70,0.45);
+    shadow(60,-74,124,78,0.28);
+    shadow(-35,28,21,39,0.45);
+    shadow(baseX-36,-30,72,62,0.45);
+    if(cartonPos[2]<4)shadow(cartonPos[0]-2,cartonPos[1]-2,34,26,0.45);
     ring(73,-61,1,93,59,mint,1);
     for(let i=0;i<4;i++)line([[-12+i*23,67,1],[7+i*23,17,1],[122+i*12,17,1]],scanOn||u>0.76?mint:"#1e3a38",.85,[4,4]);
+
+    // Desk rear legs (drawn behind robot when robot docks under the desk!)
+    for(const x of [63,175])box(x,-72,0,6,6,130,1);
 
     // Left shelf + stored boxes
     box(-178,-56,0,64,66,51);
@@ -829,35 +840,38 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
     if(scanOn||lvl===3){
       const sweep=(sec*1.4)%1;
       const sx=lerp(-10,120,sweep);
-      face([[baseX,0,104],[sx,10,1],[sx,64,1]],"rgba(66,219,196,.12)",mint,.7);
+      face([[baseX,0,98],[sx,10,1],[sx,64,1]],"rgba(66,219,196,.12)",mint,.7);
     }
 
-    // Footrest divider
-    box(-33,30,0,17,35,36,1);box(-36,28,36,23,38,6);
-
-    // Mobile telescoping robot chassis (moves smoothly along baseX!)
+    // Mobile telescoping robot chassis (compact mast + elbow stays cleanly inside viewport and below desk top!)
     box(baseX-34,-28,5,68,58,17);
     for(const wx of [baseX-17,baseX+15])bearing([wx,32,10],9);
-    const mH=26+mastExt*48;
+    const mH=24+mastExt*40;
     box(baseX-16,-21,22,26,26,mH);
-    box(baseX-13,-18,22+mH,20,20,16,3);
-    box(baseX-18,-17,38+mH,30,20,9,3);
-    for(const ex of [baseX-12,baseX+5])circ(...p(ex,3,43+mH),2.3,"#091b20",mint,1);
+    box(baseX-13,-18,22+mH,20,20,14,3);
+    box(baseX-18,-17,36+mH,30,20,9,3);
+    for(const ex of [baseX-12,baseX+5])circ(...p(ex,3,41+mH),2.3,"#091b20",mint,1);
 
-    // Articulated arm solving live 3D IK over footrest (folds compactly below 720 mm desk top when mastExt=0!)
-    const armL1=lerp(42,76,mastExt), armL2=lerp(40,72,mastExt);
-    const armPole=mastExt<0.3?[0.75,0.2,0.18]:[0.15,-0.22,1];
-    robot([baseX+4,9,22+mH*0.78],armEnd,armL1,armL2,armPole,armOpen,armPinch);
+    // Footrest divider (depth +4.2 -> drawn cleanly in front of robot base y=-28..30)
+    box(-33,30,0,17,35,36,1);box(-36,28,36,23,38,6);
+
+    // Articulated arm solving live 3D IK over footrest (folds flat below 720 mm desk top when parked!)
+    const armL1=lerp(38,68,mastExt), armL2=lerp(36,64,mastExt);
+    const armPole=mastExt<0.3?[0.75,0.2,0.15]:[0.2,-0.25,0.85];
+    robot([baseX+4,9,22+mH*0.76],armEnd,armL1,armL2,armPole,armOpen,armPinch);
 
     // Active teal carton (moves from floor -> mid-air -> left shelf!)
     box(cartonPos[0],cartonPos[1],cartonPos[2],30,22,34,2);
     line([[cartonPos[0]+14,cartonPos[1],cartonPos[2]+34],[cartonPos[0]+14,cartonPos[1]+22,cartonPos[2]+34]],mint,1.5);
 
-    // Desk top drawn OVER robot when parked under the 720 mm desk!
+    // Desk front legs + Desk top drawn OVER robot when parked under the 720 mm desk!
+    for(const x of [63,175])box(x,-4,0,6,6,130,1);
     box(56,-79,130,135,90,7);
     box(78,-58,137,71,43,4,1);box(91,-46,141,45,27,2);
 
-    // Roborock vacuum (actively sweeps once authorized!)
+    // Roborock vacuum (with floor contact shadow, actively sweeps once authorized!)
+    const [rsx,rsy]=p(roboX+2,roboY+2,0);
+    ctx.beginPath();ctx.ellipse(rsx,rsy,34,15,0,0,Math.PI*2);ctx.fillStyle="rgba(0,0,0,.45)";ctx.fill();
     drum(roboX,roboY,1,32,14);
     drum(roboX,roboY,15,29,2,3);
     drum(roboX+3,roboY-4,17,9,4,u>=0.76&&u<0.94?2:0);
@@ -865,12 +879,12 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       const [hx,hy]=p(roboX,roboY,19);
       circ(hx,hy,10+handoffPulse*34,null,mint,1.4*(1-handoffPulse));
     }
-    tagPos=[[73,36,1],[cartonPos[0]+14,cartonPos[1]+10,cartonPos[2]+18],armEnd,[18,35,1],shelfBox,shelfBox,[baseX,0,42+mH],[roboX,roboY,20]][lvl];
+    tagPos=[[73,36,1],[cartonPos[0]+14,cartonPos[1]+10,cartonPos[2]+18],armEnd,[18,35,1],shelfBox,shelfBox,[baseX,0,40+mH],[roboX,roboY,20]][lvl];
   }else{
     // --- WORKLOAD 3: SERVER CHASSIS / WIRE-HARNESS LIVE INSERTION + SPINNING FANS ---
     let plugPos=[-14,22,74], armEnd=[7,33,92], armOpen=0.6, armPinch=false, seated=false;
-    const plugStart=[-14,22,74], plugMid=[-14,22,56], plugSeated=[-14,22,34];
-    const armStandby=[62,18,108];
+    const plugStart=[-14,22,72], plugMid=[-14,22,54], plugSeated=[-14,22,34];
+    const armStandby=[58,16,96];
 
     if(u<0.18){
       const k=seg(u,0,0.18);
@@ -910,7 +924,8 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       statText="UMI REPLAY LOOP";
     }
 
-    // Chassis shell + 5 actively spinning cooling fans
+    // Chassis ground shadow + shell + 5 actively spinning cooling fans
+    shadow(-156,-76,314,158,0.45);
     box(-153,-74,0,306,151,14);
     box(-151,-74,14,301,6,53,1);box(146,-71,12,7,148,52);
     for(let i=0;i<5;i++){
@@ -931,7 +946,7 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
     // Target socket
     box(-16,20,19,43,24,14,2);box(-12,23,33,35,18,1,1);
     for(let i=0;i<5;i++)box(-10+i*7,26,34,3,7,6,seated?2:3);
-    line([[-16,20,33],[-16,20,76]],mint,.85,[3,3]);line([[27,44,33],[27,44,76]],mint,.85,[3,3]);
+    line([[-16,20,33],[-16,20,74]],mint,.85,[3,3]);line([[27,44,33],[27,44,74]],mint,.85,[3,3]);
 
     // Dynamically flexing 6-strand wire harness from wall through retaining clip to moving plug!
     const px=plugPos[0]+18, py=plugPos[1]+9, pz=plugPos[2]+16;
@@ -951,7 +966,7 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
     // Retaining clip
     box(-99,46,24,6,22,16);box(-100,46,40,7,22,4,3);
     // Moving connector plug
-    box(plugPos[0],plugPos[1],plugPos[2],40,22,18,seated?2:2);
+    box(plugPos[0],plugPos[1],plugPos[2],40,22,18,2);
     box(plugPos[0]+5,plugPos[1]+23,plugPos[2]+6,21,6,8,3);
     if(!seated){
       for(let i=0;i<5;i++)box(plugPos[0]+4+i*7,plugPos[1]+8,plugPos[2]-8,4,9,8,3);
@@ -960,8 +975,8 @@ function renderSimFrame(cv,routeId,lvl,focusText,sec){
       circ(sx,sy,14,"rgba(66,219,196,.16)",mint,1.2);
     }
 
-    // Live IK insertion robot arm
-    robot([127,-21,37],armEnd,102,96,[0.2,-0.15,1],armOpen,armPinch);
+    // Live IK insertion robot arm (pole angled gently away from top-right HUD)
+    robot([127,-21,37],armEnd,88,84,[-0.2,-0.25,0.85],armOpen,armPinch);
     box(-153,72,14,306,6,12);
     for(let j=0;j<16;j++)line([[66+j*5,78,16],[66+j*5,78,22]],light,.9);
     tagPos=[[px,py,pz],[-54,43,58],[px,py,pz],[-12,43,35],[-99,54,42],[px,py+10,pz],[10,33,40],[px,py+10,pz]][lvl];
