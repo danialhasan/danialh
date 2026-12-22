@@ -8,9 +8,11 @@ import { vSheen } from './directives/sheen';
 import router from './router';
 import { initTheme } from './composables/useTheme';
 import { applySurface, surface } from './graphics/surface';
+import { initAnalytics } from './analytics';
 
 initTheme();
 applySurface(surface.value);
+initAnalytics();
 
 const app = createApp(App);
 app.directive('reveal', reveal);

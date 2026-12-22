@@ -16,6 +16,7 @@
 		"@fontsource-variable/space-grotesk": "^5.3.1",
 		"@fontsource/anton": "^5.3.1",
 		"@fontsource/ibm-plex-mono": "^5.3.2",
+		"posthog-js": "^1.467.3",
 		"vue": "^3.4.21",
 		"vue-router": "^4.3.0"
 	},

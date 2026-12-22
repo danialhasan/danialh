@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { selectLook } from '@/composables/useTheme';
+import { capturePageview } from '@/analytics';
 import HomeView from '@/views/HomeView.vue';
 import ResearchLabView from '@/views/ResearchLabView.vue';
 
@@ -135,6 +136,7 @@ router.afterEach((to, _from, failure) => {
 		const ogUrl = document.querySelector('meta[property="og:url"]');
 		if (ogUrl) ogUrl.setAttribute('content', fullUrl);
 	}
+	capturePageview(new URL(to.fullPath, window.location.origin).href);
 });
 
 export default router;
