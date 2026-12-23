@@ -46,9 +46,29 @@ const notes = [
 					<h2 id="writing-blogs-heading">Blogs</h2>
 				</div>
 				<span class="lab-count"
-					>{{ BLOG_POSTS.length }} {{ BLOG_POSTS.length === 1 ? 'post' : 'posts' }}</span
+					>{{ BLOG_POSTS.length + 1 }} posts</span
 				>
 			</div>
+			<a
+				v-reveal
+				v-sheen
+				class="blog-row"
+				href="https://hasanlabs.ai/blog/esp32-software-defined-5g"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				<div>
+					<span class="eyeline">Systems &amp; Wireless · 20 min read · hasanlabs.ai</span>
+					<h3>How a $5 Wi-Fi Chip Learned to Speak 5G</h3>
+					<p class="blog-summary">
+						Three open-source projects taught ESP32 Wi-Fi chips to act as a 4G phone, a 5G phone,
+						and a 4G cell tower. How the radio trick works, and why every step is a race against a
+						deadline.
+					</p>
+				</div>
+				<time datetime="2026-12-22">{{ formatDate.format(new Date('2026-12-22')) }}</time>
+				<Icon name="arrow" />
+			</a>
 			<SiteLink
 				v-for="post in BLOG_POSTS"
 				:key="post.slug"
