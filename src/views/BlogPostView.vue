@@ -18,9 +18,18 @@ const format = new Intl.DateTimeFormat('en-US', {
 
 watchEffect(() => {
 	if (!post.value) return;
-	document.title = `${post.value.title} | Danial Hasan`;
+	const fullUrl = `https://www.danialh.com/blog/${post.value.slug}`;
+	document.title = `${post.value.title} | Blog | Danial Hasan`;
 	const metaDesc = document.querySelector('meta[name="description"]');
 	if (metaDesc) metaDesc.setAttribute('content', post.value.summary);
+	const ogDesc = document.querySelector('meta[property="og:description"]');
+	if (ogDesc) ogDesc.setAttribute('content', post.value.summary);
+	const ogTitle = document.querySelector('meta[property="og:title"]');
+	if (ogTitle) ogTitle.setAttribute('content', `${post.value.title} | Blog | Danial Hasan`);
+	const canonical = document.querySelector('link[rel="canonical"]');
+	if (canonical) canonical.setAttribute('href', fullUrl);
+	const ogUrl = document.querySelector('meta[property="og:url"]');
+	if (ogUrl) ogUrl.setAttribute('content', fullUrl);
 });
 </script>
 <template>

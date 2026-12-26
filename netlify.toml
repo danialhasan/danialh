@@ -4,7 +4,47 @@
   publish = "dist"
   command = "npm run build"
 
-# SPA routing fallback so /research, /lab, /writing, /speaking, /work, /about resolve cleanly
+[build.environment]
+  NODE_VERSION = "22"
+
+# Serve clean Markdown MIME types for AI agents and crawlers
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
+[[headers]]
+  for = "/llms-full.txt"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
+[[headers]]
+  for = "/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
+[[headers]]
+  for = "/blog/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
+[[headers]]
+  for = "/stack-2027/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
+[[headers]]
+  for = "/drops/*/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
+# SPA routing fallback (Netlify serves pre-rendered files in dist/ first before falling back)
 [[redirects]]
   from = "/*"
   to = "/index.html"

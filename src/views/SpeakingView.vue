@@ -4,36 +4,10 @@ import TopicList from '@/components/TopicList.vue';
 import Icon from '@/components/Icon.vue';
 import WorkshopPhotos from '@/components/WorkshopPhotos.vue';
 import { PROFILE, PROOF_ITEMS } from '@/data/profile';
+import { SPEAKING_FORMATS, SPEAKING_TOPICS } from '@/data/site-pages';
 
-const topics = [
-	{
-		title: 'How to use AI agents to improve software delivery',
-		body: 'Why adoption stalls after demos, which platform and harness pieces are missing, and how engineering leaders measure real throughput.',
-	},
-	{
-		title: 'How context engineering improves agent work',
-		body: 'How internal knowledge, repository layout, Model Context Protocol (MCP) servers, and explicit contracts build a reliable delivery system.',
-	},
-	{
-		title: 'How to review and verify AI agent work',
-		body: 'Using acceptance criteria, interleaved controls, traces, screenshots, and blind adversarial audits so engineers verify work without redoing it.',
-	},
-];
-
-const formats = [
-	{
-		title: 'Conference or community talk',
-		body: 'Technical talk giving engineering audiences a concrete model for AI product engineering and harness verification.',
-	},
-	{
-		title: 'Team working session',
-		body: 'Session with engineering leaders and product teams to find where AI adoption is stuck and design the fix.',
-	},
-	{
-		title: 'Hands-on workshop',
-		body: 'Participants build a workflow, verification evidence requirement, or first agent-assisted change in working code.',
-	},
-];
+const topics = SPEAKING_TOPICS;
+const formats = SPEAKING_FORMATS;
 </script>
 <template>
 	<div class="wrap inside">

@@ -4,44 +4,10 @@ import SiteLink from '@/components/SiteLink.vue';
 import TopicList from '@/components/TopicList.vue';
 import Icon from '@/components/Icon.vue';
 import { PROFILE } from '@/data/profile';
+import { WORK_HELP_AREAS, WORK_PRINCIPLES } from '@/data/site-pages';
 
-const helpAreas = [
-	{
-		title: 'AI platform strategy',
-		body: 'Turn scattered tool licenses, experiments, and prompts into one engineering delivery system teams use.',
-	},
-	{
-		title: 'Context and Model Context Protocol (MCP) design',
-		body: 'Give agents controlled, structured access to code, product specs, customer context, and internal services.',
-	},
-	{
-		title: 'Evaluation and verification evidence',
-		body: 'Build executable test harnesses and review receipts so engineering leaders see verifiable proof before release.',
-	},
-	{
-		title: 'Delivery workflow design',
-		body: 'Design the exact handoffs for requirements, human decisions, automated verification gates, and release approval.',
-	},
-];
-
-const principles = [
-	{
-		title: 'Hands-on engineering',
-		body: 'I read the code, write the harness configuration, build the evaluations, and help ship the first real software change.',
-	},
-	{
-		title: 'Works across your tools',
-		body: 'Whether your team uses Codex, Claude Code, Cursor, Copilot, or Windsurf, context and verification methods outlast any single tool.',
-	},
-	{
-		title: 'Tested on real production systems',
-		body: 'Every workflow is grounded in production engineering, public hardware benchmarks, and real messy failure data.',
-	},
-	{
-		title: 'Your team owns the system',
-		body: 'After rollout, your engineers own the configuration, evaluation suite, and review cadence with no dependency on me.',
-	},
-];
+const helpAreas = WORK_HELP_AREAS;
+const principles = WORK_PRINCIPLES;
 </script>
 <template>
 	<div class="wrap inside">

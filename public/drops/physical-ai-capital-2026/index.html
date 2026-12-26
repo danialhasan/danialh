@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Cross-joining 1.33M Canadian federal procurement rows, 255 Ontario robotics and AI grants, 208 US FY2026 DoD/NASA simulation and robotics awards ($1.064B USD), and H2 2026 SEC Form D filings ($203.1M USD) using 100% official open APIs with zero CAPTCHA bypasses.">
+<title>North America Physical AI Capital &amp; Procurement Map (2026) | Danial Hasan</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/platinum.svg">
+<style>
+@font-face{
+  font-family:'DM Sans Variable';
+  font-style:normal;
+  font-display:swap;
+  font-weight:100 1000;
+  src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
+:root{
+  --bg:#07080b; --surface:#111318; --surface-2:#171a22; --line:#1e222b; --line-strong:#2b3140;
+  --ink:#eef0f4; --muted:#8b93a1; --teal:#2dd4bf; --amber:#f59e0b; --copy:#c6cbd4;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --hdr-sans:'DM Sans Variable',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(82%,1160px);margin-inline:auto;padding-inline:0}
+header,footer,nav{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{position:relative;z-index:20;height:84px;gap:clamp(32px,3vw,50px);font-family:var(--hdr-sans);font-size:15px;font-weight:450;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none;transition:color .16s ease,border-color .16s ease,background-color .16s ease}
+a:hover,a:focus-visible{color:var(--teal)}
+button{color:inherit;font:inherit;background:none;padding:0;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:590;line-height:1.15;text-wrap:balance}
+svg{display:block;flex:none}
+.logo{margin-right:auto;display:inline-flex;align-items:center}
+.logo img{display:block;width:43px;height:auto}
+header nav{gap:clamp(26px,2.5vw,40px);color:#c8d0de;font-size:15px}
+header nav a:hover{color:#f4f6fa}
+.hdr-actions{display:flex;align-items:center;gap:16px}
+.contact-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:linear-gradient(177deg,#fff 18%,#d3d9e3);color:#07080b;font-weight:510;font-size:14px;letter-spacing:-.015em;white-space:nowrap}
+.contact-pill:hover{background:#f4f6fa;color:#07080b}
+.contact-pill svg{width:16px;height:16px;transition:transform .24s ease}
+.contact-pill:hover svg{transform:translate(2px,-2px)}
+.hdr-menu-btn{display:none;place-items:center;width:40px;height:40px;margin-right:-8px;color:#f4f6fa}
+.hdr-menu-btn svg{width:22px;height:22px}
+.hdr-menu-btn .ico-close{display:none}
+.hdr-menu-btn[aria-expanded="true"] .ico-menu{display:none}
+.hdr-menu-btn[aria-expanded="true"] .ico-close{display:block}
+.mono,code,time,.page-jumps,.eyebrow{font-family:var(--mono)}
+.intro{padding:28px 0 24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:10px;display:block}
+h1{font-size:clamp(32px,3.2vw,46px);letter-spacing:-.042em}
+.intro p{max-width:920px;color:#a5adb9;margin-top:12px;font-size:16px;line-height:1.58}
+.page-jumps{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:16px;font-size:12px;color:var(--muted)}
+.page-jumps a{color:#b0b6c0}
+.page-jumps a:hover{color:var(--teal)}
+.page-jumps time{border-left:1px solid var(--line);padding-left:16px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 30px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpi .lbl{font-size:12px;color:var(--muted)}
+.kpi .val{font-family:var(--mono);font-size:23px;font-weight:600;margin-top:5px;color:var(--ink)}
+.kpi .val.teal{color:var(--teal)}
+.kpi .meta{font-size:12px;color:#8e96a4;margin-top:4px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.tabs{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:3px;gap:4px;flex-wrap:wrap}
+.tabs button{color:var(--muted);font-size:12.5px;font-weight:500;padding:8px 13px;border-radius:6px}
+.tabs button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink)}
+.search-box{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);border-radius:8px;padding:9px 13px;font-size:13.5px;min-width:290px}
+.panel{margin-bottom:34px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.panel-head h2{font-size:21px;letter-spacing:-.025em}
+.panel-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.table-scroll{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-strong);color:var(--muted);font-weight:500;background:var(--surface-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--copy)}
+tr:last-child td{border-bottom:none}
+td strong{color:var(--ink);font-weight:560}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap;color:var(--ink)}
+td.mono{font-family:var(--mono);font-size:11.5px;color:#9da5b3;white-space:nowrap}
+td.hi{color:var(--teal);font-weight:600}
+a.ext{color:var(--ink);text-decoration:underline;text-decoration-color:#3b4454;text-underline-offset:3px}
+a.ext:hover{color:var(--teal);text-decoration-color:var(--teal)}
+.section{padding-top:42px;border-top:1px solid var(--line);margin-top:42px}
+.section h2{font-size:24px;letter-spacing:-.03em;margin-bottom:10px}
+.section p.lead{color:#a5adb9;max-width:860px;margin-bottom:18px;font-size:14.5px}
+.dl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dl-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:block}
+.dl-card:hover{border-color:var(--teal)}
+.dl-card strong{display:block;font-size:13.5px;margin-bottom:4px;color:var(--ink)}
+.dl-card span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.dl-card code{font-size:11px;color:var(--teal)}
+.js-ready .panel[data-tab-hidden="true"]{display:none}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-block:24px 36px;color:var(--muted);font-size:13px;flex-wrap:wrap;gap:12px}
+@media(max-width:1040px){.kpi-grid,.dl-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){main,header,footer{width:88%}}
+@media(max-width:800px){
+  header{height:74px;gap:12px}
+  header nav{display:none}
+  header nav.expanded{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;right:0;top:calc(100% - 8px);min-width:200px;padding:12px 16px;background:#0e1015;border:1px solid rgb(255 255 255 / 14%);border-radius:12px;box-shadow:0 12px 40px #00000080}
+  header nav.expanded a{padding:10px 4px;font-size:15px}
+  .hdr-menu-btn{display:grid}
+}
+@media(max-width:680px){
+  main,header,footer{width:calc(100% - 44px)}
+  header{gap:10px}
+  .contact-pill{padding:9px 15px;font-size:13.5px}
+  .logo img{width:38px}
+  .kpi-grid,.dl-grid{grid-template-columns:1fr}
+  .search-box{width:100%;min-width:0}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <a class="logo" href="/" aria-label="Danial Hasan home"><img src="/platinum.svg" alt="" width="43" height="30"></a>
+  <nav id="mainnav" aria-label="Main">
+    <a href="/research">Research</a>
+    <a href="/writing">Writing</a>
+    <a href="/speaking">Speaking</a>
+    <a href="/about">About</a>
+  </nav>
+  <div class="hdr-actions">
+    <a class="contact-pill" href="/work">Work with me <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5.5 5H19v13.5"/></svg></a>
+    <button type="button" class="hdr-menu-btn" id="hdr-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainnav">
+      <svg class="ico-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg>
+      <svg class="ico-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 16 16M4 20 20 4"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <span class="eyebrow">Open Data Drop #01 · Official Public Registries Only</span>
+    <h1>North America Physical AI Capital &amp; Procurement Map (2026)</h1>
+    <p>Four public registries joined without paid scrapers or CAPTCHA bypasses: Canada Proactive Disclosure Contracts (1,336,161 rows scanned), Ontario 2026 Federal Grants, US FY2026 USAspending Robotics and Simulation Awards, and H2 2026 SEC EDGAR Form D filings split cleanly into operating startups versus VC funds and SPVs.</p>
+    <div class="page-jumps" aria-label="On this page">
+      <a href="#explorer">Interactive tables</a>
+      <a href="#audit">Lead-time audit</a>
+      <a href="#downloads">CSV downloads &amp; SHA-256</a>
+      <a href="/drops/physical-ai-capital-2026/index.md">Markdown mirror</a>
+      <time datetime="2026-12-25">2026-12-25</time>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">Ontario Dual-Winners (Grant + Contract)</div>
+      <div class="val teal">34 orgs</div>
+      <div class="meta">$87,881,967 CAD across 288 federal contracts</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">US H2 2026 Operating Robotics Startups</div>
+      <div class="val">$147,843,259 USD</div>
+      <div class="meta">17 operating filings (16 funds/SPVs split out)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Canada Robotics / Sim / AI Contracts</div>
+      <div class="val">$91,968,341 CAD</div>
+      <div class="meta">162 contracts (2025-2026, 88 in Ontario)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">US FY2026 Robotics / Sim / Eval Awards</div>
+      <div class="val">$1.064B USD</div>
+      <div class="meta">208 awards across DoD, NASA, DHS, DOE, and NSF</div>
+    </div>
+  </div>
+
+  <section id="explorer" aria-label="Dataset explorer">
+    <div class="controls">
+      <div class="tabs" role="group" aria-label="Dataset view">
+        <button type="button" data-tab="dual" aria-pressed="true">1. Ontario Dual-Winners (34)</button>
+        <button type="button" data-tab="sec-op" aria-pressed="false">2. US Operating Startups (17)</button>
+        <button type="button" data-tab="sec-fund" aria-pressed="false">3. Robotics Funds &amp; SPVs (16)</button>
+        <button type="button" data-tab="ca" aria-pressed="false">4. Canada Contracts (162)</button>
+        <button type="button" data-tab="us" aria-pressed="false">5. US FY2026 Awards (208)</button>
+      </div>
+      <input class="search-box" id="filter-input" type="search" placeholder="Filter company, city, agency, or founder..." aria-label="Filter table rows">
+    </div>
+
+    <div class="panel" id="panel-dual" data-panel="dual">
+      <div class="panel-head">
+        <h2>Ontario Dual-Winners: 2026 Federal Grants Cross-Joined With Federal Contracts</h2>
+        <span>34 organizations matched across grants.csv and contracts.csv</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Company</th><th>Grant Track</th><th style="text-align:right">2026 Grants (CAD)</th><th style="text-align:right">Federal Contracts (CAD)</th><th>Count</th><th>Buying Agencies</th></tr></thead>
+          <tbody id="tbody-dual"><tr><td><strong>Xanadu Quantum Technologies Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$195,500,000</td><td class="num hi">$1,723,589</td><td class="mono">1</td><td>Innovation, Science and Economic Development Canada</td></tr>
+<tr><td><strong>University of Waterloo</strong></td><td class="mono">Uni NonProfit Robotics</td><td class="num">$1,134,045</td><td class="num hi">$13,798,790</td><td class="mono">71</td><td>Canada School of Public Service, Canadian Space Agency, Environment and Climate Change Canada</td></tr>
+<tr><td><strong>Larus Technologies Corporation</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$800,000</td><td class="num hi">$12,497,214</td><td class="mono">5</td><td>National Defence</td></tr>
+<tr><td><strong>ThinkRF Corp.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$405,000</td><td class="num hi">$9,708,859</td><td class="mono">2</td><td>Innovation, Science and Economic Development Canada</td></tr>
+<tr><td><strong>AirMatrix Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$350,000</td><td class="num hi">$8,401,391</td><td class="mono">4</td><td>Innovation, Science and Economic Development Canada</td></tr>
+<tr><td><strong>Anvil Intelligence Inc.</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$2,000,000</td><td class="num hi">$6,546,190</td><td class="mono">2</td><td>National Defence</td></tr>
+<tr><td><strong>Ecopia Tech Corporation</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$2,814,500</td><td class="num hi">$4,565,302</td><td class="mono">3</td><td>Innovation, Science and Economic Development Canada, National Defence</td></tr>
+<tr><td><strong>Carleton University</strong></td><td class="mono">Uni NonProfit Robotics</td><td class="num">$220,000</td><td class="num hi">$6,211,462</td><td class="mono">110</td><td>Agriculture and Agri-Food Canada, Canadian Heritage, Environment and Climate Change Canada</td></tr>
+<tr><td><strong>BCS Automation Ltd.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$185,370</td><td class="num hi">$5,964,563</td><td class="mono">4</td><td>Fisheries and Oceans Canada, National Defence</td></tr>
+<tr><td><strong>Ada Support Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$2,500,000</td><td class="num hi">$2,377,633</td><td class="mono">2</td><td>Innovation, Science and Economic Development Canada</td></tr>
+<tr><td><strong>12031507 Canada Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$1,000,000</td><td class="num hi">$2,652,106</td><td class="mono">3</td><td>National Research Council Canada</td></tr>
+<tr><td><strong>The Governing Council of the University of Toronto</strong></td><td class="mono">Uni NonProfit Robotics</td><td class="num">$1,503,600</td><td class="num hi">$1,009,608</td><td class="mono">12</td><td>Environment and Climate Change Canada, Health Canada, National Defence</td></tr>
+<tr><td><strong>LEONARDO CANADA, INC.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$199,991</td><td class="num hi">$2,067,567</td><td class="mono">1</td><td>Innovation, Science and Economic Development Canada</td></tr>
+<tr><td><strong>2101440 Ontario Inc.</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$1,986,282</td><td class="num hi">$194,172</td><td class="mono">5</td><td>Canadian Heritage, Department of Housing, Infrastructure and Communities, National Defence</td></tr>
+<tr><td><strong>Pegasus Aeronautics Corporation</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$700,500</td><td class="num hi">$1,252,679</td><td class="mono">6</td><td>Innovation, Science and Economic Development Canada, National Defence, Natural Resources Canada</td></tr>
+<tr><td><strong>Superwake Ltd.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$332,600</td><td class="num hi">$1,569,653</td><td class="mono">3</td><td>Innovation, Science and Economic Development Canada, Parks Canada, Royal Canadian Mounted Police</td></tr>
+<tr><td><strong>Qoherent Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$169,000</td><td class="num hi">$1,723,988</td><td class="mono">2</td><td>National Defence</td></tr>
+<tr><td><strong>Phantom Photonics Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$460,573</td><td class="num hi">$1,316,835</td><td class="mono">2</td><td>National Defence</td></tr>
+<tr><td><strong>York University</strong></td><td class="mono">Uni NonProfit Robotics</td><td class="num">$584,150</td><td class="num hi">$952,029</td><td class="mono">22</td><td>Canadian Space Agency, Department of Housing, Infrastructure and Communities, Department of Justice Canada</td></tr>
+<tr><td><strong>Zighra Inc.</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$450,000</td><td class="num hi">$771,361</td><td class="mono">2</td><td>Shared Services Canada</td></tr>
+<tr><td><strong>Factr Limited</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$871,242</td><td class="num hi">$299,717</td><td class="mono">6</td><td>Impact Assessment Agency of Canada</td></tr>
+<tr><td><strong>Thius Canada Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$346,150</td><td class="num hi">$584,714</td><td class="mono">1</td><td>Innovation, Science and Economic Development Canada</td></tr>
+<tr><td><strong>KDM Analytics Inc.</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$400,000</td><td class="num hi">$381,940</td><td class="mono">2</td><td>National Defence</td></tr>
+<tr><td><strong>Next Generation Manufacturing Canada</strong></td><td class="mono">Uni NonProfit Robotics</td><td class="num">$699,620</td><td class="num hi">$60,116</td><td class="mono">2</td><td>Invest in Canada</td></tr>
+<tr><td><strong>Novacene AI Corp.</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$198,178</td><td class="num hi">$470,659</td><td class="mono">2</td><td>Innovation, Science and Economic Development Canada, Shared Services Canada</td></tr>
+<tr><td><strong>Nordspace Corp</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$335,000</td><td class="num hi">$326,982</td><td class="mono">2</td><td>National Defence</td></tr>
+<tr><td><strong>Dominion Dynamics Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$500,000</td><td class="num hi">$42,767</td><td class="mono">1</td><td>National Defence</td></tr>
+<tr><td><strong>SkyReach Aerospace Inc.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$299,500</td><td class="num hi">$85,880</td><td class="mono">1</td><td>National Research Council Canada</td></tr>
+<tr><td><strong>RECOLLECTIVE INC.</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$344,200</td><td class="num hi">$39,389</td><td class="mono">2</td><td>Immigration, Refugees and Citizenship Canada</td></tr>
+<tr><td><strong>Maratek Environmental Inc.</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$324,000</td><td class="num hi">$10,805</td><td class="mono">1</td><td>National Defence</td></tr>
+<tr><td><strong>Proto Manufacturing Ltd.</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$152,000</td><td class="num hi">$166,646</td><td class="mono">1</td><td>Natural Resources Canada</td></tr>
+<tr><td><strong>Entuitive Corporation</strong></td><td class="mono">ForProfit Robotics Auto</td><td class="num">$275,000</td><td class="num hi">$15,855</td><td class="mono">1</td><td>Parks Canada</td></tr>
+<tr><td><strong>Logic Software Inc</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$150,000</td><td class="num hi">$57,243</td><td class="mono">3</td><td>National Research Council Canada</td></tr>
+<tr><td><strong>iicontent Inc.</strong></td><td class="mono">ForProfit AI DeepTech</td><td class="num">$100,623</td><td class="num hi">$34,263</td><td class="mono">1</td><td>Public Services and Procurement Canada</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-sec-op" data-panel="sec-op">
+      <div class="panel-head">
+        <h2>US H2 2026 Operating Robotics Startups (SEC EDGAR Form D XML)</h2>
+        <span>17 operating companies · $147,843,259 USD sold</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Filed</th><th>Operating Startup</th><th>Location</th><th style="text-align:right">Sold (USD)</th><th style="text-align:right">Target Offering</th><th>Named Officers / Directors</th></tr></thead>
+          <tbody id="tbody-sec-op"><tr><td class="mono">2026-08-21</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2151004/000215100426000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Ultra Robotics Corp.</strong></a></td><td class="mono">NEW YORK, NY</td><td class="num hi">$57,089,457</td><td class="num">$62,089,507</td><td>Jonathan Schwartz; Michael Anderson; Max Friefeld; Oliver Ortlieb</td></tr>
+<tr><td class="mono">2026-08-24</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/1676668/000167666826000004/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Locus Robotics Corp.</strong></a></td><td class="mono">WILMINGTON, MA</td><td class="num hi">$41,599,804</td><td class="num">$41,599,804</td><td>Michael Johnson; Ralph Faulk; John Hayes; Christopher Gaffney; Rory O&#x27;Driscoll; Zach Barasz</td></tr>
+<tr><td class="mono">2026-11-13</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2086259/000208625926000002/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>ANDROMEDA ROBOTICS, INC.</strong></a></td><td class="mono">SAN FRANCISCO, CA</td><td class="num hi">$30,020,303</td><td class="num">$75,000,000</td><td>Grace Brown; Yanqiu Chen; Eurie Kim; Derek Gerrard; Jesse Dorogusker</td></tr>
+<tr><td class="mono">2026-09-21</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2155434/000215543426000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Parallel Robotics, Inc.</strong></a></td><td class="mono">ANN ARBOR, MI</td><td class="num hi">$7,310,193</td><td class="num">$11,310,187</td><td>Shorya Awtar; Omar Roushdy; Shyam Maheshwari</td></tr>
+<tr><td class="mono">2026-10-13</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/1660851/000091228226001366/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>FireFly Robotics, Inc.</strong></a></td><td class="mono">Salt Lake City, UT</td><td class="num hi">$3,398,500</td><td class="num">$3,398,500</td><td>Lindsay Jones; Andrew Limpert; Steven Aposhian; Matthew Aposhian</td></tr>
+<tr><td class="mono">2026-10-21</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2080868/000208086826000003/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Luminous Robotics, Inc.</strong></a></td><td class="mono">BOSTON, MA</td><td class="num hi">$2,400,000</td><td class="num">$7,000,000</td><td>Jay Wong; Robert Boyd Jr.; Brandon Moak</td></tr>
+<tr><td class="mono">2026-08-26</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/1960719/000196071926000004/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>UGen Health Inc.</strong></a></td><td class="mono">CUYAHOGA FALLS, OH</td><td class="num hi">$2,368,000</td><td class="num">$7,500,000</td><td>Ankit Shah; Kenneth Krakaur; Rob Heiser; Joe Harrow; Bruce Lehrman; David Lennarz</td></tr>
+<tr><td class="mono">2026-09-08</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2134746/000213474626000002/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Salem Robotics, Inc.</strong></a></td><td class="mono">AUSTIN, TX</td><td class="num hi">$1,819,500</td><td class="num">$5,100,000</td><td>Caleb Horan; Janak Panthi</td></tr>
+<tr><td class="mono">2026-11-12</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2009632/000209339826000003/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Blue Sky Robotics, Inc.</strong></a></td><td class="mono">CHAPEL HILL, NC</td><td class="num hi">$887,502</td><td class="num">$1,600,000</td><td>Steven King; Andreas Kampouris; Lee Souto; David Filippidis; Robert Allen</td></tr>
+<tr><td class="mono">2026-10-22</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2161292/000216129226000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Gwaihir Robotics, Corp.</strong></a></td><td class="mono">RICHMOND, VA</td><td class="num hi">$230,000</td><td class="num">$0</td><td>Mason Hensley</td></tr>
+<tr><td class="mono">2026-10-02</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2156179/000215617926000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Zeus Robotics Inc.</strong></a></td><td class="mono">CHATTANOOGA, TN</td><td class="num hi">$220,000</td><td class="num">$220,000</td><td>Vivek Thankachan; Amal Ashok; Anandhu Sunos</td></tr>
+<tr><td class="mono">2026-08-18</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2082683/000208268326000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>My Autonomous Transportation Co.</strong></a></td><td class="mono">GROVEPORT, OH</td><td class="num hi">$200,000</td><td class="num">$350,000</td><td>Thomas Johnson II</td></tr>
+<tr><td class="mono">2026-12-16</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2170372/000217037226000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Anyo Robotics Inc.</strong></a></td><td class="mono">Singapore, U0</td><td class="num hi">$125,000</td><td class="num">$0</td><td>Gabriel Dizon; Mark Kooijman; Janna De Guzman</td></tr>
+<tr><td class="mono">2026-10-19</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2160687/000216068726000002/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Nice Robotics, Inc.</strong></a></td><td class="mono">MASON, OH</td><td class="num hi">$85,000</td><td class="num">$200,000</td><td>Bhavanishankar Kalavakolanu</td></tr>
+<tr><td class="mono">2026-12-18</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2170828/000217082826000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Mondio Robotics, Inc.</strong></a></td><td class="mono">SAN ANTONIO, TX</td><td class="num hi">$50,000</td><td class="num">$200,000</td><td>Christopher Mentzer</td></tr>
+<tr><td class="mono">2026-11-25</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2166655/000216665526000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Cleanslate Robotics, Inc.</strong></a></td><td class="mono">HOFFMAN ESTATES, IL</td><td class="num hi">$40,000</td><td class="num">$40,000</td><td>Maxim Uvarov</td></tr>
+<tr><td class="mono">2026-10-19</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2159788/000215978826000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Saro Robotics Inc.</strong></a></td><td class="mono">NEW YORK, NY</td><td class="num hi">$0</td><td class="num">$0</td><td>Daniel Skogland; Kristian Romen; Ingeborg Bogen; Oscar Lae; Celine Slattelia</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-sec-fund" data-panel="sec-fund">
+      <div class="panel-head">
+        <h2>US H2 2026 Robotics VC Funds &amp; SPVs (Separated From Operating Startups)</h2>
+        <span>16 fund and SPV filings · $55,215,663 USD sold</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Filed</th><th>Fund / SPV Entity</th><th>Location</th><th style="text-align:right">Sold (USD)</th><th style="text-align:right">Target Offering</th><th>Managing Persons</th></tr></thead>
+          <tbody id="tbody-sec-fund"><tr><td class="mono">2026-09-24</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2138321/000213832126000004/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Greenbird Intelligence Fund, LLC Series ZA - AI &amp; Robotics</strong></a></td><td class="mono">BOCA RATON, FL</td><td class="num hi">$10,910,121</td><td class="num">$0</td><td>- Greenbird Intelligence Management, LLC; Michael Gestone; Nikolas Costello</td></tr>
+<tr><td class="mono">2026-08-10</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2138321/000213832126000003/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Greenbird Intelligence Fund, LLC Series ZA - AI &amp; Robotics</strong></a></td><td class="mono">BOCA RATON, FL</td><td class="num hi">$10,798,263</td><td class="num">$0</td><td>- Greenbird Intelligence Management, LLC; Michael Gestone; Nikolas Costello</td></tr>
+<tr><td class="mono">2026-11-12</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2073793/000207379326000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Chang Robotics Fund, LP</strong></a></td><td class="mono">JACKSONVILLE, FL</td><td class="num hi">$9,805,000</td><td class="num">$9,805,000</td><td>Phil Hudgens</td></tr>
+<tr><td class="mono">2026-10-26</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2160545/000216054526000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>ADVANCED ROBOTICS INVESTMENTS LLC</strong></a></td><td class="mono">MOUNTAIN VIEW, CA</td><td class="num hi">$6,000,140</td><td class="num">$0</td><td>N/A ZANBATO CAPITAL LLC; N/A ZANBATO ADVISORS LLC; KNUT NICOLAI SAND; GREGORY WRIGHT</td></tr>
+<tr><td class="mono">2026-12-02</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2160434/000216043426000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Slip Robotics V Investor, LLC</strong></a></td><td class="mono">ATLANTA, GA</td><td class="num hi">$3,270,000</td><td class="num">$3,270,000</td><td>Thiago Olson; Clifford Norris; Owen Schnaper</td></tr>
+<tr><td class="mono">2026-10-27</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2161838/000216183826000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>CHANG ROBOTICS GROWTH EQUITY, LLC</strong></a></td><td class="mono">JACKSONVILLE BEACH, FL</td><td class="num hi">$2,721,127</td><td class="num">$2,721,127</td><td>Philip Hudgens</td></tr>
+<tr><td class="mono">2026-12-01</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2159647/000215964726000003/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>CI Robotics 14, a Series of CIM Funds, LLC</strong></a></td><td class="mono">NEW YORK, NY</td><td class="num hi">$2,445,687</td><td class="num">$2,445,687</td><td>Christopher DeLap</td></tr>
+<tr><td class="mono">2026-08-19</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2112929/000211292926000002/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Gaingels Reliable Robotics LLC</strong></a></td><td class="mono">BURLINGTON, VT</td><td class="num hi">$1,855,048</td><td class="num">$1,855,048</td><td>Paul Grossinger</td></tr>
+<tr><td class="mono">2026-10-28</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2149419/000214941926000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Inflection Robotics 01 a series of Allocations 2026 Master, LLC</strong></a></td><td class="mono">RAS AL KHAIMAH, C0</td><td class="num hi">$1,793,080</td><td class="num">$1,793,080</td><td>LLC IC MANAGEMENT FZ; LLC Allocations Fund Administration,; Richard Thoms</td></tr>
+<tr><td class="mono">2026-12-01</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2167541/000216754126000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Belridge Robotics I LP</strong></a></td><td class="mono">Minneapolis, MN</td><td class="num hi">$1,225,000</td><td class="num">$1,225,000</td><td>- Belridge Partners Robotics LLC</td></tr>
+<tr><td class="mono">2026-11-10</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2158174/000215817426000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Gaingels Path Robotics SEP 2026 LLC</strong></a></td><td class="mono">BURLINGTON, VT</td><td class="num hi">$1,170,535</td><td class="num">$1,170,535</td><td>Paul Grossinger</td></tr>
+<tr><td class="mono">2026-11-05</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2160903/000216090326000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>CI Robotics 15, a Series of CIM Funds, LLC</strong></a></td><td class="mono">NEW YORK, NY</td><td class="num hi">$1,080,887</td><td class="num">$1,080,887</td><td>Christopher DeLap</td></tr>
+<tr><td class="mono">2026-09-08</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2153809/000215380926000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Physical World AI Model Capital LLC</strong></a></td><td class="mono">SHERIDAN, WY</td><td class="num hi">$785,000</td><td class="num">$785,000</td><td>Murali Bandaru</td></tr>
+<tr><td class="mono">2026-09-18</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2155422/000215542226000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>Cargo Robotics II, a Series of of Omni Ventures Master LLC</strong></a></td><td class="mono">DOVER, DE</td><td class="num hi">$767,275</td><td class="num">$767,275</td><td>Michael Stroeck; LLC Infra One US Management</td></tr>
+<tr><td class="mono">2026-12-14</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2163681/000216368126000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>AVSF - Foundry Robotics 2026, LLC</strong></a></td><td class="mono">Boston, MA</td><td class="num hi">$588,500</td><td class="num">$0</td><td>Michael Collins</td></tr>
+<tr><td class="mono">2026-12-14</td><td><a class="ext" href="https://www.sec.gov/Archives/edgar/data/2170020/000217002026000001/primary_doc.xml" target="_blank" rel="noopener noreferrer"><strong>AGC Path Robotics I, a Series of AGC Parallax Fund I LLC</strong></a></td><td class="mono">Miami, FL</td><td class="num hi">$0</td><td class="num">$0</td><td>Corporation Alternative Financial; Bryan Casey; Limited AG (Australian Gulf) Capital; LLC Australian Gulf Capital Partners</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-ca" data-panel="ca">
+      <div class="panel-head">
+        <h2>Canada 2025-2026 Robotics, Simulation &amp; AI Federal Procurement Contracts</h2>
+        <span>Showing top 50 statically (all 162 searchable &amp; downloadable in CSV)</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Vendor</th><th>Domain</th><th>ON</th><th style="text-align:right">Value (CAD)</th><th>Agency &amp; Scope</th></tr></thead>
+          <tbody id="tbody-ca"><tr><td class="mono">2025-04-08</td><td><strong>KPMG LLP</strong></td><td class="mono">AI Eval ML Agentic</td><td class="mono">YES</td><td class="num hi">$6,413,250</td><td>Employment and Social Development Canada: Computer services (includes IT solutions/deliverables as well as IT managed services)</td></tr>
+<tr><td class="mono">2025-04-08</td><td><strong>KPMG LLP</strong></td><td class="mono">AI Eval ML Agentic</td><td class="mono">YES</td><td class="num hi">$6,391,692</td><td>Employment and Social Development Canada: Computer services (includes IT solutions/deliverables as well as IT managed services)</td></tr>
+<tr><td class="mono">2026-06-12</td><td><strong>SEDNA ROV SERVICES INC</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$4,226,118</td><td>Fisheries and Oceans Canada: Measuring, controlling, laboratory, medical and optical equipment and parts</td></tr>
+<tr><td class="mono">2026-06-26</td><td><strong>IBISKA TELECOM INC</strong></td><td class="mono">AI Eval ML Agentic</td><td class="mono">YES</td><td class="num hi">$3,750,000</td><td>Office of the Superintendent of Financial Institutions Canada: Information technology and telecommunications consultants</td></tr>
+<tr><td class="mono">2025-11-28</td><td><strong>EXPERIS CANADA INC</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$3,739,848</td><td>Transport Canada: INFORMATION TECHNOLOGY AND TELECOMMUNICATIONS CONSULTANTS</td></tr>
+<tr><td class="mono">2026-06-11</td><td><strong>SEDNA ROV SERVICES INC</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$3,148,903</td><td>Fisheries and Oceans Canada: Scientific services</td></tr>
+<tr><td class="mono">2026-02-20</td><td><strong>Remote Robotics</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$2,994,658</td><td>National Defence: Measuring, controlling, laboratory, medical and optical equipment and parts</td></tr>
+<tr><td class="mono">2025-02-20</td><td><strong>ROBOTICS CENTRE</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$2,880,031</td><td>Royal Canadian Mounted Police: Purchase of training packages and courses</td></tr>
+<tr><td class="mono">2026-09-14</td><td><strong>Kraken Robotic Systems Inc,</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$2,646,592</td><td>National Defence: Engineering consultants-Other</td></tr>
+<tr><td class="mono">2026-09-11</td><td><strong>ARA ROBOTIQUE INC. / ARA ROBOTIC IN</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$2,636,439</td><td>Innovation, Science and Economic Development Canada: Research contracts (specify)</td></tr>
+<tr><td class="mono">2026-02-25</td><td><strong>ROBOTIQUE INDEPENDENT INC. /INDEPENDENT ROBOTICS INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$2,618,739</td><td>Innovation, Science and Economic Development Canada: Research contracts</td></tr>
+<tr><td class="mono">2025-12-23</td><td><strong>CYPHER ROBOTICS INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$2,539,060</td><td>Innovation, Science and Economic Development Canada: Research contracts</td></tr>
+<tr><td class="mono">2026-03-24</td><td><strong>INDRO ROBOTICS INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$2,503,435</td><td>Innovation, Science and Economic Development Canada: Research contracts</td></tr>
+<tr><td class="mono">2025-11-21</td><td><strong>ARA ROBOTIQUE INC. / ARA ROBOTIC IN</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$1,978,592</td><td>Innovation, Science and Economic Development Canada: Research contracts</td></tr>
+<tr><td class="mono">2025-12-23</td><td><strong>AIRBORNE IMAGING INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$1,894,200</td><td>Natural Resources Canada: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-08-01</td><td><strong>Deloitte Inc.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$1,658,434</td><td>Global Affairs Canada: Information technology and telecommunications consultants</td></tr>
+<tr><td class="mono">2025-01-02</td><td><strong>AIRBORNE IMAGING INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$1,482,954</td><td>Natural Resources Canada: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-01-30</td><td><strong>Robotics Centre</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$1,465,701</td><td>National Defence: Aircraft</td></tr>
+<tr><td class="mono">2025-10-21</td><td><strong>Cellula Robotics Ltd.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$1,322,410</td><td>National Defence: Information technology and telecommunications consultants</td></tr>
+<tr><td class="mono">2025-12-15</td><td><strong>INDRO ROBOTICS INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$1,281,099</td><td>Innovation, Science and Economic Development Canada: Research contracts</td></tr>
+<tr><td class="mono">2025-05-22</td><td><strong>AEROQUEST MAPCON INC</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$1,251,334</td><td>Natural Resources Canada: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-02-17</td><td><strong>Remote Robotics</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$1,227,965</td><td>National Defence: Aircraft parts</td></tr>
+<tr><td class="mono">2025-08-18</td><td><strong>ING ROBOTIC AVIATION INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$1,205,334</td><td>Royal Canadian Mounted Police: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-05-20</td><td><strong>BeOnyx Robotics</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$1,070,119</td><td>National Defence: Measuring, controlling, laboratory, medical and optical equipment and parts</td></tr>
+<tr><td class="mono">2026-08-11</td><td><strong>Remote Robotic Systems Inc.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$1,006,097</td><td>National Defence: Aircraft parts</td></tr>
+<tr><td class="mono">2026-02-13</td><td><strong>Remote Robotics</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$991,660</td><td>National Defence: Measuring, controlling, laboratory, medical and optical equipment and parts</td></tr>
+<tr><td class="mono">2026-09-09</td><td><strong>CHAAC TECHNOLOGIES INC</strong></td><td class="mono">Simulation DigitalTwin HIL</td><td class="mono">NO</td><td class="num hi">$967,975</td><td>Natural Resources Canada: Suspense account (debit)-Other government departments</td></tr>
+<tr><td class="mono">2026-02-27</td><td><strong>HIGH EARTH ORBIT ROBOTICS PTY LTD</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$840,000</td><td>National Defence: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-01-12</td><td><strong>Robotics Centre Inc</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$797,455</td><td>National Defence: Aircraft</td></tr>
+<tr><td class="mono">2026-06-05</td><td><strong>XEOS IMAGERIE INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$780,025</td><td>Natural Resources Canada: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-09-09</td><td><strong>NORTHERN MICRO INC</strong></td><td class="mono">AI Eval ML Agentic</td><td class="mono">YES</td><td class="num hi">$768,718</td><td>Natural Resources Canada: Computer equipment related to production and operations (P&amp;O) environment-All servers, storage, printers, etc. (includes all related parts a</td></tr>
+<tr><td class="mono">2026-01-30</td><td><strong>Robotics Centre</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$762,165</td><td>National Defence: Measuring, controlling, laboratory, medical and optical equipment and parts</td></tr>
+<tr><td class="mono">2025-05-22</td><td><strong>AEROQUEST MAPCON INC</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$754,638</td><td>Natural Resources Canada: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2025-01-02</td><td><strong>AIRBORNE IMAGING INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$753,393</td><td>Natural Resources Canada: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-01-30</td><td><strong>Robotics Centre</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$732,851</td><td>National Defence: Measuring, controlling, laboratory, medical and optical equipment and parts</td></tr>
+<tr><td class="mono">2026-08-26</td><td><strong>Robotics Centre</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$729,155</td><td>National Defence: Aircraft parts</td></tr>
+<tr><td class="mono">2026-01-16</td><td><strong>Robotics Centre Inc</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$680,551</td><td>National Defence: Other equipment and Parts</td></tr>
+<tr><td class="mono">2025-05-21</td><td><strong>MDA SYSTEMS LTD.</strong></td><td class="mono">AI Eval ML Agentic</td><td class="mono">NO</td><td class="num hi">$678,000</td><td>Environment and Climate Change Canada: Information technology and telecommunications consultants</td></tr>
+<tr><td class="mono">2025-07-17</td><td><strong>KISIK AERIAL SURVEY INC</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$670,960</td><td>Natural Resources Canada: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-01-08</td><td><strong>TRAXARA ROBOTIQUE INC</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$600,000</td><td>National Research Council Canada: Engineering services not elsewhere specified</td></tr>
+<tr><td class="mono">2026-01-16</td><td><strong>Robotics Centre Inc</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$539,383</td><td>National Defence: Other equipment and Parts</td></tr>
+<tr><td class="mono">2025-07-10</td><td><strong>PERRON, HUDON, BELANGER INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$490,656</td><td>Natural Resources Canada: Other Business services not Elsewhere Specified</td></tr>
+<tr><td class="mono">2026-01-16</td><td><strong>Robotics Centre Inc</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$484,880</td><td>National Defence: Other equipment and Parts</td></tr>
+<tr><td class="mono">2025-02-19</td><td><strong>AECOM CANADA LTD</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$463,228</td><td>National Research Council Canada: Engineering services not elsewhere specified</td></tr>
+<tr><td class="mono">2026-01-16</td><td><strong>Robotics Centre Inc</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">YES</td><td class="num hi">$428,435</td><td>National Defence: Other equipment and Parts</td></tr>
+<tr><td class="mono">2025-04-25</td><td><strong>CGI INFORMATION SYSTEMS AND MANAGEMENT CONSULTANTS INC</strong></td><td class="mono">AI Eval ML Agentic</td><td class="mono">NO</td><td class="num hi">$407,831</td><td>Employment and Social Development Canada: Information technology and telecommunications consultants</td></tr>
+<tr><td class="mono">2026-08-26</td><td><strong>ELLISDON CORPORATION</strong></td><td class="mono">Simulation DigitalTwin HIL</td><td class="mono">YES</td><td class="num hi">$393,805</td><td>National Research Council Canada: Other business services not elsewhere specified</td></tr>
+<tr><td class="mono">2026-03-19</td><td><strong>CANADIAN UAV&#x27;S INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$392,585</td><td>Royal Canadian Mounted Police: Data communications services</td></tr>
+<tr><td class="mono">2026-03-19</td><td><strong>CANADIAN UAV&#x27;S INC.</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$378,612</td><td>Royal Canadian Mounted Police: Data communications services</td></tr>
+<tr><td class="mono">2026-04-28</td><td><strong>Tesselate Robotics</strong></td><td class="mono">Robotics Autonomous Unmanned</td><td class="mono">NO</td><td class="num hi">$374,660</td><td>National Defence: Aircraft parts</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-us" data-panel="us">
+      <div class="panel-head">
+        <h2>US FY2026 DoD, NASA, DHS, DOE &amp; NSF Robotics, Simulation &amp; AI-Eval Awards</h2>
+        <span>Showing top 50 statically (all 208 searchable &amp; downloadable in CSV)</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Start</th><th>Recipient</th><th>State</th><th>Slice</th><th style="text-align:right">Award (USD)</th><th>Agency &amp; Scope</th></tr></thead>
+          <tbody id="tbody-us"><tr><td class="mono">2019-08-29</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA807519FA029_9700_FA807518D0011_9700" target="_blank" rel="noopener noreferrer"><strong>MANTECH TSG-2 JOINT VENTURE</strong></a></td><td class="mono">VA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$316,935,689</td><td>Department of Defense: JOINT TRAINING SYNTHETIC ENVIRONMENT JOINT STAFF J-7 DEPUTY DIRECTOR JOINT TRAINING ENVIRONMENT ARCHITECTURE DIVISION</td></tr>
+<tr><td class="mono">2023-12-19</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA807524F0008_9700_FA807518D0002_9700" target="_blank" rel="noopener noreferrer"><strong>HII MISSION TECHNOLOGIES CORP</strong></a></td><td class="mono">VA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$145,401,313</td><td>Department of Defense: JOINT TRAINING SYNTHETIC ENVIRONMENT RESEARCH AND DEVELOPMENT JS J7</td></tr>
+<tr><td class="mono">2020-08-07</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA807520F0052_9700_FA807518D0002_9700" target="_blank" rel="noopener noreferrer"><strong>HII MISSION TECHNOLOGIES CORP</strong></a></td><td class="mono">VA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$80,165,271</td><td>Department of Defense: JOINT TRAINING SYNTHETIC ENVIRONMENT RESEARCH AND DEVELOPMENT FOR JOINT STAFF J7, DEPUTY DIRECTOR JOINT TRAINING  ENVIRONMENT ARCHITECTURE DIVISION</td></tr>
+<tr><td class="mono">2023-03-15</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0020_4732_47QFCA23D0002_4732" target="_blank" rel="noopener noreferrer"><strong>BEAST CODE LLC</strong></a></td><td class="mono">FL</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$58,070,814</td><td>General Services Administration: DIGITAL TWIN SOFTWARE DELIVERY SBIR III TO1 INITIAL AWARD. THIS SBIR PHASE III WORKS IS A FOLLOW ON FROM THE PREVIOUS STTR PHASE I CONTRACT UNDER USAF SPECIAL T</td></tr>
+<tr><td class="mono">2022-02-23</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA881922C0002_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>SLINGSHOT AEROSPACE INC</strong></a></td><td class="mono">CA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$36,924,146</td><td>Department of Defense: SLINGSHOT ORBITAL LAB TRAINING TOOL AND ADVANCED VISUALIZATION \NENVIRONMENT DIGITAL TWIN SOFTWARE</td></tr>
+<tr><td class="mono">2022-09-20</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HQ086022F0016_9700_HQ086021D0001_9700" target="_blank" rel="noopener noreferrer"><strong>GRAY ANALYTICS, INC.</strong></a></td><td class="mono">AL</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$34,874,920</td><td>Department of Defense: RESEARCH &amp; DEVELOPMENT FOR KILL VEHICLE HARDWARE-IN-THE-LOOP (KV HWIL)</td></tr>
+<tr><td class="mono">2018-11-28</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HQ079619F7300_9700_HQ079617D0001_9700" target="_blank" rel="noopener noreferrer"><strong>AMENTUM TECHNOLOGY, INC.</strong></a></td><td class="mono">CO</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$28,483,483</td><td>Department of Defense: THE PURPOSE OF THIS TASK ORDER IS TO OPERATE, SUSTAIN, AND MANAGE THE MODELING AND SIMULATION (M&amp;S) WEB SERVICES (MWS) ENCLAVE AND THE M&amp;S CENTER. PLAN, DESIGN,</td></tr>
+<tr><td class="mono">2016-09-08</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HHSM500T0003_7530_HHSM500201400035I_7530" target="_blank" rel="noopener noreferrer"><strong>NATIONAL OPINION RESEARCH CENTER</strong></a></td><td class="mono">MD</td><td class="mono">AI Eval Agentic Contracts</td><td class="num hi">$27,191,487</td><td>Department of Health and Human Services: IGF::OT::IGF  NEXT GENERATION ACCOUNTABLE CARE ORGANIZATION MODEL EVALUATION</td></tr>
+<tr><td class="mono">2021-09-24</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_W912CG21C0025_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>LEIDOS, INC.</strong></a></td><td class="mono">FL</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$17,251,545</td><td>Department of Defense: RESEARCH AND DEVELOPMENT EFFORT FOR INNOVATIVE WAYS TO ENHANCE THE GENERATION AND UTILIZATION OF COST-EFFECTIVE AND INTEROPERABLE SYNTHETIC ENVIRONMENTS FOR SIM</td></tr>
+<tr><td class="mono">2020-09-08</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_75FCMC20F0001_7530_75FCMC19D0093_7530" target="_blank" rel="noopener noreferrer"><strong>THE RAND CORPORATION</strong></a></td><td class="mono">CA</td><td class="mono">AI Eval Agentic Contracts</td><td class="num hi">$15,593,910</td><td>Department of Health and Human Services: VALUE BASED INSURANCE DESIGN (VBID) MODEL EVALUATION</td></tr>
+<tr><td class="mono">2026-12-11</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_70CMSW27C00000001_7012_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>PROCON CONSULTING LLC</strong></a></td><td class="mono">DC</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$14,850,236</td><td>Department of Homeland Security: THE PURPOSE OF THIS AWARD IS TO PROVIDE DIGITAL TWIN, AI-ENABLED TRANSFORMATION, AND OPERATIONAL DEPLOYMENT SUPPORT FOR FACILITIES NECESSARY TO SUPPORT THE OFFI</td></tr>
+<tr><td class="mono">2024-09-01</td><td><a class="ext" href="https://www.usaspending.gov/award/ASST_NON_2330040_049" target="_blank" rel="noopener noreferrer"><strong>NORTHWESTERN UNIVERSITY</strong></a></td><td class="mono">IL</td><td class="mono">Robotics Sim Grants SBIR</td><td class="num hi">$14,300,000</td><td>National Science Foundation: CENTER: NSF ENGINEERING RESEARCH CENTER FOR HUMAN AUGMENTATION VIA DEXTERITY (HAND) -THE WORK OF THE NSF ENGINEERING RESEARCH CENTER FOR HUMAN AUGMENTATION VIA </td></tr>
+<tr><td class="mono">2018-10-31</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_W9126019FD503_9700_W9113M16D0010_9700" target="_blank" rel="noopener noreferrer"><strong>SENTAR, INC.</strong></a></td><td class="mono">ARE</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$11,616,100</td><td>Department of Defense: THE OBJECTIVE OF THIS PROGRAM IS TO PROVIDE ENGINEERING RESEARCH AND ANALYSIS, PLANNING, SYSTEMS MAINTENANCE, SYSTEMS OPERATION, SYSTEMS INSTRUCTION, NETWORK MA</td></tr>
+<tr><td class="mono">2026-07-31</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HC108426C0005_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>IRON BOW TECHNOLOGIES, LLC</strong></a></td><td class="mono">MD</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$11,300,000</td><td>Department of Defense: FORWARD NETWORKS ENTERPRISE SOFTWARE SOLUTION FOR A DIGITAL TWIN IN SUPPORT OF THE DEFENSE INFORMATION SYSTEMS AGENCY.</td></tr>
+<tr><td class="mono">2025-02-15</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_W900KK25FA015_9700_W900KK17D0002_9700" target="_blank" rel="noopener noreferrer"><strong>OST INC</strong></a></td><td class="mono">FL</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$10,437,174</td><td>Department of Defense: TASK ORDER FOR PROJECT MANAGER SYNTHETIC ENVIRONMENT (PM SE)</td></tr>
+<tr><td class="mono">2026-06-30</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_W58RGZ26F0207_9700_47QRCA25DU287_4732" target="_blank" rel="noopener noreferrer"><strong>SCIENCE APPLICATIONS INTERNATIONAL CORPORATION</strong></a></td><td class="mono">VA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$9,352,280</td><td>Department of Defense: HARDWARE-IN-THE-LOOP (HWIL) AVIATION SYSTEMS BRIDGE.</td></tr>
+<tr><td class="mono">2023-05-01</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_N0002423F8147_9700_N0002422D6404_9700" target="_blank" rel="noopener noreferrer"><strong>THE JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY LLC</strong></a></td><td class="mono">MD</td><td class="mono">Robotics PhysicalAI Contracts</td><td class="num hi">$9,174,572</td><td>Department of Defense: BATTLE READY AUTONOMOUS VEHICLE ENABLER / MODULAR AUTONOMOUS ROBOTIC</td></tr>
+<tr><td class="mono">2025-08-14</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_M6785425F5323_9700_M6785425D5303_9700" target="_blank" rel="noopener noreferrer"><strong>GREENSEA SYSTEMS, INC.</strong></a></td><td class="mono">VT</td><td class="mono">Robotics PhysicalAI Contracts</td><td class="num hi">$9,004,750</td><td>Department of Defense: AMPHIBIOUS UNMANNED GROUND VEHICLE (AUGV)</td></tr>
+<tr><td class="mono">2025-03-13</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_N0001425C2402_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>SIMVENTIONS INC</strong></a></td><td class="mono">VA</td><td class="mono">Robotics PhysicalAI Contracts</td><td class="num hi">$8,511,982</td><td>Department of Defense: HUMAN AND AUTONOMOUS ROBOTIC TEAMING (HART)</td></tr>
+<tr><td class="mono">2026-06-05</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_75N99226F00002_7529_47QTCA24D004L_4732" target="_blank" rel="noopener noreferrer"><strong>PALANTIR TECHNOLOGIES INC.</strong></a></td><td class="mono">DC</td><td class="mono">AI Eval Agentic Contracts</td><td class="num hi">$8,456,374</td><td>Department of Health and Human Services: THE CONTRACTOR SHALL SUSTAIN AND PROVIDE CONTINUITY FOR THE DPMO AND AURORA AND, IF DIRECTED, DELIVER AND INTEGRATE AN AI PLATFORM-AS-A-SERVICE LICENSED SOLUTIO</td></tr>
+<tr><td class="mono">2022-03-11</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HDTRA122F0015_9700_HDTRA114D0003_9700" target="_blank" rel="noopener noreferrer"><strong>APPLIED RESEARCH ASSOCIATES, INC.</strong></a></td><td class="mono">VA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$7,757,531</td><td>Department of Defense: NUCLEAR, CHEMICAL, BIOLOGICAL, RADIOLOGICAL, AND HIGH EXPLOSIVE  MODELING AND SIMULATION INTEGRATION DEVELOPMENT FOR SYNTHETIC ENVIRONMENTS</td></tr>
+<tr><td class="mono">2024-07-30</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA238524CB019_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>LUNAR OUTPOST INC</strong></a></td><td class="mono">CO</td><td class="mono">Robotics PhysicalAI Contracts</td><td class="num hi">$7,433,663</td><td>Department of Defense: MOBILE AUTONOMOUS ROBOTIC SWARMS</td></tr>
+<tr><td class="mono">2026-09-21</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA860426FB443_9700_FA860426DB010_9700" target="_blank" rel="noopener noreferrer"><strong>GAME PLAN TECH LLC</strong></a></td><td class="mono">VA</td><td class="mono">AI Eval Agentic Contracts</td><td class="num hi">$7,025,899</td><td>Department of Defense: AGENTIC AI MODERNIZATION - FIELD MAINTENANCE COMMAND AND CONTROL</td></tr>
+<tr><td class="mono">2026-08-29</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_M6785426F3006_9700_N0017825D7042_9700" target="_blank" rel="noopener noreferrer"><strong>AGILE IT SYNERGY, LLC</strong></a></td><td class="mono">FL</td><td class="mono">Robotics PhysicalAI Contracts</td><td class="num hi">$6,361,752</td><td>Department of Defense: A REQUIREMENT EXISTS TO PROVIDE PROGRAM MANAGEMENT FOR PDM FIXED SITE AND PDM FUTURE WEAPONS SYSTEMS, SYSTEMS ENGINEERING, RADAR, ELECTROMAGNETIC WARFARE, UNMAN</td></tr>
+<tr><td class="mono">2027-08-03</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA865122F2109_9700_FA865122D1001_9700" target="_blank" rel="noopener noreferrer"><strong>SCIENCE APPLICATIONS INTERNATIONAL CORPORATION</strong></a></td><td class="mono">VA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$5,675,701</td><td>Department of Defense: HIGH-SPEED STRIKE WEAPON (HSSW) TECHNOLOGY MATURATION 2 KINETIC KILL VEHICLE HARDWARE-IN-THE-LOOP SIMULATOR (KHILS) TEST AND EVALUATION</td></tr>
+<tr><td class="mono">2026-11-06</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_205AE927F00003_2050_205AE926A00004_2050" target="_blank" rel="noopener noreferrer"><strong>PALANTIR TECHNOLOGIES INC.</strong></a></td><td class="mono">CO</td><td class="mono">AI Eval Agentic Contracts</td><td class="num hi">$4,899,522</td><td>Department of the Treasury: DESIGN, DEVELOPMENT, AND DEPLOYMENT OF AI-BASED ASSISTANTS, AGENTIC AI CAPABILITIES, WORKFLOW INTEGRATIONS, SEMANTIC ONTOLOGY GOVERNANCE TO BUILD AN AI CORRESPO</td></tr>
+<tr><td class="mono">2020-06-16</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_N0001420C1099_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>PACMAR TECHNOLOGIES LLC</strong></a></td><td class="mono">HI</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$4,726,764</td><td>Department of Defense: THIS EFFORT WILL PROVIDE A GENERIC FRAMEWORK FOR APPLICATIONS OF RECENTLY DEVELOPING CONCEPTS, SUCH AS DIGITAL TWINS AND ARTIFICIAL INTELLIGENCE (AI), TO NAVAL </td></tr>
+<tr><td class="mono">2024-06-03</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HT942524F0170_9700_HT001122D0022_9700" target="_blank" rel="noopener noreferrer"><strong>THE HENRY M. JACKSON FOUNDATION FOR THE ADVANCEMENT OF MILITARY MEDICINE, INC.</strong></a></td><td class="mono">MD</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$4,527,376</td><td>Department of Defense: DIGITAL TWIN RESEARCH SUPPORT SERVICES</td></tr>
+<tr><td class="mono">2026-07-21</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_N0001426C1305_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>UNIVERSITY OF SOUTH CAROLINA</strong></a></td><td class="mono">SC</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$4,363,428</td><td>Department of Defense: THIS PROJECT AIMS TO MATURE THE MODEL-BASED SYSTEMS ENGINEERING (MBSE) PROCESS FOR NAVAL POWER SYSTEMS BY EXTENDING THE PROCESS TO INCLUDE DIGITAL TWINS THAT AR</td></tr>
+<tr><td class="mono">2024-07-09</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA857124P0116_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>GRID RASTER INC</strong></a></td><td class="mono">GA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$4,299,998</td><td>Department of Defense: THE SCOPE OF STRATFI EFFORT IS TO RESEARCH AND DEVELOP AN ADVANCED AI-BASED DYNAMIC EXTENDED REALITY (XR) PLATFORM FOR 3D DIGITAL TWIN CREATION, OBJECT DETECTIO</td></tr>
+<tr><td class="mono">2026-10-01</td><td><a class="ext" href="https://www.usaspending.gov/award/ASST_NON_60NANB26D244_013" target="_blank" rel="noopener noreferrer"><strong>SOUTHERN METHODIST UNIVERSITY</strong></a></td><td class="mono">TX</td><td class="mono">Robotics Sim Grants SBIR</td><td class="num hi">$4,200,000</td><td>Department of Commerce: PURPOSE:THE PURPOSE OF THIS GRANT IS TO ELEVATE US MANUFACTURING AND TECHNOLOGICAL LEADERSHIP BY ESTABLISHING THE DIGITAL TWIN TECHNOLOGY LABORATORY (DTTL) AT S</td></tr>
+<tr><td class="mono">2023-06-02</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HQ072723F1605_9700_HQ072716D0006_9700" target="_blank" rel="noopener noreferrer"><strong>RAYTHEON COMPANY</strong></a></td><td class="mono">IA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$4,067,092</td><td>Department of Defense: ANALYZE, DESIGN AND DEVELOP ADVANCED TECHNOLOGY MODEL DIGITAL BACKBONE DIGITAL TWIN SOLUTION FOR AN OPEN, MODULAR AND SCALABLE DIGITAL TWIN REPRESENTATION.</td></tr>
+<tr><td class="mono">2020-06-11</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_N0001420C1096_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>PACMAR TECHNOLOGIES LLC</strong></a></td><td class="mono">HI</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$3,841,037</td><td>Department of Defense: DIGITAL TWIN NETWORK CYBER-PHYSICAL SECURITY AND RESILIENCY</td></tr>
+<tr><td class="mono">2026-08-04</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HQ072726FE065_9700_HQ072726DE011_9700" target="_blank" rel="noopener noreferrer"><strong>L3HARRIS TECHNOLOGIES, INC.</strong></a></td><td class="mono">FL</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$3,701,634</td><td>Department of Defense: THE ADVANCED TECHNOLOGY SUPPORT PROGRAM (ATSP) CONTRACT ACQUIRES PROGRESSIVE MICROELECTRONIC CAPABILITY SOLUTIONS FOR F-35 INTEGRATED CORE PROCESSOR (ICP) DIGIT</td></tr>
+<tr><td class="mono">2026-09-28</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_70B03C26F00001113_7014_70RSAT26D00000001_7001" target="_blank" rel="noopener noreferrer"><strong>THE MITRE CORPORATION</strong></a></td><td class="mono">TX</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$3,547,554</td><td>Department of Homeland Security: 3D DIGITAL TWIN PROOF OF CONCEPT FOR VARIOUS POES</td></tr>
+<tr><td class="mono">2020-08-28</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_N0001420C1111_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>PACMAR TECHNOLOGIES LLC</strong></a></td><td class="mono">HI</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$3,298,735</td><td>Department of Defense: THIS RESEARCH WILL CONTINUE THE DEVELOPMENT OF AUTONOMY AND OF DIGITAL TWINS THAT COMBINE ENGINEERING AND COMPUTATIONAL MODELS WITH REAL-WORLD PLATFORMS AND MAC</td></tr>
+<tr><td class="mono">2026-08-06</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA254126CB042_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>RTSYNC CORP</strong></a></td><td class="mono">VA</td><td class="mono">AI Eval Agentic Contracts</td><td class="num hi">$2,999,973</td><td>Department of Defense: THE OBJECTIVE OF THE PHASE II EFFORT IS TO EXTEND, OPERATIONALIZE, AND INTEGRATE THE FORMAL, ONTOLOGICAL, SIMULATION, AND AGENTIC-AI FOUNDATIONS ESTABLISHED IN </td></tr>
+<tr><td class="mono">2021-11-29</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA865122F2103_9700_FA865122D1001_9700" target="_blank" rel="noopener noreferrer"><strong>SCIENCE APPLICATIONS INTERNATIONAL CORPORATION</strong></a></td><td class="mono">VA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$2,966,515</td><td>Department of Defense: KINETIC KILL HARDWARE-IN-THE-LOOP (KHILS) RADIO FREQUENCY RESEARCH AND DEVELOPMENT</td></tr>
+<tr><td class="mono">2023-10-01</td><td><a class="ext" href="https://www.usaspending.gov/award/ASST_NON_2321851_049" target="_blank" rel="noopener noreferrer"><strong>OREGON STATE UNIVERSITY</strong></a></td><td class="mono">OR</td><td class="mono">Robotics Sim Grants SBIR</td><td class="num hi">$2,832,500</td><td>National Science Foundation: COLLABORATIVE RESEARCH: CISE: LARGE: EXECUTING NATURAL INSTRUCTIONS IN REALISTIC UNCERTAIN WORLDS -FOR ROBOTS TO FLUIDLY OPERATE AS HUMAN ASSISTANTS THEY MUST B</td></tr>
+<tr><td class="mono">2024-02-29</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA865121F1032_9700_FA865118D0001_9700" target="_blank" rel="noopener noreferrer"><strong>NORTHROP GRUMMAN SYSTEMS CORPORATION</strong></a></td><td class="mono">CA</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$2,530,893</td><td>Department of Defense: GRAY WOLF HARDWARE IN THE LOOP</td></tr>
+<tr><td class="mono">2023-12-06</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_693KA924F00029_6920_DTFAWA11A00154_6920" target="_blank" rel="noopener noreferrer"><strong>DTIS, LLC</strong></a></td><td class="mono">DC</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$2,375,789</td><td>Department of Transportation: EFAST PA 24-009-NW &quot;DEVELOPING 3D DIGITAL TWIN DATA FOR VARIOUS ATCT AND TRACON&quot;</td></tr>
+<tr><td class="mono">2026-01-30</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA857126C0016_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>ASYLON INC</strong></a></td><td class="mono">GA</td><td class="mono">Robotics PhysicalAI Contracts</td><td class="num hi">$2,335,000</td><td>Department of Defense: AUTOMATED BATTERY SWAP TECHNOLOGY FOR PERSISTENT QUADRUPED UNMANNED GROUND VEHICLE BASED PERIMETER SECURITY</td></tr>
+<tr><td class="mono">2021-03-04</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_N0002421F8519_9700_N0002417D6421_9700" target="_blank" rel="noopener noreferrer"><strong>UNIVERSITY OF TEXAS AT AUSTIN</strong></a></td><td class="mono">TX</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$2,235,000</td><td>Department of Defense: SYNTHETIC ENVIRONMENT ARCHITECTURE SCIENCE AND  TECHNOLOGY - PHASE 2</td></tr>
+<tr><td class="mono">2026-09-21</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_FA860426CB016_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>ACC3 INTERNATIONAL INCORPORATED</strong></a></td><td class="mono">CA</td><td class="mono">AI Eval Agentic Contracts</td><td class="num hi">$2,223,248</td><td>Department of Defense: AGENTIC AI PLATFORM</td></tr>
+<tr><td class="mono">2026-09-29</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_70US0926C70094857_7009_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>MARATHON TARGETS INC</strong></a></td><td class="mono">MD</td><td class="mono">Robotics PhysicalAI Contracts</td><td class="num hi">$2,219,802</td><td>Department of Homeland Security: AUTONOMOUS ROBOTIC TRAINING SYSTEM (ARTS)</td></tr>
+<tr><td class="mono">2025-09-30</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HDTRA125CE006_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>AERIS LLC</strong></a></td><td class="mono">CO</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$2,175,989</td><td>Department of Defense: DEVELOP A DIGITAL TWIN SYSTEM FOR CHEMICAL AND BIOLOGICAL SENSORS THAT WILL ENHANCE TRAINING, SITUATIONAL AWARENESS, OPERATIONAL EFFICIENCY, AND COMPREHENSIVE U</td></tr>
+<tr><td class="mono">2026-09-28</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_W5170126CA224_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>REDSHRED, LLC</strong></a></td><td class="mono">MD</td><td class="mono">AI Eval Agentic Contracts</td><td class="num hi">$1,999,998</td><td>Department of Defense: INTEGRATING METADATA FRAMEWORK WITH PROMPT TESTING AND OPTIMIZATION CAPABILITIES, MULTITASK LLM EVALUATION, AND AUTOMATED AGENTIC WORKFLOW GENERATION TO TRANSFO</td></tr>
+<tr><td class="mono">2023-01-25</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HQ086023C7114_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>KENT OPTRONICS INC</strong></a></td><td class="mono">NY</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$1,976,672</td><td>Department of Defense: SBIR/STTR PHASE II R&amp;D - NEXT-GEN INFRARED SCENE PROJECTOR FOR HYPERSONIC HARDWARE-IN-THE-LOOP TEST AND EVALUATION</td></tr>
+<tr><td class="mono">2025-09-30</td><td><a class="ext" href="https://www.usaspending.gov/award/CONT_AWD_HDTRA125CE014_9700_-NONE-_-NONE-" target="_blank" rel="noopener noreferrer"><strong>APPLIED RESEARCH ASSOCIATES, INC.</strong></a></td><td class="mono">NM</td><td class="mono">Sim DigitalTwin Contracts</td><td class="num hi">$1,822,712</td><td>Department of Defense: DIGITAL TWIN FOR CHEMICAL AND BIOLOGICAL SENSORS - FROM PROOF-OF-CONCEPT TO OPERATIONAL TWINS</td></tr>
+<tr><td class="mono">2024-12-06</td><td><a class="ext" href="https://www.usaspending.gov/award/ASST_NON_DEAR0001966_089" target="_blank" rel="noopener noreferrer"><strong>THE REGENTS OF THE UNIVERSITY OF COLORADO</strong></a></td><td class="mono">CO</td><td class="mono">Robotics Sim Grants SBIR</td><td class="num hi">$1,800,023</td><td>Department of Energy: THE RECIPIENT WILL DEVELOP TECHNIQUES FOR AUTONOMOUS DISASSEMBLY FOR ELECTRICAL VEHICLE LITHIUM-ION BATTERIES (EV-LIB SYSTEMS). LEVERAGING MORE THAN EIGHT YEARS</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="audit">
+    <h2>Empirical Lead-Time Audit (Falsifying Our Own Claims)</h2>
+    <p class="lead">Raw public filings do not automatically beat paywalled VC databases. On raw US Form D filings alone, PitchBook, Dealroom, and Form-D trackers ingest the XML within 24 to 72 hours (so open SEC XML matches them at $0 instead of $25,000/yr). The real lead time appears against public press cycles (40 to 70 days on Ultra Robotics; permanent stealth on Cypher Robotics and Mondio Robotics) and in non-VC cross-joins (Canada grants x federal contracts and US simulation contract scopes).</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Company</th><th>Primary Registry Receipt</th><th>Observed Public Coverage</th><th>Measured Verdict</th></tr></thead>
+        <tbody><tr><td><strong>Ultra Robotics Corp. (NYC)</strong></td><td>SEC Form D: Aug 21, 2026 ($57.09M sold of $62.09M)</td><td>Public Series A press hit Oct 2026 ($50M Series A / $62M total)</td><td class="mono hi">+40 to 70 days ahead of press</td></tr>
+<tr><td><strong>Cypher Robotics Inc. (Waterloo, ON)</strong></td><td>Canada contracts.csv: Dec 23, 2025 ($2.54M CAD ISED research)</td><td>Zero press articles anywhere; only open canada.ca procurement row</td><td class="mono hi">Permanent stealth (no PR)</td></tr>
+<tr><td><strong>Mondio Robotics, Inc. (San Antonio, TX)</strong></td><td>SEC Form D: Dec 18, 2026 ($50K of $200K)</td><td>Zero web results (search engines autocorrect to unrelated Mondo Robotics)</td><td class="mono hi">Ahead of search &amp; press</td></tr>
+<tr><td><strong>Andromeda Robotics, Inc. (San Francisco, CA)</strong></td><td>SEC Form D: Nov 13, 2026 ($30.02M sold of $75.00M)</td><td>No major PR cycle; Dealroom &amp; trackers mirrored the Form D within 24-72h</td><td class="mono hi">Ahead of PR; parity with paid DBs ($0 vs $25K/yr)</td></tr>
+<tr><td><strong>Parallel Robotics, Inc. (Ann Arbor, MI)</strong></td><td>SEC Form D: Sep 21, 2026 ($7.31M sold) + $305K NSF Phase I</td><td>No standalone press release; mirrored by PitchBook &amp; Form-D trackers</td><td class="mono hi">Ahead of PR; parity with paid DBs</td></tr>
+<tr><td><strong>Luminous Robotics, Inc. (Boston, MA)</strong></td><td>SEC Form D: Oct 21, 2026 ($2.40M sold of $7.00M)</td><td>No US equity press release (separate news covered Australian ARENA grant)</td><td class="mono hi">Ahead of US equity PR</td></tr>
+<tr><td><strong>Locus Robotics Corp. (Wilmington, MA)</strong></td><td>SEC Form D: Aug 24, 2026 ($41.60M Series G)</td><td>Covered by FinSMEs in late Aug / early Sep 2026</td><td class="mono hi">Counter-example: only 5-15 days lead</td></tr>
+<tr><td><strong>FireFly Robotics, Inc. (Salt Lake City, UT)</strong></td><td>SEC Form D: Oct 13, 2026 ($3.40M share sales)</td><td>Nasdaq direct-listing S-1 news hit in Oct 2026</td><td class="mono hi">Counter-example: 0-15 days lead</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="downloads">
+    <h2>Download Verified CSVs &amp; Provenance Checksums</h2>
+    <p class="lead">Every file below was collected from official public endpoints (Open Government Canada CKAN, USAspending.gov REST API, and SEC EDGAR XML) with zero CAPTCHA bypasses and verified with SHA-256 checksums.</p>
+    <div class="dl-grid">
+      <a class="dl-card" href="/drops/physical-ai-capital-2026/data/ontario_dual_winners_grants_plus_contracts.csv" download>
+        <strong>Ontario Dual-Winners CSV</strong>
+        <span>288 contract rows across 34 matched grant winners</span>
+        <code>sha256: 00491d9cd0c95d2d</code>
+      </a>
+      <a class="dl-card" href="/drops/physical-ai-capital-2026/data/us_h2_2026_robotics_sec_form_d_vc_rounds.csv" download>
+        <strong>US SEC Form D Filings CSV</strong>
+        <span>34 H2 2026 filings with primary_doc.xml links</span>
+        <code>sha256: 8b01aefd2919141a</code>
+      </a>
+      <a class="dl-card" href="/drops/physical-ai-capital-2026/data/canada_2025_2026_robotics_sim_ai_contracts.csv" download>
+        <strong>Canada Robotics &amp; AI Contracts CSV</strong>
+        <span>162 federal contracts ($91.97M CAD)</span>
+        <code>sha256: 9ee91df5cbe56aff</code>
+      </a>
+      <a class="dl-card" href="/drops/physical-ai-capital-2026/data/us_fy2026_robotics_sim_ai_eval_awards.csv" download>
+        <strong>US FY2026 Robotics &amp; Sim Awards CSV</strong>
+        <span>208 DoD/NASA/DHS/NSF awards ($1.064B USD)</span>
+        <code>sha256: f324bde9e6cd3e44</code>
+      </a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Danial Hasan · Open Research Lab · <a href="/llms.txt">llms.txt</a></span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<script>
+document.documentElement.classList.add('js-ready');
+const mbtn = document.getElementById('hdr-menu-btn');
+const mnav = document.getElementById('mainnav');
+if (mbtn && mnav) {
+  mbtn.onclick = () => { const on = mnav.classList.toggle('expanded'); mbtn.setAttribute('aria-expanded', String(on)); };
+  document.addEventListener('pointerdown', e => { if (!mnav.contains(e.target) && !mbtn.contains(e.target)) { mnav.classList.remove('expanded'); mbtn.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { mnav.classList.remove('expanded'); mbtn.setAttribute('aria-expanded', 'false'); } });
+}
+let activeTab = 'dual';
+let fullData = null;
+const panels = Array.from(document.querySelectorAll('.panel[data-panel]'));
+const tabBtns = Array.from(document.querySelectorAll('.tabs button[data-tab]'));
+const searchEl = document.getElementById('filter-input');
+const fmt = n => '$' + Number(n || 0).toLocaleString('en-US');
+const safe = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function applyTab(tab) {
+  activeTab = tab;
+  tabBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+  panels.forEach(p => p.setAttribute('data-tab-hidden', String(p.dataset.panel !== tab)));
+  applyFilter();
+}
+
+function applyFilter() {
+  const q = (searchEl.value || '').trim().toLowerCase();
+  if (fullData && (activeTab === 'ca' || activeTab === 'us')) {
+    const src = activeTab === 'ca' ? fullData.ca_contracts : fullData.us_awards;
+    const matched = q ? src.filter(r => JSON.stringify(r).toLowerCase().includes(q)) : src.slice(0, 80);
+    const tbody = document.getElementById('tbody-' + activeTab);
+    if (activeTab === 'ca') {
+      tbody.innerHTML = matched.slice(0, 120).map(r =>
+        `<tr><td class="mono">${safe(r.date)}</td><td><strong>${safe(r.vendor)}</strong></td><td class="mono">${safe(r.bucket)}</td><td class="mono">${safe(r.ontario)}</td><td class="num hi">${fmt(r.value_cad)}</td><td>${safe(r.agency)}: ${safe(r.scope)}</td></tr>`
+      ).join('') || '<tr><td colspan="6">No matching rows.</td></tr>';
+    } else {
+      tbody.innerHTML = matched.slice(0, 120).map(r =>
+        `<tr><td class="mono">${safe(r.date)}</td><td><a class="ext" href="${safe(r.url)}" target="_blank" rel="noopener noreferrer"><strong>${safe(r.recipient)}</strong></a></td><td class="mono">${safe(r.state)}</td><td class="mono">${safe(r.slice)}</td><td class="num hi">${fmt(r.value_usd)}</td><td>${safe(r.agency)}: ${safe(r.description)}</td></tr>`
+      ).join('') || '<tr><td colspan="6">No matching rows.</td></tr>';
+    }
+    return;
+  }
+  const tbody = document.getElementById('tbody-' + activeTab);
+  if (!tbody) return;
+  Array.from(tbody.rows).forEach(tr => {
+    tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+tabBtns.forEach(b => b.addEventListener('click', () => applyTab(b.dataset.tab)));
+searchEl.addEventListener('input', applyFilter);
+applyTab('dual');
+fetch('/drops/physical-ai-capital-2026/data/drop1.json').then(r => r.ok ? r.json() : null).then(d => { if (d) fullData = d; }).catch(() => {});
+
+if (location.hostname === 'danialh.com' || location.hostname === 'www.danialh.com') {
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  window.posthog.init("phc_rJS90f809oqaRPA7PNKsvvgw4TU2pey9eKOFiIDe1dL",{api_host:"https://us.i.posthog.com",person_profiles:"identified_only",capture_pageview:true,capture_pageleave:true,autocapture:true});
+}
+</script>
+</body>
+</html>

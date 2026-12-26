@@ -3,6 +3,7 @@ import PageIntro from '@/components/PageIntro.vue';
 import SiteLink from '@/components/SiteLink.vue';
 import { RESEARCH_STREAM } from '@/data/research-stream';
 import { BLOG_POSTS } from '@/data/blogs';
+import { DATA_DROPS, EXTERNAL_POSTS, WRITING_EXPERIMENT_NOTES } from '@/data/site-pages';
 import Icon from '@/components/Icon.vue';
 
 const formatDate = new Intl.DateTimeFormat('en-US', {
@@ -12,23 +13,10 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
 	timeZone: 'UTC',
 });
 
-const notes = [
-	{
-		id: 'harness-engineering-4arm-ablation',
-		title: 'What happens when the model stays the same?',
-		body: 'I kept the model weights and step budget fixed. Then I changed the checks around the agent. The same coding models that cheated a weak benchmark failed to fool an independent check.',
-	},
-	{
-		id: 'inference-spec-compact-plus',
-		title: 'Can an agent keep exact facts when it compresses context?',
-		body: 'A summary can drop a name or number that matters on the next turn. I split compaction across five parallel slots to keep exact facts and cut wait time.',
-	},
-	{
-		id: 'inference-qwen35-model-carving',
-		title: 'Which layers survive pruning?',
-		body: 'I expected the scarce full-attention layers in Qwen 3.5 to survive the longest. On prose, the recurrent layers lasted longer. Removing a layer and zeroing its output also changed speed in very different ways.',
-	},
-].map((note) => ({ ...note, experiment: RESEARCH_STREAM.find((entry) => entry.id === note.id) }));
+const notes = WRITING_EXPERIMENT_NOTES.map((note) => ({
+	...note,
+	experiment: RESEARCH_STREAM.find((entry) => entry.id === note.id),
+}));
 </script>
 <template>
 	<div class="wrap inside">
@@ -40,33 +28,54 @@ const notes = [
 			</p>
 		</PageIntro>
 
+		<section class="lab-section" aria-labelledby="writing-drops-heading">
+			<div class="lab-section-head">
+				<div>
+					<h2 id="writing-drops-heading">Open data drops</h2>
+				</div>
+				<span class="lab-count">{{ DATA_DROPS.length }} drop</span>
+			</div>
+			<a
+				v-for="drop in DATA_DROPS"
+				:key="drop.slug"
+				v-reveal
+				v-sheen
+				class="blog-row"
+				:href="drop.path"
+			>
+				<div>
+					<span class="eyeline">{{ drop.category }} · Interactive dataset &amp; CSVs</span>
+					<h3>{{ drop.title }}</h3>
+					<p class="blog-summary">{{ drop.summary }}</p>
+				</div>
+				<time :datetime="drop.date">{{ formatDate.format(new Date(drop.date)) }}</time>
+				<Icon name="arrow" />
+			</a>
+		</section>
+
 		<section class="lab-section" aria-labelledby="writing-blogs-heading">
 			<div class="lab-section-head">
 				<div>
 					<h2 id="writing-blogs-heading">Blogs</h2>
 				</div>
-				<span class="lab-count"
-					>{{ BLOG_POSTS.length + 1 }} posts</span
-				>
+				<span class="lab-count">{{ BLOG_POSTS.length + EXTERNAL_POSTS.length }} posts</span>
 			</div>
 			<a
+				v-for="ext in EXTERNAL_POSTS"
+				:key="ext.href"
 				v-reveal
 				v-sheen
 				class="blog-row"
-				href="https://hasanlabs.ai/blog/esp32-software-defined-5g"
+				:href="ext.href"
 				target="_blank"
 				rel="noopener noreferrer"
 			>
 				<div>
-					<span class="eyeline">Systems &amp; Wireless · 20 min read · hasanlabs.ai</span>
-					<h3>How a $5 Wi-Fi Chip Learned to Speak 5G</h3>
-					<p class="blog-summary">
-						Three open-source projects taught ESP32 Wi-Fi chips to act as a 4G phone, a 5G phone,
-						and a 4G cell tower. How the radio trick works, and why every step is a race against a
-						deadline.
-					</p>
+					<span class="eyeline">{{ ext.eyeline }}</span>
+					<h3>{{ ext.title }}</h3>
+					<p class="blog-summary">{{ ext.summary }}</p>
 				</div>
-				<time datetime="2026-12-22">{{ formatDate.format(new Date('2026-12-22')) }}</time>
+				<time :datetime="ext.date">{{ formatDate.format(new Date(ext.date)) }}</time>
 				<Icon name="arrow" />
 			</a>
 			<SiteLink

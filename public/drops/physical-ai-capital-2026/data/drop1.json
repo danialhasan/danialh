@@ -1,0 +1,4513 @@
+{
+  "slug": "physical-ai-capital-2026",
+  "title": "North America Physical AI Capital & Procurement Map (2026)",
+  "date": "2026-12-25",
+  "summary": "Cross-joining 1.33M Canadian federal procurement rows, 255 Ontario robotics and AI grants, 208 US FY2026 DoD/NASA simulation and robotics awards ($1.064B USD), and H2 2026 SEC Form D filings ($203.1M USD) using 100% official open APIs with zero CAPTCHA bypasses.",
+  "stats": {
+    "ca_contracts_scanned": 1336161,
+    "ontario_dual_winners": 34,
+    "ontario_dual_contract_cad": 87881967,
+    "ca_matched_contracts": 162,
+    "ca_matched_total_cad": 91968341,
+    "ca_matched_ontario": 88,
+    "us_awards_count": 208,
+    "us_awards_total_usd": 1064382069,
+    "sec_operating_count": 17,
+    "sec_operating_sold_usd": 147843259,
+    "sec_funds_count": 16,
+    "sec_funds_sold_usd": 55215663
+  },
+  "csv_files": {
+    "ontario_dual_winners_grants_plus_contracts.csv": {
+      "bytes": 62207,
+      "sha256": "00491d9cd0c95d2dbcc08c2ec23caaa7b3c08861c1bf4f22931e61e997842b2c",
+      "href": "/drops/physical-ai-capital-2026/data/ontario_dual_winners_grants_plus_contracts.csv"
+    },
+    "us_h2_2026_robotics_sec_form_d_vc_rounds.csv": {
+      "bytes": 8585,
+      "sha256": "8b01aefd2919141ae95b009e46041bf0a7384e4ab9ad58f2bc605023be712709",
+      "href": "/drops/physical-ai-capital-2026/data/us_h2_2026_robotics_sec_form_d_vc_rounds.csv"
+    },
+    "canada_2025_2026_robotics_sim_ai_contracts.csv": {
+      "bytes": 42670,
+      "sha256": "9ee91df5cbe56affb86368569cdab062b256d147147865bf061f757ef1733409",
+      "href": "/drops/physical-ai-capital-2026/data/canada_2025_2026_robotics_sim_ai_contracts.csv"
+    },
+    "us_fy2026_robotics_sim_ai_eval_awards.csv": {
+      "bytes": 89629,
+      "sha256": "f324bde9e6cd3e4452fddef8cf581857f9892165e4f2fcf9d53ac1a3c353aaa3",
+      "href": "/drops/physical-ai-capital-2026/data/us_fy2026_robotics_sim_ai_eval_awards.csv"
+    }
+  },
+  "dual_winners": [
+    {
+      "company": "Xanadu Quantum Technologies Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 195500000,
+      "contract_cad": 1723589,
+      "combined_cad": 197223589,
+      "contracts": 1,
+      "agencies": "Innovation, Science and Economic Development Canada",
+      "latest_date": "2024-07-30"
+    },
+    {
+      "company": "University of Waterloo",
+      "track": "Uni NonProfit Robotics",
+      "grant_cad": 1134045,
+      "contract_cad": 13798790,
+      "combined_cad": 14932835,
+      "contracts": 71,
+      "agencies": "Canada School of Public Service, Canadian Space Agency, Environment and Climate Change Canada",
+      "latest_date": "2026-09-24"
+    },
+    {
+      "company": "Larus Technologies Corporation",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 800000,
+      "contract_cad": 12497214,
+      "combined_cad": 13297214,
+      "contracts": 5,
+      "agencies": "National Defence",
+      "latest_date": "2026-02-11"
+    },
+    {
+      "company": "ThinkRF Corp.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 405000,
+      "contract_cad": 9708859,
+      "combined_cad": 10113859,
+      "contracts": 2,
+      "agencies": "Innovation, Science and Economic Development Canada",
+      "latest_date": "2026-06-01"
+    },
+    {
+      "company": "AirMatrix Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 350000,
+      "contract_cad": 8401391,
+      "combined_cad": 8751391,
+      "contracts": 4,
+      "agencies": "Innovation, Science and Economic Development Canada",
+      "latest_date": "2026-09-09"
+    },
+    {
+      "company": "Anvil Intelligence Inc.",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 2000000,
+      "contract_cad": 6546190,
+      "combined_cad": 8546190,
+      "contracts": 2,
+      "agencies": "National Defence",
+      "latest_date": "2025-07-17"
+    },
+    {
+      "company": "Ecopia Tech Corporation",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 2814500,
+      "contract_cad": 4565302,
+      "combined_cad": 7379802,
+      "contracts": 3,
+      "agencies": "Innovation, Science and Economic Development Canada, National Defence",
+      "latest_date": "2026-03-25"
+    },
+    {
+      "company": "Carleton University",
+      "track": "Uni NonProfit Robotics",
+      "grant_cad": 220000,
+      "contract_cad": 6211462,
+      "combined_cad": 6431462,
+      "contracts": 110,
+      "agencies": "Agriculture and Agri-Food Canada, Canadian Heritage, Environment and Climate Change Canada",
+      "latest_date": "2026-09-30"
+    },
+    {
+      "company": "BCS Automation Ltd.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 185370,
+      "contract_cad": 5964563,
+      "combined_cad": 6149933,
+      "contracts": 4,
+      "agencies": "Fisheries and Oceans Canada, National Defence",
+      "latest_date": "2026-07-17"
+    },
+    {
+      "company": "Ada Support Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 2500000,
+      "contract_cad": 2377633,
+      "combined_cad": 4877633,
+      "contracts": 2,
+      "agencies": "Innovation, Science and Economic Development Canada",
+      "latest_date": "2026-02-27"
+    },
+    {
+      "company": "12031507 Canada Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 1000000,
+      "contract_cad": 2652106,
+      "combined_cad": 3652106,
+      "contracts": 3,
+      "agencies": "National Research Council Canada",
+      "latest_date": "2026-06-10"
+    },
+    {
+      "company": "The Governing Council of the University of Toronto",
+      "track": "Uni NonProfit Robotics",
+      "grant_cad": 1503600,
+      "contract_cad": 1009608,
+      "combined_cad": 2513208,
+      "contracts": 12,
+      "agencies": "Environment and Climate Change Canada, Health Canada, National Defence",
+      "latest_date": "2026-08-28"
+    },
+    {
+      "company": "LEONARDO CANADA, INC.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 199991,
+      "contract_cad": 2067567,
+      "combined_cad": 2267558,
+      "contracts": 1,
+      "agencies": "Innovation, Science and Economic Development Canada",
+      "latest_date": "2026-01-16"
+    },
+    {
+      "company": "2101440 Ontario Inc.",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 1986282,
+      "contract_cad": 194172,
+      "combined_cad": 2180454,
+      "contracts": 5,
+      "agencies": "Canadian Heritage, Department of Housing, Infrastructure and Communities, National Defence",
+      "latest_date": "2026-05-22"
+    },
+    {
+      "company": "Pegasus Aeronautics Corporation",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 700500,
+      "contract_cad": 1252679,
+      "combined_cad": 1953179,
+      "contracts": 6,
+      "agencies": "Innovation, Science and Economic Development Canada, National Defence, Natural Resources Canada",
+      "latest_date": "2026-09-14"
+    },
+    {
+      "company": "Superwake Ltd.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 332600,
+      "contract_cad": 1569653,
+      "combined_cad": 1902253,
+      "contracts": 3,
+      "agencies": "Innovation, Science and Economic Development Canada, Parks Canada, Royal Canadian Mounted Police",
+      "latest_date": "2026-04-30"
+    },
+    {
+      "company": "Qoherent Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 169000,
+      "contract_cad": 1723988,
+      "combined_cad": 1892988,
+      "contracts": 2,
+      "agencies": "National Defence",
+      "latest_date": "2025-12-17"
+    },
+    {
+      "company": "Phantom Photonics Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 460573,
+      "contract_cad": 1316835,
+      "combined_cad": 1777408,
+      "contracts": 2,
+      "agencies": "National Defence",
+      "latest_date": "2026-08-03"
+    },
+    {
+      "company": "York University",
+      "track": "Uni NonProfit Robotics",
+      "grant_cad": 584150,
+      "contract_cad": 952029,
+      "combined_cad": 1536179,
+      "contracts": 22,
+      "agencies": "Canadian Space Agency, Department of Housing, Infrastructure and Communities, Department of Justice Canada",
+      "latest_date": "2026-07-06"
+    },
+    {
+      "company": "Zighra Inc.",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 450000,
+      "contract_cad": 771361,
+      "combined_cad": 1221361,
+      "contracts": 2,
+      "agencies": "Shared Services Canada",
+      "latest_date": "2024-02-06"
+    },
+    {
+      "company": "Factr Limited",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 871242,
+      "contract_cad": 299717,
+      "combined_cad": 1170959,
+      "contracts": 6,
+      "agencies": "Impact Assessment Agency of Canada",
+      "latest_date": "2025-07-27"
+    },
+    {
+      "company": "Thius Canada Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 346150,
+      "contract_cad": 584714,
+      "combined_cad": 930864,
+      "contracts": 1,
+      "agencies": "Innovation, Science and Economic Development Canada",
+      "latest_date": "2024-01-05"
+    },
+    {
+      "company": "KDM Analytics Inc.",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 400000,
+      "contract_cad": 381940,
+      "combined_cad": 781940,
+      "contracts": 2,
+      "agencies": "National Defence",
+      "latest_date": "2025-09-22"
+    },
+    {
+      "company": "Next Generation Manufacturing Canada",
+      "track": "Uni NonProfit Robotics",
+      "grant_cad": 699620,
+      "contract_cad": 60116,
+      "combined_cad": 759736,
+      "contracts": 2,
+      "agencies": "Invest in Canada",
+      "latest_date": "2025-03-24"
+    },
+    {
+      "company": "Novacene AI Corp.",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 198178,
+      "contract_cad": 470659,
+      "combined_cad": 668837,
+      "contracts": 2,
+      "agencies": "Innovation, Science and Economic Development Canada, Shared Services Canada",
+      "latest_date": "2024-03-27"
+    },
+    {
+      "company": "Nordspace Corp",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 335000,
+      "contract_cad": 326982,
+      "combined_cad": 661982,
+      "contracts": 2,
+      "agencies": "National Defence",
+      "latest_date": "2026-04-22"
+    },
+    {
+      "company": "Dominion Dynamics Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 500000,
+      "contract_cad": 42767,
+      "combined_cad": 542767,
+      "contracts": 1,
+      "agencies": "National Defence",
+      "latest_date": "2026-07-17"
+    },
+    {
+      "company": "SkyReach Aerospace Inc.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 299500,
+      "contract_cad": 85880,
+      "combined_cad": 385380,
+      "contracts": 1,
+      "agencies": "National Research Council Canada",
+      "latest_date": "2025-05-07"
+    },
+    {
+      "company": "RECOLLECTIVE INC.",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 344200,
+      "contract_cad": 39389,
+      "combined_cad": 383589,
+      "contracts": 2,
+      "agencies": "Immigration, Refugees and Citizenship Canada",
+      "latest_date": "2024-01-24"
+    },
+    {
+      "company": "Maratek Environmental Inc.",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 324000,
+      "contract_cad": 10805,
+      "combined_cad": 334805,
+      "contracts": 1,
+      "agencies": "National Defence",
+      "latest_date": "2024-07-02"
+    },
+    {
+      "company": "Proto Manufacturing Ltd.",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 152000,
+      "contract_cad": 166646,
+      "combined_cad": 318646,
+      "contracts": 1,
+      "agencies": "Natural Resources Canada",
+      "latest_date": "2025-03-14"
+    },
+    {
+      "company": "Entuitive Corporation",
+      "track": "ForProfit Robotics Auto",
+      "grant_cad": 275000,
+      "contract_cad": 15855,
+      "combined_cad": 290855,
+      "contracts": 1,
+      "agencies": "Parks Canada",
+      "latest_date": "2026-06-23"
+    },
+    {
+      "company": "Logic Software Inc",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 150000,
+      "contract_cad": 57243,
+      "combined_cad": 207243,
+      "contracts": 3,
+      "agencies": "National Research Council Canada",
+      "latest_date": "2026-06-09"
+    },
+    {
+      "company": "iicontent Inc.",
+      "track": "ForProfit AI DeepTech",
+      "grant_cad": 100623,
+      "contract_cad": 34263,
+      "combined_cad": 134886,
+      "contracts": 1,
+      "agencies": "Public Services and Procurement Canada",
+      "latest_date": "2025-10-29"
+    }
+  ],
+  "sec_operating": [
+    {
+      "date": "2026-08-21",
+      "first_sale": "2026-08-07",
+      "issuer": "Ultra Robotics Corp.",
+      "location": "NEW YORK, NY",
+      "industry": "Other Technology",
+      "sold_usd": 57089457,
+      "offering_usd": 62089507,
+      "people": "Jonathan Schwartz; Michael Anderson; Max Friefeld; Oliver Ortlieb",
+      "url": "https://www.sec.gov/Archives/edgar/data/2151004/000215100426000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-08-24",
+      "first_sale": "2026-08-10",
+      "issuer": "Locus Robotics Corp.",
+      "location": "WILMINGTON, MA",
+      "industry": "Other Technology",
+      "sold_usd": 41599804,
+      "offering_usd": 41599804,
+      "people": "Michael Johnson; Ralph Faulk; John Hayes; Christopher Gaffney; Rory O'Driscoll; Zach Barasz",
+      "url": "https://www.sec.gov/Archives/edgar/data/1676668/000167666826000004/primary_doc.xml"
+    },
+    {
+      "date": "2026-11-13",
+      "first_sale": "2026-10-29",
+      "issuer": "ANDROMEDA ROBOTICS, INC.",
+      "location": "SAN FRANCISCO, CA",
+      "industry": "Other Technology",
+      "sold_usd": 30020303,
+      "offering_usd": 75000000,
+      "people": "Grace Brown; Yanqiu Chen; Eurie Kim; Derek Gerrard; Jesse Dorogusker",
+      "url": "https://www.sec.gov/Archives/edgar/data/2086259/000208625926000002/primary_doc.xml"
+    },
+    {
+      "date": "2026-09-21",
+      "first_sale": "2026-08-28",
+      "issuer": "Parallel Robotics, Inc.",
+      "location": "ANN ARBOR, MI",
+      "industry": "Other Technology",
+      "sold_usd": 7310193,
+      "offering_usd": 11310187,
+      "people": "Shorya Awtar; Omar Roushdy; Shyam Maheshwari",
+      "url": "https://www.sec.gov/Archives/edgar/data/2155434/000215543426000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-13",
+      "first_sale": "2026-10-07",
+      "issuer": "FireFly Robotics, Inc.",
+      "location": "Salt Lake City, UT",
+      "industry": "Manufacturing",
+      "sold_usd": 3398500,
+      "offering_usd": 3398500,
+      "people": "Lindsay Jones; Andrew Limpert; Steven Aposhian; Matthew Aposhian",
+      "url": "https://www.sec.gov/Archives/edgar/data/1660851/000091228226001366/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-21",
+      "first_sale": "2026-10-07",
+      "issuer": "Luminous Robotics, Inc.",
+      "location": "BOSTON, MA",
+      "industry": "Other Technology",
+      "sold_usd": 2400000,
+      "offering_usd": 7000000,
+      "people": "Jay Wong; Robert Boyd Jr.; Brandon Moak",
+      "url": "https://www.sec.gov/Archives/edgar/data/2080868/000208086826000003/primary_doc.xml"
+    },
+    {
+      "date": "2026-08-26",
+      "first_sale": "2026-03-27",
+      "issuer": "UGen Health Inc.",
+      "location": "CUYAHOGA FALLS, OH",
+      "industry": "Other Health Care",
+      "sold_usd": 2368000,
+      "offering_usd": 7500000,
+      "people": "Ankit Shah; Kenneth Krakaur; Rob Heiser; Joe Harrow; Bruce Lehrman; David Lennarz",
+      "url": "https://www.sec.gov/Archives/edgar/data/1960719/000196071926000004/primary_doc.xml"
+    },
+    {
+      "date": "2026-09-08",
+      "first_sale": "2026-05-13",
+      "issuer": "Salem Robotics, Inc.",
+      "location": "AUSTIN, TX",
+      "industry": "Other Technology",
+      "sold_usd": 1819500,
+      "offering_usd": 5100000,
+      "people": "Caleb Horan; Janak Panthi",
+      "url": "https://www.sec.gov/Archives/edgar/data/2134746/000213474626000002/primary_doc.xml"
+    },
+    {
+      "date": "2026-11-12",
+      "first_sale": "2026-02-26",
+      "issuer": "Blue Sky Robotics, Inc.",
+      "location": "CHAPEL HILL, NC",
+      "industry": "Other Technology",
+      "sold_usd": 887502,
+      "offering_usd": 1600000,
+      "people": "Steven King; Andreas Kampouris; Lee Souto; David Filippidis; Robert Allen",
+      "url": "https://www.sec.gov/Archives/edgar/data/2009632/000209339826000003/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-22",
+      "first_sale": "2026-10-07",
+      "issuer": "Gwaihir Robotics, Corp.",
+      "location": "RICHMOND, VA",
+      "industry": "Manufacturing",
+      "sold_usd": 230000,
+      "offering_usd": 0,
+      "people": "Mason Hensley",
+      "url": "https://www.sec.gov/Archives/edgar/data/2161292/000216129226000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-02",
+      "first_sale": "2026-09-11",
+      "issuer": "Zeus Robotics Inc.",
+      "location": "CHATTANOOGA, TN",
+      "industry": "Other Technology",
+      "sold_usd": 220000,
+      "offering_usd": 220000,
+      "people": "Vivek Thankachan; Amal Ashok; Anandhu Sunos",
+      "url": "https://www.sec.gov/Archives/edgar/data/2156179/000215617926000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-08-18",
+      "first_sale": "2026-08-12",
+      "issuer": "My Autonomous Transportation Co.",
+      "location": "GROVEPORT, OH",
+      "industry": "Other",
+      "sold_usd": 200000,
+      "offering_usd": 350000,
+      "people": "Thomas Johnson II",
+      "url": "https://www.sec.gov/Archives/edgar/data/2082683/000208268326000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-12-16",
+      "first_sale": "2026-11-30",
+      "issuer": "Anyo Robotics Inc.",
+      "location": "Singapore, U0",
+      "industry": "Other Technology",
+      "sold_usd": 125000,
+      "offering_usd": 0,
+      "people": "Gabriel Dizon; Mark Kooijman; Janna De Guzman",
+      "url": "https://www.sec.gov/Archives/edgar/data/2170372/000217037226000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-19",
+      "first_sale": "2026-10-13",
+      "issuer": "Nice Robotics, Inc.",
+      "location": "MASON, OH",
+      "industry": "Other Technology",
+      "sold_usd": 85000,
+      "offering_usd": 200000,
+      "people": "Bhavanishankar Kalavakolanu",
+      "url": "https://www.sec.gov/Archives/edgar/data/2160687/000216068726000002/primary_doc.xml"
+    },
+    {
+      "date": "2026-12-18",
+      "first_sale": "2026-12-15",
+      "issuer": "Mondio Robotics, Inc.",
+      "location": "SAN ANTONIO, TX",
+      "industry": "Other Technology",
+      "sold_usd": 50000,
+      "offering_usd": 200000,
+      "people": "Christopher Mentzer",
+      "url": "https://www.sec.gov/Archives/edgar/data/2170828/000217082826000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-11-25",
+      "first_sale": "2026-05-09",
+      "issuer": "Cleanslate Robotics, Inc.",
+      "location": "HOFFMAN ESTATES, IL",
+      "industry": "Manufacturing",
+      "sold_usd": 40000,
+      "offering_usd": 40000,
+      "people": "Maxim Uvarov",
+      "url": "https://www.sec.gov/Archives/edgar/data/2166655/000216665526000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-19",
+      "first_sale": "n/a",
+      "issuer": "Saro Robotics Inc.",
+      "location": "NEW YORK, NY",
+      "industry": "Other Technology",
+      "sold_usd": 0,
+      "offering_usd": 0,
+      "people": "Daniel Skogland; Kristian Romen; Ingeborg Bogen; Oscar Lae; Celine Slattelia",
+      "url": "https://www.sec.gov/Archives/edgar/data/2159788/000215978826000001/primary_doc.xml"
+    }
+  ],
+  "sec_funds": [
+    {
+      "date": "2026-09-24",
+      "first_sale": "2026-05-21",
+      "issuer": "Greenbird Intelligence Fund, LLC Series ZA - AI & Robotics",
+      "location": "BOCA RATON, FL",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 10910121,
+      "offering_usd": 0,
+      "people": "- Greenbird Intelligence Management, LLC; Michael Gestone; Nikolas Costello",
+      "url": "https://www.sec.gov/Archives/edgar/data/2138321/000213832126000004/primary_doc.xml"
+    },
+    {
+      "date": "2026-08-10",
+      "first_sale": "2026-05-21",
+      "issuer": "Greenbird Intelligence Fund, LLC Series ZA - AI & Robotics",
+      "location": "BOCA RATON, FL",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 10798263,
+      "offering_usd": 0,
+      "people": "- Greenbird Intelligence Management, LLC; Michael Gestone; Nikolas Costello",
+      "url": "https://www.sec.gov/Archives/edgar/data/2138321/000213832126000003/primary_doc.xml"
+    },
+    {
+      "date": "2026-11-12",
+      "first_sale": "2025-05-06",
+      "issuer": "Chang Robotics Fund, LP",
+      "location": "JACKSONVILLE, FL",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 9805000,
+      "offering_usd": 9805000,
+      "people": "Phil Hudgens",
+      "url": "https://www.sec.gov/Archives/edgar/data/2073793/000207379326000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-26",
+      "first_sale": "2026-10-06",
+      "issuer": "ADVANCED ROBOTICS INVESTMENTS LLC",
+      "location": "MOUNTAIN VIEW, CA",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 6000140,
+      "offering_usd": 0,
+      "people": "N/A ZANBATO CAPITAL LLC; N/A ZANBATO ADVISORS LLC; KNUT NICOLAI SAND; GREGORY WRIGHT",
+      "url": "https://www.sec.gov/Archives/edgar/data/2160545/000216054526000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-12-02",
+      "first_sale": "2026-05-07",
+      "issuer": "Slip Robotics V Investor, LLC",
+      "location": "ATLANTA, GA",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 3270000,
+      "offering_usd": 3270000,
+      "people": "Thiago Olson; Clifford Norris; Owen Schnaper",
+      "url": "https://www.sec.gov/Archives/edgar/data/2160434/000216043426000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-27",
+      "first_sale": "2026-10-16",
+      "issuer": "CHANG ROBOTICS GROWTH EQUITY, LLC",
+      "location": "JACKSONVILLE BEACH, FL",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 2721127,
+      "offering_usd": 2721127,
+      "people": "Philip Hudgens",
+      "url": "https://www.sec.gov/Archives/edgar/data/2161838/000216183826000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-12-01",
+      "first_sale": "2026-11-04",
+      "issuer": "CI Robotics 14, a Series of CIM Funds, LLC",
+      "location": "NEW YORK, NY",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 2445687,
+      "offering_usd": 2445687,
+      "people": "Christopher DeLap",
+      "url": "https://www.sec.gov/Archives/edgar/data/2159647/000215964726000003/primary_doc.xml"
+    },
+    {
+      "date": "2026-08-19",
+      "first_sale": "2026-04-13",
+      "issuer": "Gaingels Reliable Robotics LLC",
+      "location": "BURLINGTON, VT",
+      "industry": "Other",
+      "sold_usd": 1855048,
+      "offering_usd": 1855048,
+      "people": "Paul Grossinger",
+      "url": "https://www.sec.gov/Archives/edgar/data/2112929/000211292926000002/primary_doc.xml"
+    },
+    {
+      "date": "2026-10-28",
+      "first_sale": "2026-10-20",
+      "issuer": "Inflection Robotics 01 a series of Allocations 2026 Master, LLC",
+      "location": "RAS AL KHAIMAH, C0",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 1793080,
+      "offering_usd": 1793080,
+      "people": "LLC IC MANAGEMENT FZ; LLC Allocations Fund Administration,; Richard Thoms",
+      "url": "https://www.sec.gov/Archives/edgar/data/2149419/000214941926000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-12-01",
+      "first_sale": "2026-05-27",
+      "issuer": "Belridge Robotics I LP",
+      "location": "Minneapolis, MN",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 1225000,
+      "offering_usd": 1225000,
+      "people": "- Belridge Partners Robotics LLC",
+      "url": "https://www.sec.gov/Archives/edgar/data/2167541/000216754126000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-11-10",
+      "first_sale": "2026-10-27",
+      "issuer": "Gaingels Path Robotics SEP 2026 LLC",
+      "location": "BURLINGTON, VT",
+      "industry": "Other",
+      "sold_usd": 1170535,
+      "offering_usd": 1170535,
+      "people": "Paul Grossinger",
+      "url": "https://www.sec.gov/Archives/edgar/data/2158174/000215817426000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-11-05",
+      "first_sale": "2026-10-20",
+      "issuer": "CI Robotics 15, a Series of CIM Funds, LLC",
+      "location": "NEW YORK, NY",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 1080887,
+      "offering_usd": 1080887,
+      "people": "Christopher DeLap",
+      "url": "https://www.sec.gov/Archives/edgar/data/2160903/000216090326000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-09-08",
+      "first_sale": "2026-06-08",
+      "issuer": "Physical World AI Model Capital LLC",
+      "location": "SHERIDAN, WY",
+      "industry": "Other",
+      "sold_usd": 785000,
+      "offering_usd": 785000,
+      "people": "Murali Bandaru",
+      "url": "https://www.sec.gov/Archives/edgar/data/2153809/000215380926000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-09-18",
+      "first_sale": "2026-07-30",
+      "issuer": "Cargo Robotics II, a Series of of Omni Ventures Master LLC",
+      "location": "DOVER, DE",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 767275,
+      "offering_usd": 767275,
+      "people": "Michael Stroeck; LLC Infra One US Management",
+      "url": "https://www.sec.gov/Archives/edgar/data/2155422/000215542226000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-12-14",
+      "first_sale": "2026-11-28",
+      "issuer": "AVSF - Foundry Robotics 2026, LLC",
+      "location": "Boston, MA",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 588500,
+      "offering_usd": 0,
+      "people": "Michael Collins",
+      "url": "https://www.sec.gov/Archives/edgar/data/2163681/000216368126000001/primary_doc.xml"
+    },
+    {
+      "date": "2026-12-14",
+      "first_sale": "n/a",
+      "issuer": "AGC Path Robotics I, a Series of AGC Parallax Fund I LLC",
+      "location": "Miami, FL",
+      "industry": "Pooled Investment Fund",
+      "sold_usd": 0,
+      "offering_usd": 0,
+      "people": "Corporation Alternative Financial; Bryan Casey; Limited AG (Australian Gulf) Capital; LLC Australian Gulf Capital Partners",
+      "url": "https://www.sec.gov/Archives/edgar/data/2170020/000217002026000001/primary_doc.xml"
+    }
+  ],
+  "ca_contracts": [
+    {
+      "date": "2025-04-08",
+      "vendor": "KPMG LLP",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 6413250,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Computer services (includes IT solutions/deliverables as well as IT managed services)"
+    },
+    {
+      "date": "2025-04-08",
+      "vendor": "KPMG LLP",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 6391692,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Computer services (includes IT solutions/deliverables as well as IT managed services)"
+    },
+    {
+      "date": "2026-06-12",
+      "vendor": "SEDNA ROV SERVICES INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 4226118,
+      "agency": "Fisheries and Oceans Canada",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2026-06-26",
+      "vendor": "IBISKA TELECOM INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 3750000,
+      "agency": "Office of the Superintendent of Financial Institutions Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2025-11-28",
+      "vendor": "EXPERIS CANADA INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 3739848,
+      "agency": "Transport Canada",
+      "scope": "INFORMATION TECHNOLOGY AND TELECOMMUNICATIONS CONSULTANTS"
+    },
+    {
+      "date": "2026-06-11",
+      "vendor": "SEDNA ROV SERVICES INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 3148903,
+      "agency": "Fisheries and Oceans Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2026-02-20",
+      "vendor": "Remote Robotics",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 2994658,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2025-02-20",
+      "vendor": "ROBOTICS CENTRE",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 2880031,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Purchase of training packages and courses"
+    },
+    {
+      "date": "2026-09-14",
+      "vendor": "Kraken Robotic Systems Inc,",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 2646592,
+      "agency": "National Defence",
+      "scope": "Engineering consultants-Other"
+    },
+    {
+      "date": "2026-09-11",
+      "vendor": "ARA ROBOTIQUE INC. / ARA ROBOTIC IN",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 2636439,
+      "agency": "Innovation, Science and Economic Development Canada",
+      "scope": "Research contracts (specify)"
+    },
+    {
+      "date": "2026-02-25",
+      "vendor": "ROBOTIQUE INDEPENDENT INC. /INDEPENDENT ROBOTICS INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 2618739,
+      "agency": "Innovation, Science and Economic Development Canada",
+      "scope": "Research contracts"
+    },
+    {
+      "date": "2025-12-23",
+      "vendor": "CYPHER ROBOTICS INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 2539060,
+      "agency": "Innovation, Science and Economic Development Canada",
+      "scope": "Research contracts"
+    },
+    {
+      "date": "2026-03-24",
+      "vendor": "INDRO ROBOTICS INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 2503435,
+      "agency": "Innovation, Science and Economic Development Canada",
+      "scope": "Research contracts"
+    },
+    {
+      "date": "2025-11-21",
+      "vendor": "ARA ROBOTIQUE INC. / ARA ROBOTIC IN",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 1978592,
+      "agency": "Innovation, Science and Economic Development Canada",
+      "scope": "Research contracts"
+    },
+    {
+      "date": "2025-12-23",
+      "vendor": "AIRBORNE IMAGING INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 1894200,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-08-01",
+      "vendor": "Deloitte Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 1658434,
+      "agency": "Global Affairs Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2025-01-02",
+      "vendor": "AIRBORNE IMAGING INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 1482954,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-01-30",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 1465701,
+      "agency": "National Defence",
+      "scope": "Aircraft"
+    },
+    {
+      "date": "2025-10-21",
+      "vendor": "Cellula Robotics Ltd.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 1322410,
+      "agency": "National Defence",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2025-12-15",
+      "vendor": "INDRO ROBOTICS INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 1281099,
+      "agency": "Innovation, Science and Economic Development Canada",
+      "scope": "Research contracts"
+    },
+    {
+      "date": "2025-05-22",
+      "vendor": "AEROQUEST MAPCON INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 1251334,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-02-17",
+      "vendor": "Remote Robotics",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 1227965,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2025-08-18",
+      "vendor": "ING ROBOTIC AVIATION INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 1205334,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-05-20",
+      "vendor": "BeOnyx Robotics",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 1070119,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2026-08-11",
+      "vendor": "Remote Robotic Systems Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 1006097,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2026-02-13",
+      "vendor": "Remote Robotics",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 991660,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2026-09-09",
+      "vendor": "CHAAC TECHNOLOGIES INC",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 967975,
+      "agency": "Natural Resources Canada",
+      "scope": "Suspense account (debit)-Other government departments"
+    },
+    {
+      "date": "2026-02-27",
+      "vendor": "HIGH EARTH ORBIT ROBOTICS PTY LTD",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 840000,
+      "agency": "National Defence",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-01-12",
+      "vendor": "Robotics Centre Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 797455,
+      "agency": "National Defence",
+      "scope": "Aircraft"
+    },
+    {
+      "date": "2026-06-05",
+      "vendor": "XEOS IMAGERIE INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 780025,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-09-09",
+      "vendor": "NORTHERN MICRO INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 768718,
+      "agency": "Natural Resources Canada",
+      "scope": "Computer equipment related to production and operations (P&O) environment-All servers, storage, printers, etc. (includes all related parts a"
+    },
+    {
+      "date": "2026-01-30",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 762165,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2025-05-22",
+      "vendor": "AEROQUEST MAPCON INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 754638,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2025-01-02",
+      "vendor": "AIRBORNE IMAGING INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 753393,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-01-30",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 732851,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2026-08-26",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 729155,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2026-01-16",
+      "vendor": "Robotics Centre Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 680551,
+      "agency": "National Defence",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-05-21",
+      "vendor": "MDA SYSTEMS LTD.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 678000,
+      "agency": "Environment and Climate Change Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2025-07-17",
+      "vendor": "KISIK AERIAL SURVEY INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 670960,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-01-08",
+      "vendor": "TRAXARA ROBOTIQUE INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 600000,
+      "agency": "National Research Council Canada",
+      "scope": "Engineering services not elsewhere specified"
+    },
+    {
+      "date": "2026-01-16",
+      "vendor": "Robotics Centre Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 539383,
+      "agency": "National Defence",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-07-10",
+      "vendor": "PERRON, HUDON, BELANGER INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 490656,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-01-16",
+      "vendor": "Robotics Centre Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 484880,
+      "agency": "National Defence",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-02-19",
+      "vendor": "AECOM CANADA LTD",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 463228,
+      "agency": "National Research Council Canada",
+      "scope": "Engineering services not elsewhere specified"
+    },
+    {
+      "date": "2026-01-16",
+      "vendor": "Robotics Centre Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 428435,
+      "agency": "National Defence",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-04-25",
+      "vendor": "CGI INFORMATION SYSTEMS AND MANAGEMENT CONSULTANTS INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 407831,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2026-08-26",
+      "vendor": "ELLISDON CORPORATION",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 393805,
+      "agency": "National Research Council Canada",
+      "scope": "Other business services not elsewhere specified"
+    },
+    {
+      "date": "2026-03-19",
+      "vendor": "CANADIAN UAV'S INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 392585,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Data communications services"
+    },
+    {
+      "date": "2026-03-19",
+      "vendor": "CANADIAN UAV'S INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 378612,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Data communications services"
+    },
+    {
+      "date": "2026-04-28",
+      "vendor": "Tesselate Robotics",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 374660,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2026-03-19",
+      "vendor": "CANADIAN UAV'S INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 370495,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Data communications services"
+    },
+    {
+      "date": "2026-03-19",
+      "vendor": "CANADIAN UAV'S INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 367826,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Data communications services"
+    },
+    {
+      "date": "2025-07-17",
+      "vendor": "KISIK AERIAL SURVEY INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 361588,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-04-30",
+      "vendor": "Indro Robotics",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 359662,
+      "agency": "National Defence",
+      "scope": "Miscellaneous manufactured articles"
+    },
+    {
+      "date": "2025-02-19",
+      "vendor": "AECOM CANADA LTD",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 346589,
+      "agency": "National Research Council Canada",
+      "scope": "Engineering services not elsewhere specified"
+    },
+    {
+      "date": "2026-06-05",
+      "vendor": "XEOS IMAGERIE INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 346305,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-04-29",
+      "vendor": "VIRTUAL MARINE TECHNOLOGY INC.",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 345000,
+      "agency": "National Research Council Canada",
+      "scope": "Other business services not elsewhere specified"
+    },
+    {
+      "date": "2026-05-18",
+      "vendor": "INDRO ROBOTICS INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 336260,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2026-08-11",
+      "vendor": "Remote Robotic Systems Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 324870,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2026-05-26",
+      "vendor": "Robotics Testing and Surveillance Builders Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 312501,
+      "agency": "National Defence",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-07-10",
+      "vendor": "IPSS INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 307581,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2026-04-20",
+      "vendor": "DYZE DESIGN INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 295831,
+      "agency": "National Research Council Canada",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2026-04-16",
+      "vendor": "Donna Cona Inc",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 282268,
+      "agency": "Global Affairs Canada",
+      "scope": "Management consulting"
+    },
+    {
+      "date": "2026-06-03",
+      "vendor": "REMOTE ROBOTIC SYSTEMS INC / RMUS C",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 274200,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Computer equipment related to distributed computing environment (DCE)-Desktop/personal/portable (includes all related parts and peripherals)"
+    },
+    {
+      "date": "2026-03-30",
+      "vendor": "ROBOTICS CENTRE",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 264616,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-05-21",
+      "vendor": "MDA SYSTEMS LTD.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 253738,
+      "agency": "Environment and Climate Change Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2026-01-06",
+      "vendor": "REMOTE ROBOTIC SYSTEMS INC / RMUS C",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 249240,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-01-21",
+      "vendor": "EXPERIS CANADA INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 245587,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Management consulting"
+    },
+    {
+      "date": "2026-08-21",
+      "vendor": "Remote Robotic",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 230160,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2025-01-13",
+      "vendor": "ARA Robotics Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 228915,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2025-08-14",
+      "vendor": "MECHATRONIC DESIGN SOLUTIONS INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 217878,
+      "agency": "National Research Council Canada",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2025-08-27",
+      "vendor": "FLIR Unmanned Aerial Systems ULC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 208960,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2025-07-10",
+      "vendor": "IPSS INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 206035,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2026-01-16",
+      "vendor": "Robotics Centre Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 204357,
+      "agency": "National Defence",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2026-04-29",
+      "vendor": "UNIVERSITY OF WATERLOO",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "YES",
+      "dual": "YES",
+      "value_cad": 196622,
+      "agency": "National Research Council Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2026-02-18",
+      "vendor": "UNIVERSITY OF NEW BRUNSWICK",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 181268,
+      "agency": "National Research Council Canada",
+      "scope": "Other business services not elsewhere specified"
+    },
+    {
+      "date": "2025-07-17",
+      "vendor": "AEROQUEST MAPCON INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 176475,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2025-07-09",
+      "vendor": "Lidar Services International Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 176122,
+      "agency": "National Defence",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2025-05-05",
+      "vendor": "RANDSTAD INTERIM INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 172003,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2025-06-19",
+      "vendor": "ROBOTICS CENTRE",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 162447,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Communications/Networking equipment (includes analog, digital and combined analog/digital equipment, cabling, parts and peripherals)"
+    },
+    {
+      "date": "2026-02-18",
+      "vendor": "UNIVERSITY OF NEW BRUNSWICK",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 159668,
+      "agency": "National Research Council Canada",
+      "scope": "Other business services not elsewhere specified"
+    },
+    {
+      "date": "2026-09-24",
+      "vendor": "ESRI CANADA",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 144160,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-08-21",
+      "vendor": "DALHOUSIE UNIVERSITY",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 132221,
+      "agency": "Canadian Food Inspection Agency",
+      "scope": "Suspense account (debit)-Other government departments"
+    },
+    {
+      "date": "2026-06-01",
+      "vendor": "Microsoft Canada Inc.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 126178,
+      "agency": "Canada Energy Regulator",
+      "scope": "License/Maintenance fees for client software related to Distributed Computing Environment (DCE)"
+    },
+    {
+      "date": "2025-03-12",
+      "vendor": "ADVANCED NAVIGATION PTY LTD",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 118232,
+      "agency": "Natural Resources Canada",
+      "scope": "Ships and boats"
+    },
+    {
+      "date": "2025-10-24",
+      "vendor": "KPMG LLP",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 117545,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Management consulting"
+    },
+    {
+      "date": "2025-12-22",
+      "vendor": "BDO CANADA LLP",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 116716,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Accounting and audit services"
+    },
+    {
+      "date": "2025-11-14",
+      "vendor": "TRAXARA ROBOTIQUE INC",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 115260,
+      "agency": "National Research Council Canada",
+      "scope": "Other business services not elsewhere specified"
+    },
+    {
+      "date": "2026-08-19",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 113591,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2025-10-27",
+      "vendor": "Cellula Robotics Ltd",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 113400,
+      "agency": "National Defence",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2025-09-24",
+      "vendor": "Cellula Robotics Ltd",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 113400,
+      "agency": "National Defence",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2025-10-24",
+      "vendor": "KPMG LLP",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 106047,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Management consulting"
+    },
+    {
+      "date": "2026-01-06",
+      "vendor": "ROBOTICS CENTRE",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 105664,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-08-26",
+      "vendor": "ARA ROBOTIQUE INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 104905,
+      "agency": "National Research Council Canada",
+      "scope": "Other business services not elsewhere specified"
+    },
+    {
+      "date": "2025-02-17",
+      "vendor": "879142 ALBERTA LTD O/A MEASUR",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 88558,
+      "agency": "Natural Resources Canada",
+      "scope": "Aircraft"
+    },
+    {
+      "date": "2026-04-17",
+      "vendor": "Microsoft Canada Inc.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 88369,
+      "agency": "Canada Energy Regulator",
+      "scope": "License/Maintenance fees for client software related to Distributed Computing Environment (DCE)"
+    },
+    {
+      "date": "2026-04-09",
+      "vendor": "STEEL RIVER GROUP LTD TUNDRA TECHNICAL INC IN JOINT VENTURE",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 83351,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2026-06-08",
+      "vendor": "Kraken Robotic Systems Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 81190,
+      "agency": "National Defence",
+      "scope": "Engineering services not elsewhere specified"
+    },
+    {
+      "date": "2026-02-13",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 80868,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2025-02-03",
+      "vendor": "DSM GEODATA LTD",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 78408,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2025-10-24",
+      "vendor": "KPMG LLP",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 77125,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Management consulting"
+    },
+    {
+      "date": "2026-03-04",
+      "vendor": "HOSKIN SCIENTIFIC LTD",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 75364,
+      "agency": "Agriculture and Agri-Food Canada",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2026-06-04",
+      "vendor": "Remote Robotics",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 74065,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2025-09-03",
+      "vendor": "ROBOTICS CENTRE",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 71969,
+      "agency": "Royal Canadian Mounted Police",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-08-15",
+      "vendor": "Canadian UAV's Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 67800,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2025-02-19",
+      "vendor": "HAMILTON COMPANY",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 65860,
+      "agency": "Canadian Food Inspection Agency",
+      "scope": "Measuring, controlling, laboratory, medical and optical instruments, apparatus and accessories"
+    },
+    {
+      "date": "2025-10-20",
+      "vendor": "MAE ROBOTICS INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 65224,
+      "agency": "National Research Council Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2026-01-16",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 58864,
+      "agency": "National Defence",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2025-05-05",
+      "vendor": "RANDSTAD INTERIM INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 58637,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2026-01-15",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 57708,
+      "agency": "National Defence",
+      "scope": "Other equipment and Parts"
+    },
+    {
+      "date": "2025-09-16",
+      "vendor": "EDIFICAN CONSULTING INC.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 57370,
+      "agency": "Natural Resources Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2025-11-28",
+      "vendor": "Scantron Robotics Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 53760,
+      "agency": "Parks Canada",
+      "scope": "Other Professional Services not Elsewhere Specified"
+    },
+    {
+      "date": "2025-01-08",
+      "vendor": "UNIVERSITY OF SASKATCHEWAN",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 45000,
+      "agency": "National Research Council Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2025-12-11",
+      "vendor": "UNIVERSITY OF SASKATCHEWAN",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 45000,
+      "agency": "National Research Council Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2026-03-05",
+      "vendor": "RPAS OPERATIONS & TRAINING CORPORAT",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 41222,
+      "agency": "Fisheries and Oceans Canada",
+      "scope": "Purchase of training packages and courses"
+    },
+    {
+      "date": "2026-03-20",
+      "vendor": "MCELHANNEY LAND SURVEYS LTD.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 41176,
+      "agency": "Public Services and Procurement Canada",
+      "scope": "Other business services not elsewhere specified"
+    },
+    {
+      "date": "2025-12-22",
+      "vendor": "BDO CANADA LLP",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 41137,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Accounting and audit services"
+    },
+    {
+      "date": "2026-04-22",
+      "vendor": "Robotics Centre INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 40286,
+      "agency": "National Defence",
+      "scope": "Tuition fees and costs of attending courses including seminars not elsewhere specified"
+    },
+    {
+      "date": "2026-02-18",
+      "vendor": "Nordic Robotic Research Group",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 40000,
+      "agency": "National Defence",
+      "scope": "Other professional services not elsewhere specified"
+    },
+    {
+      "date": "2025-02-11",
+      "vendor": "CENTRE DE RECHERCHE",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 40000,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2025-10-28",
+      "vendor": "CARLETON UNIVERSITYSPROTT SCHOOL OF BUSINESS",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39999,
+      "agency": "Library and Archives Canada",
+      "scope": "Other professional services not elsewhere specified"
+    },
+    {
+      "date": "2025-10-28",
+      "vendor": "CARLETON UNIVERSITYSPROTT SCHOOL OF BUSINESS",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39999,
+      "agency": "Library and Archives Canada",
+      "scope": "Other professional services not elsewhere specified"
+    },
+    {
+      "date": "2025-10-27",
+      "vendor": "MILA \u2013 INSTITUT QU\u00c9B\u00c9COIS D\u2019INTELLI",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 39999,
+      "agency": "National Research Council Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2026-03-20",
+      "vendor": "MILA \u2013 INSTITUT QU\u00c9B\u00c9COIS D\u2019INTELLI",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 39999,
+      "agency": "National Research Council Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2025-05-14",
+      "vendor": "Intuitive Robotics, Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 39997,
+      "agency": "Global Affairs Canada",
+      "scope": "Waste disposal"
+    },
+    {
+      "date": "2025-02-11",
+      "vendor": "HATTRICK INFORMATION TECHNOLOGY",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39988,
+      "agency": "Canadian Heritage",
+      "scope": "Information Technology and Telecommunications Consultants"
+    },
+    {
+      "date": "2025-09-05",
+      "vendor": "OPENCAPABILITY INCORPORATION",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39974,
+      "agency": "Office of the Superintendent of Financial Institutions Canada",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2025-09-05",
+      "vendor": "BITA AMANI",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39946,
+      "agency": "Employment and Social Development Canada",
+      "scope": "Other professional services not elsewhere specified"
+    },
+    {
+      "date": "2025-10-14",
+      "vendor": "INDRO ROBOTICS INC",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 39946,
+      "agency": "Transport Canada",
+      "scope": "MANAGEMENT CONSULTING"
+    },
+    {
+      "date": "2025-09-11",
+      "vendor": "ANALYTHIUM SOLUTIONS INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 39900,
+      "agency": "Environment and Climate Change Canada",
+      "scope": "Scientific consultants"
+    },
+    {
+      "date": "2026-07-28",
+      "vendor": "Volatus Aerospace Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39860,
+      "agency": "Environment and Climate Change Canada",
+      "scope": "Engineering consultants-Other"
+    },
+    {
+      "date": "2026-03-17",
+      "vendor": "SAMSON & ASSOCIES",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 39776,
+      "agency": "Natural Sciences and Engineering Research Council of Canada",
+      "scope": "Other professional services not elsewhere specified"
+    },
+    {
+      "date": "2026-03-17",
+      "vendor": "SAMSON & ASSOCIES",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 39776,
+      "agency": "Social Sciences and Humanities Research Council of Canada",
+      "scope": "Other professional services not elsewhere specified"
+    },
+    {
+      "date": "2025-12-23",
+      "vendor": "NAVIUS RESEARCH",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 39663,
+      "agency": "Natural Resources Canada",
+      "scope": "Data and database access services"
+    },
+    {
+      "date": "2025-12-17",
+      "vendor": "K&M BIM DESIGN AND SIMULATION",
+      "bucket": "Simulation DigitalTwin HIL",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39500,
+      "agency": "National Research Council Canada",
+      "scope": "Engineering services not elsewhere specified"
+    },
+    {
+      "date": "2026-02-11",
+      "vendor": "Remote Robotic Systems Inc.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39437,
+      "agency": "National Defence",
+      "scope": "Other professional services not elsewhere specified"
+    },
+    {
+      "date": "2025-12-02",
+      "vendor": "LEARNING TREE INTERNATIONAL INC",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 39268,
+      "agency": "Department of Justice Canada",
+      "scope": "TRAINING CONSULTANTS"
+    },
+    {
+      "date": "2025-02-04",
+      "vendor": "IIC TECHNOLOGIES INC.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 37562,
+      "agency": "Natural Resources Canada",
+      "scope": "Other Business services not Elsewhere Specified"
+    },
+    {
+      "date": "2026-01-27",
+      "vendor": "Institut National  de La Recherche Scientifique - INRS",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 37493,
+      "agency": "Environment and Climate Change Canada",
+      "scope": "Miscellaneous expenditures not Elsewhere Classified"
+    },
+    {
+      "date": "2025-09-09",
+      "vendor": "Scale AIAll In - Patrick Menard",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 37367,
+      "agency": "Global Affairs Canada",
+      "scope": "Public relations services"
+    },
+    {
+      "date": "2025-01-28",
+      "vendor": "879142 ALBERTA LTD O/A MEASUR FKA: TROXLER CANADA WEST INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 37013,
+      "agency": "Environment and Climate Change Canada",
+      "scope": "Measuring, controlling, laboratory, medical and optical equipment and parts"
+    },
+    {
+      "date": "2026-05-26",
+      "vendor": "Trident Consulting Inc.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 36409,
+      "agency": "Canada Energy Regulator",
+      "scope": "License/Maintenance fees for client software related to Distributed Computing Environment (DCE)"
+    },
+    {
+      "date": "2026-02-20",
+      "vendor": "NoW of Work Inc.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 36225,
+      "agency": "Pacific Economic Development Canada",
+      "scope": "Accounting and audit services"
+    },
+    {
+      "date": "2025-02-10",
+      "vendor": "Knockri Inc.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 35000,
+      "agency": "Canada School of Public Service",
+      "scope": "Purchase of training packages and courses"
+    },
+    {
+      "date": "2025-10-24",
+      "vendor": "MEGAN FULLER",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 35000,
+      "agency": "Environment and Climate Change Canada",
+      "scope": "Scientific consultants"
+    },
+    {
+      "date": "2026-09-16",
+      "vendor": "MARK BRYAN MANANTAN",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 34000,
+      "agency": "Global Affairs Canada",
+      "scope": "Communications research services"
+    },
+    {
+      "date": "2025-10-30",
+      "vendor": "CARLETON UNIVERSITY",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "YES",
+      "value_cad": 34000,
+      "agency": "National Research Council Canada",
+      "scope": "Engineering services not elsewhere specified"
+    },
+    {
+      "date": "2025-03-14",
+      "vendor": "University of Waterloo",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "YES",
+      "value_cad": 33900,
+      "agency": "Canada School of Public Service",
+      "scope": "Purchase of training packages and courses"
+    },
+    {
+      "date": "2026-06-10",
+      "vendor": "INDRO ROBOTICS INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 30849,
+      "agency": "National Research Council Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2026-07-30",
+      "vendor": "LAURIER COMPUTERS LTD.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 29855,
+      "agency": "Department of Justice Canada",
+      "scope": "ACQ. COMPUTER EQUIPMENT-CLIENT COMPUTING DOMAIN"
+    },
+    {
+      "date": "2025-10-23",
+      "vendor": "THE BURNIE GROUP INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 28958,
+      "agency": "Department of Housing, Infrastructure and Communities",
+      "scope": "Information Technology Consultants"
+    },
+    {
+      "date": "2025-03-05",
+      "vendor": "THERMO CRS LTD.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 28770,
+      "agency": "Canadian Food Inspection Agency",
+      "scope": "Measuring, controlling, laboratory, medical and optical instruments, apparatus and accessories"
+    },
+    {
+      "date": "2025-12-10",
+      "vendor": "Robotics Centre",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 28741,
+      "agency": "National Defence",
+      "scope": "Aircraft parts"
+    },
+    {
+      "date": "2025-04-24",
+      "vendor": "SCANTRON ROBOTICS INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 28376,
+      "agency": "Parks Canada",
+      "scope": "Other Professional Services not Elsewhere Specified"
+    },
+    {
+      "date": "2025-12-17",
+      "vendor": "Alberta Machine Intelligence Institute",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 28250,
+      "agency": "Canada School of Public Service",
+      "scope": "Information technology and telecommunications consultants"
+    },
+    {
+      "date": "2026-09-16",
+      "vendor": "LAUNCHSPACE INC.",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 27853,
+      "agency": "Canadian Space Agency",
+      "scope": "Tuition fees and costs of attending courses including seminars not elsewhere specified"
+    },
+    {
+      "date": "2025-10-20",
+      "vendor": "Robotics Centre Inc",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 27618,
+      "agency": "National Defence",
+      "scope": "Tuition fees and costs of attending courses including seminars not elsewhere specified"
+    },
+    {
+      "date": "2026-09-25",
+      "vendor": "UNIVERSITY OF NEW BRUNSWICK",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 27600,
+      "agency": "Natural Resources Canada",
+      "scope": "Scientific services"
+    },
+    {
+      "date": "2026-01-16",
+      "vendor": "UNIVERSITY OF CALGARY",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 26625,
+      "agency": "Transport Canada",
+      "scope": "ENGINEERING CONSULTANTS - OTHER"
+    },
+    {
+      "date": "2026-07-20",
+      "vendor": "NISHA TECHNOLOGIES INC.",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 26341,
+      "agency": "Natural Resources Canada",
+      "scope": "Computer equipment related to production and operations (P&O) environment-All servers, storage, printers, etc. (includes all related parts a"
+    },
+    {
+      "date": "2025-02-10",
+      "vendor": "THE UNIVERSITY OF BRITISH COLUMBIA",
+      "bucket": "AI Eval ML Agentic",
+      "ontario": "NO",
+      "dual": "NO",
+      "value_cad": 26206,
+      "agency": "Natural Resources Canada",
+      "scope": "Research contracts"
+    },
+    {
+      "date": "2026-01-09",
+      "vendor": "INCITE EXPERIENTIAL DESIGN INC O/A",
+      "bucket": "Robotics Autonomous Unmanned",
+      "ontario": "YES",
+      "dual": "NO",
+      "value_cad": 25984,
+      "agency": "Public Services and Procurement Canada",
+      "scope": "License/Maintenance fees for image/video communications software (includes telepresence/video conferencing software)"
+    }
+  ],
+  "us_awards": [
+    {
+      "date": "2019-08-29",
+      "recipient": "MANTECH TSG-2 JOINT VENTURE",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 316935689,
+      "agency": "Department of Defense",
+      "description": "JOINT TRAINING SYNTHETIC ENVIRONMENT JOINT STAFF J-7 DEPUTY DIRECTOR JOINT TRAINING ENVIRONMENT ARCHITECTURE DIVISION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA807519FA029_9700_FA807518D0011_9700"
+    },
+    {
+      "date": "2023-12-19",
+      "recipient": "HII MISSION TECHNOLOGIES CORP",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 145401313,
+      "agency": "Department of Defense",
+      "description": "JOINT TRAINING SYNTHETIC ENVIRONMENT RESEARCH AND DEVELOPMENT JS J7",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA807524F0008_9700_FA807518D0002_9700"
+    },
+    {
+      "date": "2020-08-07",
+      "recipient": "HII MISSION TECHNOLOGIES CORP",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 80165271,
+      "agency": "Department of Defense",
+      "description": "JOINT TRAINING SYNTHETIC ENVIRONMENT RESEARCH AND DEVELOPMENT FOR JOINT STAFF J7, DEPUTY DIRECTOR JOINT TRAINING  ENVIRONMENT ARCHITECTURE DIVISION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA807520F0052_9700_FA807518D0002_9700"
+    },
+    {
+      "date": "2023-03-15",
+      "recipient": "BEAST CODE LLC",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 58070814,
+      "agency": "General Services Administration",
+      "description": "DIGITAL TWIN SOFTWARE DELIVERY SBIR III TO1 INITIAL AWARD. THIS SBIR PHASE III WORKS IS A FOLLOW ON FROM THE PREVIOUS STTR PHASE I CONTRACT UNDER USAF SPECIAL T",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0020_4732_47QFCA23D0002_4732"
+    },
+    {
+      "date": "2022-02-23",
+      "recipient": "SLINGSHOT AEROSPACE INC",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 36924146,
+      "agency": "Department of Defense",
+      "description": "SLINGSHOT ORBITAL LAB TRAINING TOOL AND ADVANCED VISUALIZATION \\NENVIRONMENT DIGITAL TWIN SOFTWARE",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA881922C0002_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2022-09-20",
+      "recipient": "GRAY ANALYTICS, INC.",
+      "state": "AL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 34874920,
+      "agency": "Department of Defense",
+      "description": "RESEARCH & DEVELOPMENT FOR KILL VEHICLE HARDWARE-IN-THE-LOOP (KV HWIL)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HQ086022F0016_9700_HQ086021D0001_9700"
+    },
+    {
+      "date": "2018-11-28",
+      "recipient": "AMENTUM TECHNOLOGY, INC.",
+      "state": "CO",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 28483483,
+      "agency": "Department of Defense",
+      "description": "THE PURPOSE OF THIS TASK ORDER IS TO OPERATE, SUSTAIN, AND MANAGE THE MODELING AND SIMULATION (M&S) WEB SERVICES (MWS) ENCLAVE AND THE M&S CENTER. PLAN, DESIGN,",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HQ079619F7300_9700_HQ079617D0001_9700"
+    },
+    {
+      "date": "2016-09-08",
+      "recipient": "NATIONAL OPINION RESEARCH CENTER",
+      "state": "MD",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 27191487,
+      "agency": "Department of Health and Human Services",
+      "description": "IGF::OT::IGF  NEXT GENERATION ACCOUNTABLE CARE ORGANIZATION MODEL EVALUATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HHSM500T0003_7530_HHSM500201400035I_7530"
+    },
+    {
+      "date": "2021-09-24",
+      "recipient": "LEIDOS, INC.",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 17251545,
+      "agency": "Department of Defense",
+      "description": "RESEARCH AND DEVELOPMENT EFFORT FOR INNOVATIVE WAYS TO ENHANCE THE GENERATION AND UTILIZATION OF COST-EFFECTIVE AND INTEROPERABLE SYNTHETIC ENVIRONMENTS FOR SIM",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W912CG21C0025_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2020-09-08",
+      "recipient": "THE RAND CORPORATION",
+      "state": "CA",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 15593910,
+      "agency": "Department of Health and Human Services",
+      "description": "VALUE BASED INSURANCE DESIGN (VBID) MODEL EVALUATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_75FCMC20F0001_7530_75FCMC19D0093_7530"
+    },
+    {
+      "date": "2026-12-11",
+      "recipient": "PROCON CONSULTING LLC",
+      "state": "DC",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 14850236,
+      "agency": "Department of Homeland Security",
+      "description": "THE PURPOSE OF THIS AWARD IS TO PROVIDE DIGITAL TWIN, AI-ENABLED TRANSFORMATION, AND OPERATIONAL DEPLOYMENT SUPPORT FOR FACILITIES NECESSARY TO SUPPORT THE OFFI",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_70CMSW27C00000001_7012_-NONE-_-NONE-"
+    },
+    {
+      "date": "2024-09-01",
+      "recipient": "NORTHWESTERN UNIVERSITY",
+      "state": "IL",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 14300000,
+      "agency": "National Science Foundation",
+      "description": "CENTER: NSF ENGINEERING RESEARCH CENTER FOR HUMAN AUGMENTATION VIA DEXTERITY (HAND) -THE WORK OF THE NSF ENGINEERING RESEARCH CENTER FOR HUMAN AUGMENTATION VIA ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2330040_049"
+    },
+    {
+      "date": "2018-10-31",
+      "recipient": "SENTAR, INC.",
+      "state": "ARE",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 11616100,
+      "agency": "Department of Defense",
+      "description": "THE OBJECTIVE OF THIS PROGRAM IS TO PROVIDE ENGINEERING RESEARCH AND ANALYSIS, PLANNING, SYSTEMS MAINTENANCE, SYSTEMS OPERATION, SYSTEMS INSTRUCTION, NETWORK MA",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W9126019FD503_9700_W9113M16D0010_9700"
+    },
+    {
+      "date": "2026-07-31",
+      "recipient": "IRON BOW TECHNOLOGIES, LLC",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 11300000,
+      "agency": "Department of Defense",
+      "description": "FORWARD NETWORKS ENTERPRISE SOFTWARE SOLUTION FOR A DIGITAL TWIN IN SUPPORT OF THE DEFENSE INFORMATION SYSTEMS AGENCY.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HC108426C0005_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-02-15",
+      "recipient": "OST INC",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 10437174,
+      "agency": "Department of Defense",
+      "description": "TASK ORDER FOR PROJECT MANAGER SYNTHETIC ENVIRONMENT (PM SE)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W900KK25FA015_9700_W900KK17D0002_9700"
+    },
+    {
+      "date": "2026-06-30",
+      "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 9352280,
+      "agency": "Department of Defense",
+      "description": "HARDWARE-IN-THE-LOOP (HWIL) AVIATION SYSTEMS BRIDGE.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W58RGZ26F0207_9700_47QRCA25DU287_4732"
+    },
+    {
+      "date": "2023-05-01",
+      "recipient": "THE JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY LLC",
+      "state": "MD",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 9174572,
+      "agency": "Department of Defense",
+      "description": "BATTLE READY AUTONOMOUS VEHICLE ENABLER / MODULAR AUTONOMOUS ROBOTIC",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0002423F8147_9700_N0002422D6404_9700"
+    },
+    {
+      "date": "2025-08-14",
+      "recipient": "GREENSEA SYSTEMS, INC.",
+      "state": "VT",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 9004750,
+      "agency": "Department of Defense",
+      "description": "AMPHIBIOUS UNMANNED GROUND VEHICLE (AUGV)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_M6785425F5323_9700_M6785425D5303_9700"
+    },
+    {
+      "date": "2025-03-13",
+      "recipient": "SIMVENTIONS INC",
+      "state": "VA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 8511982,
+      "agency": "Department of Defense",
+      "description": "HUMAN AND AUTONOMOUS ROBOTIC TEAMING (HART)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0001425C2402_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-06-05",
+      "recipient": "PALANTIR TECHNOLOGIES INC.",
+      "state": "DC",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 8456374,
+      "agency": "Department of Health and Human Services",
+      "description": "THE CONTRACTOR SHALL SUSTAIN AND PROVIDE CONTINUITY FOR THE DPMO AND AURORA AND, IF DIRECTED, DELIVER AND INTEGRATE AN AI PLATFORM-AS-A-SERVICE LICENSED SOLUTIO",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_75N99226F00002_7529_47QTCA24D004L_4732"
+    },
+    {
+      "date": "2022-03-11",
+      "recipient": "APPLIED RESEARCH ASSOCIATES, INC.",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 7757531,
+      "agency": "Department of Defense",
+      "description": "NUCLEAR, CHEMICAL, BIOLOGICAL, RADIOLOGICAL, AND HIGH EXPLOSIVE  MODELING AND SIMULATION INTEGRATION DEVELOPMENT FOR SYNTHETIC ENVIRONMENTS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HDTRA122F0015_9700_HDTRA114D0003_9700"
+    },
+    {
+      "date": "2024-07-30",
+      "recipient": "LUNAR OUTPOST INC",
+      "state": "CO",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 7433663,
+      "agency": "Department of Defense",
+      "description": "MOBILE AUTONOMOUS ROBOTIC SWARMS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA238524CB019_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-21",
+      "recipient": "GAME PLAN TECH LLC",
+      "state": "VA",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 7025899,
+      "agency": "Department of Defense",
+      "description": "AGENTIC AI MODERNIZATION - FIELD MAINTENANCE COMMAND AND CONTROL",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA860426FB443_9700_FA860426DB010_9700"
+    },
+    {
+      "date": "2026-08-29",
+      "recipient": "AGILE IT SYNERGY, LLC",
+      "state": "FL",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 6361752,
+      "agency": "Department of Defense",
+      "description": "A REQUIREMENT EXISTS TO PROVIDE PROGRAM MANAGEMENT FOR PDM FIXED SITE AND PDM FUTURE WEAPONS SYSTEMS, SYSTEMS ENGINEERING, RADAR, ELECTROMAGNETIC WARFARE, UNMAN",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_M6785426F3006_9700_N0017825D7042_9700"
+    },
+    {
+      "date": "2027-08-03",
+      "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 5675701,
+      "agency": "Department of Defense",
+      "description": "HIGH-SPEED STRIKE WEAPON (HSSW) TECHNOLOGY MATURATION 2 KINETIC KILL VEHICLE HARDWARE-IN-THE-LOOP SIMULATOR (KHILS) TEST AND EVALUATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA865122F2109_9700_FA865122D1001_9700"
+    },
+    {
+      "date": "2026-11-06",
+      "recipient": "PALANTIR TECHNOLOGIES INC.",
+      "state": "CO",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 4899522,
+      "agency": "Department of the Treasury",
+      "description": "DESIGN, DEVELOPMENT, AND DEPLOYMENT OF AI-BASED ASSISTANTS, AGENTIC AI CAPABILITIES, WORKFLOW INTEGRATIONS, SEMANTIC ONTOLOGY GOVERNANCE TO BUILD AN AI CORRESPO",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_205AE927F00003_2050_205AE926A00004_2050"
+    },
+    {
+      "date": "2020-06-16",
+      "recipient": "PACMAR TECHNOLOGIES LLC",
+      "state": "HI",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 4726764,
+      "agency": "Department of Defense",
+      "description": "THIS EFFORT WILL PROVIDE A GENERIC FRAMEWORK FOR APPLICATIONS OF RECENTLY DEVELOPING CONCEPTS, SUCH AS DIGITAL TWINS AND ARTIFICIAL INTELLIGENCE (AI), TO NAVAL ",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0001420C1099_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2024-06-03",
+      "recipient": "THE HENRY M. JACKSON FOUNDATION FOR THE ADVANCEMENT OF MILITARY MEDICINE, INC.",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 4527376,
+      "agency": "Department of Defense",
+      "description": "DIGITAL TWIN RESEARCH SUPPORT SERVICES",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HT942524F0170_9700_HT001122D0022_9700"
+    },
+    {
+      "date": "2026-07-21",
+      "recipient": "UNIVERSITY OF SOUTH CAROLINA",
+      "state": "SC",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 4363428,
+      "agency": "Department of Defense",
+      "description": "THIS PROJECT AIMS TO MATURE THE MODEL-BASED SYSTEMS ENGINEERING (MBSE) PROCESS FOR NAVAL POWER SYSTEMS BY EXTENDING THE PROCESS TO INCLUDE DIGITAL TWINS THAT AR",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0001426C1305_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2024-07-09",
+      "recipient": "GRID RASTER INC",
+      "state": "GA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 4299998,
+      "agency": "Department of Defense",
+      "description": "THE SCOPE OF STRATFI EFFORT IS TO RESEARCH AND DEVELOP AN ADVANCED AI-BASED DYNAMIC EXTENDED REALITY (XR) PLATFORM FOR 3D DIGITAL TWIN CREATION, OBJECT DETECTIO",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA857124P0116_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "SOUTHERN METHODIST UNIVERSITY",
+      "state": "TX",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 4200000,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE:THE PURPOSE OF THIS GRANT IS TO ELEVATE US MANUFACTURING AND TECHNOLOGICAL LEADERSHIP BY ESTABLISHING THE DIGITAL TWIN TECHNOLOGY LABORATORY (DTTL) AT S",
+      "url": "https://www.usaspending.gov/award/ASST_NON_60NANB26D244_013"
+    },
+    {
+      "date": "2023-06-02",
+      "recipient": "RAYTHEON COMPANY",
+      "state": "IA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 4067092,
+      "agency": "Department of Defense",
+      "description": "ANALYZE, DESIGN AND DEVELOP ADVANCED TECHNOLOGY MODEL DIGITAL BACKBONE DIGITAL TWIN SOLUTION FOR AN OPEN, MODULAR AND SCALABLE DIGITAL TWIN REPRESENTATION.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HQ072723F1605_9700_HQ072716D0006_9700"
+    },
+    {
+      "date": "2020-06-11",
+      "recipient": "PACMAR TECHNOLOGIES LLC",
+      "state": "HI",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 3841037,
+      "agency": "Department of Defense",
+      "description": "DIGITAL TWIN NETWORK CYBER-PHYSICAL SECURITY AND RESILIENCY",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0001420C1096_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-08-04",
+      "recipient": "L3HARRIS TECHNOLOGIES, INC.",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 3701634,
+      "agency": "Department of Defense",
+      "description": "THE ADVANCED TECHNOLOGY SUPPORT PROGRAM (ATSP) CONTRACT ACQUIRES PROGRESSIVE MICROELECTRONIC CAPABILITY SOLUTIONS FOR F-35 INTEGRATED CORE PROCESSOR (ICP) DIGIT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HQ072726FE065_9700_HQ072726DE011_9700"
+    },
+    {
+      "date": "2026-09-28",
+      "recipient": "THE MITRE CORPORATION",
+      "state": "TX",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 3547554,
+      "agency": "Department of Homeland Security",
+      "description": "3D DIGITAL TWIN PROOF OF CONCEPT FOR VARIOUS POES",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_70B03C26F00001113_7014_70RSAT26D00000001_7001"
+    },
+    {
+      "date": "2020-08-28",
+      "recipient": "PACMAR TECHNOLOGIES LLC",
+      "state": "HI",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 3298735,
+      "agency": "Department of Defense",
+      "description": "THIS RESEARCH WILL CONTINUE THE DEVELOPMENT OF AUTONOMY AND OF DIGITAL TWINS THAT COMBINE ENGINEERING AND COMPUTATIONAL MODELS WITH REAL-WORLD PLATFORMS AND MAC",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0001420C1111_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-08-06",
+      "recipient": "RTSYNC CORP",
+      "state": "VA",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 2999973,
+      "agency": "Department of Defense",
+      "description": "THE OBJECTIVE OF THE PHASE II EFFORT IS TO EXTEND, OPERATIONALIZE, AND INTEGRATE THE FORMAL, ONTOLOGICAL, SIMULATION, AND AGENTIC-AI FOUNDATIONS ESTABLISHED IN ",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA254126CB042_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2021-11-29",
+      "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 2966515,
+      "agency": "Department of Defense",
+      "description": "KINETIC KILL HARDWARE-IN-THE-LOOP (KHILS) RADIO FREQUENCY RESEARCH AND DEVELOPMENT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA865122F2103_9700_FA865122D1001_9700"
+    },
+    {
+      "date": "2023-10-01",
+      "recipient": "OREGON STATE UNIVERSITY",
+      "state": "OR",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 2832500,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: CISE: LARGE: EXECUTING NATURAL INSTRUCTIONS IN REALISTIC UNCERTAIN WORLDS -FOR ROBOTS TO FLUIDLY OPERATE AS HUMAN ASSISTANTS THEY MUST B",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2321851_049"
+    },
+    {
+      "date": "2024-02-29",
+      "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 2530893,
+      "agency": "Department of Defense",
+      "description": "GRAY WOLF HARDWARE IN THE LOOP",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA865121F1032_9700_FA865118D0001_9700"
+    },
+    {
+      "date": "2023-12-06",
+      "recipient": "DTIS, LLC",
+      "state": "DC",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 2375789,
+      "agency": "Department of Transportation",
+      "description": "EFAST PA 24-009-NW \"DEVELOPING 3D DIGITAL TWIN DATA FOR VARIOUS ATCT AND TRACON\"",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_693KA924F00029_6920_DTFAWA11A00154_6920"
+    },
+    {
+      "date": "2026-01-30",
+      "recipient": "ASYLON INC",
+      "state": "GA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 2335000,
+      "agency": "Department of Defense",
+      "description": "AUTOMATED BATTERY SWAP TECHNOLOGY FOR PERSISTENT QUADRUPED UNMANNED GROUND VEHICLE BASED PERIMETER SECURITY",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA857126C0016_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2021-03-04",
+      "recipient": "UNIVERSITY OF TEXAS AT AUSTIN",
+      "state": "TX",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 2235000,
+      "agency": "Department of Defense",
+      "description": "SYNTHETIC ENVIRONMENT ARCHITECTURE SCIENCE AND  TECHNOLOGY - PHASE 2",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0002421F8519_9700_N0002417D6421_9700"
+    },
+    {
+      "date": "2026-09-21",
+      "recipient": "ACC3 INTERNATIONAL INCORPORATED",
+      "state": "CA",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 2223248,
+      "agency": "Department of Defense",
+      "description": "AGENTIC AI PLATFORM",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA860426CB016_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-29",
+      "recipient": "MARATHON TARGETS INC",
+      "state": "MD",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 2219802,
+      "agency": "Department of Homeland Security",
+      "description": "AUTONOMOUS ROBOTIC TRAINING SYSTEM (ARTS)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_70US0926C70094857_7009_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-09-30",
+      "recipient": "AERIS LLC",
+      "state": "CO",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 2175989,
+      "agency": "Department of Defense",
+      "description": "DEVELOP A DIGITAL TWIN SYSTEM FOR CHEMICAL AND BIOLOGICAL SENSORS THAT WILL ENHANCE TRAINING, SITUATIONAL AWARENESS, OPERATIONAL EFFICIENCY, AND COMPREHENSIVE U",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HDTRA125CE006_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-28",
+      "recipient": "REDSHRED, LLC",
+      "state": "MD",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 1999998,
+      "agency": "Department of Defense",
+      "description": "INTEGRATING METADATA FRAMEWORK WITH PROMPT TESTING AND OPTIMIZATION CAPABILITIES, MULTITASK LLM EVALUATION, AND AUTOMATED AGENTIC WORKFLOW GENERATION TO TRANSFO",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA224_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2023-01-25",
+      "recipient": "KENT OPTRONICS INC",
+      "state": "NY",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1976672,
+      "agency": "Department of Defense",
+      "description": "SBIR/STTR PHASE II R&D - NEXT-GEN INFRARED SCENE PROJECTOR FOR HYPERSONIC HARDWARE-IN-THE-LOOP TEST AND EVALUATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HQ086023C7114_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-09-30",
+      "recipient": "APPLIED RESEARCH ASSOCIATES, INC.",
+      "state": "NM",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1822712,
+      "agency": "Department of Defense",
+      "description": "DIGITAL TWIN FOR CHEMICAL AND BIOLOGICAL SENSORS - FROM PROOF-OF-CONCEPT TO OPERATIONAL TWINS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HDTRA125CE014_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2024-12-06",
+      "recipient": "THE REGENTS OF THE UNIVERSITY OF COLORADO",
+      "state": "CO",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 1800023,
+      "agency": "Department of Energy",
+      "description": "THE RECIPIENT WILL DEVELOP TECHNIQUES FOR AUTONOMOUS DISASSEMBLY FOR ELECTRICAL VEHICLE LITHIUM-ION BATTERIES (EV-LIB SYSTEMS). LEVERAGING MORE THAN EIGHT YEARS",
+      "url": "https://www.usaspending.gov/award/ASST_NON_DEAR0001966_089"
+    },
+    {
+      "date": "2025-10-03",
+      "recipient": "INTELLISENSE SYSTEMS INC",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1799998,
+      "agency": "Department of Defense",
+      "description": "SBIR PHASE II - F2-19037- STRATOFORTRESS INTELLIGENT DIGITAL TWIN (SINDIT) DIGITAL ENGINEERING/SIMULATION ENVIRONMENT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA680025P0018_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2024-03-22",
+      "recipient": "THE JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY LLC",
+      "state": "MD",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 1710992,
+      "agency": "Department of Defense",
+      "description": "CONTRACT FOR COMPUTATIONAL EXPLANATION OF AUTONOMOUS ROBOTICS (CLEAR) PROJECT AIMS TO HELP CLOSE THE GAPS BETWEEN LIVE VIRTUAL CONSTRUCTIVE (LVC) AND MODELING A",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W900KK24C0023_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2017-09-20",
+      "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1693012,
+      "agency": "Department of Defense",
+      "description": "IGF::OT::IGF  KINETIC KILL HARDWARE HARDWARE-IN-THE- LOOP SIMULATION TECHNOLOGY FOR ADVANCED RESEARCH (KSTAR)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA865117F1031_9700_FA865117D0096_9700"
+    },
+    {
+      "date": "2025-11-06",
+      "recipient": "BEAST CODE LLC",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1690252,
+      "agency": "Department of Defense",
+      "description": "SBIR PHASE II - F2 - 19029 - CREATING A DIGITAL TWIN OF LEGACY AIRCRAFT B-52",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA680026P0001_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-07-23",
+      "recipient": "FOUR POINTS TECHNOLOGY, L.L.C.",
+      "state": "MD",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 1676328,
+      "agency": "Department of Commerce",
+      "description": "NMFS ARTIFICIAL INTELLIGENCE & AGENTIC AI",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1305M426F0023_1330_1333LB24A00000001_1323"
+    },
+    {
+      "date": "2026-01-12",
+      "recipient": "BOOZ ALLEN HAMILTON INC",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1665540,
+      "agency": "Department of Defense",
+      "description": "SYNTHETIC ENVIRONMENT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HDTRA126FE014_9700_HDTRA124D0003_9700"
+    },
+    {
+      "date": "2026-06-15",
+      "recipient": "THE AEROSPACE CORPORATION",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1635000,
+      "agency": "Department of Energy",
+      "description": "SYSTEM ENGINEERING & INTEGRATION (SE&I) DIGITAL TWINS (DT) CAPABILITIES FOR DEFENSE PROGRAMS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_89233126FNA400791_8900_89233125DNA000062_8900"
+    },
+    {
+      "date": "2026-04-20",
+      "recipient": "LOCKHEED MARTIN CORPORATION",
+      "state": "NY",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1510831,
+      "agency": "Department of Defense",
+      "description": "FY26 BLQ DIGITAL TWIN",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0002426F6224_9700_N0002419D6200_9700"
+    },
+    {
+      "date": "2025-09-15",
+      "recipient": "FLUXWORKS, INC.",
+      "state": "TX",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 1483303,
+      "agency": "National Science Foundation",
+      "description": "SBIR PHASE II: ADVANCING MANUFACTURING ON EARTH AND BEYOND THROUGH MAGNETIC GEAR TECHNOLOGY DEVELOPMENT -THE BROADER IMPACT OF THIS SMALL BUSINESS INNOVATION RE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2507054_049"
+    },
+    {
+      "date": "2026-05-20",
+      "recipient": "SYNTHBEE, INC",
+      "state": "DC",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 1400000,
+      "agency": "Department of Defense",
+      "description": "SYNTHBEE AGENTIC AI AUTONOMOUS BOTS SOFTWARE LICENSES/SUBSCRIPTION.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W91CRB26CA015_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-06-08",
+      "recipient": "TAYLOR-WOOLPERT, LLC",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1312563,
+      "agency": "Department of Defense",
+      "description": "DREDGING OPTIMIZATION AND DIGITAL TWIN CAPABILITIES",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W912HZ26FA107_9700_W912HZ23D0003_9700"
+    },
+    {
+      "date": "2026-09-25",
+      "recipient": "RADECO, INC.",
+      "state": "CT",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 1304296,
+      "agency": "Department of Homeland Security",
+      "description": "THE PURPOSE OF THIS AWARD IS TO PROCURE CERBERUS SPOT QUADRUPED ROBOTS AND ACCESSORIES FOR OFFICE OF FIREARMS AND TACTICAL PROGRAMS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_70CMSW26P00000067_7012_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-10-23",
+      "recipient": "ALARISPRO, INC.",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1274974,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "PHASE II SBIR AI-ENHANCED DIGITAL TWIN FRAMEWORK FOR UAS COMPONENT RELIABILITY IN SUPPORT OF IN-TIME AVIATION SAFETY MANAGEMENT SYSTEMS (IASMS)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC27C0001_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-11-04",
+      "recipient": "MATERIALS DATA MANAGEMENT INC",
+      "state": "IN",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1274842,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "SBIR PHASE II 80NSSC27C0048 - DIGITAL TWIN AND THREAD ECOSYSTEM FOR AUTOMATED ICME AND MODELING WORKFLOW OPTIMIZATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC27C0048_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-11-16",
+      "recipient": "STARFISH SPACE INC.",
+      "state": "WA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 1273575,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "SBIR PHASE II - AXOLOTL: AUTONOMOUS ROBOTICS TO ENABLE COST-EFFECTIVE IN-SPACE ASSEMBLY AND OUTFITTING OF ORBITAL INFRASTRUCTURE",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC27C0043_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-07-16",
+      "recipient": "ODYS AVIATION, INC.",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1249971,
+      "agency": "Department of Defense",
+      "description": "HYBRID PROPULSION SYSTEM DIGITAL TWIN FOR GROUP III TO GROUP V UNMANNED AERIAL VEHICLE",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0334_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-10-31",
+      "recipient": "ANAUTICS, INC",
+      "state": "GA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1249938,
+      "agency": "Department of Defense",
+      "description": "SBIR D2P2 - AF254-D0825 - AWARDS FOR ELECTRICAL/ELECTRONIC SYSTEM VERIFICATION (EESV) - DIGITAL TWIN",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA857126C0007_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-07-15",
+      "recipient": "SPACEWORKS ENTERPRISES INC",
+      "state": "GA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 1249936,
+      "agency": "Department of Defense",
+      "description": "PHASE II EFFORT WILL EMPHASIZE (1) THE MATURATION OF THESE COMPONENTS AND (2) THE PROGRESSIVE DEMONSTRATION OF THE AUTONOMOUS, ROBOTIC ASSEMBLY PROCESS.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA254125CB073_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-07-08",
+      "recipient": "TESTERACT LLC",
+      "state": "UT",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1248352,
+      "agency": "Department of Defense",
+      "description": "PYTHON-BASED TESTPOINT HARDWARE ABSTRACTION LAYER (HAL): ADVANCING AIR FORCE TEST AUTOMATION AND DIGITAL TWIN INTEGRATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0286_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-30",
+      "recipient": "BROADWAY VENTURES, LLC",
+      "state": "DC",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 1246551,
+      "agency": "Department of Health and Human Services",
+      "description": "ARGOS AGENTIC AI PROOF OF CONCEPT (PPC)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_7571MN26F80135_7571_47QRAA22D005B_4732"
+    },
+    {
+      "date": "2024-02-22",
+      "recipient": "BUENDEA, LLC",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1223535,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "STTR PHASE II - PHOTOREALISTIC EVA SIMULATION AND ANALYTICS FOR REAL-TIME DIGITAL TWIN ENVIRONMENTS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA031_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-05-20",
+      "recipient": "RESCAN INC",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1223276,
+      "agency": "Department of Defense",
+      "description": "REVOLUTIONIZING AIR FORCE INFRASTRUCTURE WITH ARTIFICIAL-INTELLIGENCE-POWERED 3-DIMENSION DIGITAL TWINS PROPOSAL NUMBER: F2D-16371/ PRINCIPAL INVESTIGATOR: MR. ",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0234_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-05-15",
+      "recipient": "AUTONOMA INC.",
+      "state": "AL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1219479,
+      "agency": "Department of Defense",
+      "description": "ADAPTIVE AUTOVERSE DIGITAL TWIN FOR ACCELERATING DEPOT OPERATIONS THROUGH VIRTUAL TESTING.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0233_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-08-01",
+      "recipient": "UNIVERSITY OF SOUTHERN CALIFORNIA",
+      "state": "CA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 1200000,
+      "agency": "National Science Foundation",
+      "description": "CPS: MEDIUM: LATENT REPRESENTATION LEARNING FOR VERIFIABLE SENSOR RICH SYSTEMS -RECENT ADVANCES IN ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING OFFER A UNIQUE O",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2434460_049"
+    },
+    {
+      "date": "2026-01-01",
+      "recipient": "INTACT SOLUTIONS, INC",
+      "state": "WI",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1197000,
+      "agency": "Department of the Interior",
+      "description": "FY17 (17.2) SBIR PHASE II. THE PROJECT WILL DEVELOP COMMANDIT (COMPOSABLE MANUFACTURING DIGITAL TWINS), A SYSTEMATIC METHODOLOGY AND COMPUTATIONAL FRAMEWORK FOR",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_140D0426C0015_1406_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-03-03",
+      "recipient": "AALYRIA TECHNOLOGIES, INC.",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1196371,
+      "agency": "Department of Defense",
+      "description": "RESILIENT DIGITAL TWIN FOR HUMANITARIAN ASSISTANCE/DISASTER RECOVERY (HADR) COMMUNICATIONS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0007_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2022-11-02",
+      "recipient": "GLOBAL TECHNOLOGY CONNECTION, INC.",
+      "state": "GA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1174988,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "EO14042 STTR PHASE II MODEL-BASED ENTERPRISE ARCHITECTURE FOR INSTITUTIONAL MANAGEMENT DIGITAL TWINS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC23CA004_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2024-09-30",
+      "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1064343,
+      "agency": "Department of Defense",
+      "description": "SUSTAINING ENGINEERING AND SUPPORT (SES) SERVICES FOR THE 513 EWS USRL AND F-35 PSC NIRL HARDWARE-IN-THE-LOOP (HITL) TEST FACILITIES",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA248624CB011_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-06-18",
+      "recipient": "RALLYPOINT ONE LLC",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1006454,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "FY26 PHASE I IGNITE - I01.01-0059 INTELLIGENT REAL-TIME ADDITIVE MANUFACTURING (IRAM) HYBRID DIGITAL TWIN PLATFORM",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0055_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-06-08",
+      "recipient": "MALCOVA INC",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 1004344,
+      "agency": "Department of Health and Human Services",
+      "description": "PROPOSED RESEARCH QUALIFIES AS DEVELOPMENT (PER ITS DEFINITION IN FAR 35.001) AS PRIMARY FOCUS OF THE PROPOSED PROJECT IS ON DEVELOPING A DIGITAL TWIN MODEL, FO",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_75F40126C00019_7524_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "VIRGINIA COMMONWEALTH UNIVERSITY",
+      "state": "VA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 1000000,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE:THE PURPOSE OF THIS GRANT IS TO SUPPORT THE PURCHASE OF EQUIPMENT FOR A NEW ROBOTICS AND AUTONOMOUS SYSTEMS ENGINEERING RESEARCH PROGRAM. THE RESEARCH P",
+      "url": "https://www.usaspending.gov/award/ASST_NON_60NANB26D232_013"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "SAN DIEGO STATE UNIVERSITY FOUNDATION",
+      "state": "CA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 1000000,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE: THE PURPOSE OF THIS GRANT IS TO ESTABLISH AN AI ENABLED ROBOTICS TRAINING CENTER AT SAN DIEGO STATE UNIVERSITY. THE PURPOSE OF THIS IS TO HELP DEVELOP ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_60NANB26D165_013"
+    },
+    {
+      "date": "2024-01-01",
+      "recipient": "SAN DIEGO STATE UNIVERSITY FOUNDATION",
+      "state": "CA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 991749,
+      "agency": "National Science Foundation",
+      "description": "CC* REGIONAL COMPUTING: THE CALIFORNIA STATE UNIVERSITY SYSTEM TECHNOLOGY INFRASTRUCTURE FOR DATA EXPLORATION -THE TECHNOLOGY INFRASTRUCTURE FOR DATA EXPLORATIO",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2346701_049"
+    },
+    {
+      "date": "2023-12-12",
+      "recipient": "CASE WESTERN RESERVE UNIVERSITY",
+      "state": "OH",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 948356,
+      "agency": "Department of Defense",
+      "description": "NEW START MR19-1369 TACTILE EXPLORATION WITH CRAB-LIKE LEGGED ROBOTS FOR MUNITIONS RETRIEVAL",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W912HQ24C0010_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-01-15",
+      "recipient": "BOOZ ALLEN HAMILTON INC",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 947876,
+      "agency": "Department of Commerce",
+      "description": "BAA TIER 2 PAPER-TO-PROPOSAL DEMONSTRATION OF DIGITAL TWIN FOR RADAR NEXT NETWORK SUPPORTING THE NATIONAL WEATHER SERVICE  OR-25-017722 APPROVAL RECEIVED 06/12/",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1305M226C0007_1330_-NONE-_-NONE-"
+    },
+    {
+      "date": "2023-10-01",
+      "recipient": "UNIVERSITY OF UTAH",
+      "state": "UT",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 937500,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: CISE: LARGE: EXECUTING NATURAL INSTRUCTIONS IN REALISTIC UNCERTAIN WORLDS -FOR ROBOTS TO FLUIDLY OPERATE AS HUMAN ASSISTANTS THEY MUST B",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2321852_049"
+    },
+    {
+      "date": "2026-08-01",
+      "recipient": "WILLIAM MARSH RICE UNIVERSITY",
+      "state": "TX",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 900000,
+      "agency": "National Science Foundation",
+      "description": "RI: GENERATIVE CAMERAS FOR LOW-COST AND MULTIMODAL DISTRIBUTED SENSING -CAMERAS THAT MONITOR OUR ENVIRONMENT, FROM TRAFFIC AND INFRASTRUCTURE TO WILDLIFE AND SE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2601419_049"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "UNIVERSITY OF UTAH",
+      "state": "UT",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 899999,
+      "agency": "National Science Foundation",
+      "description": "REASONING WITH EMBODIED AI LABS IN STEM EDUCATION -HANDS-ON LABORATORY EXPERIENCES HELP STUDENTS CONNECT SCIENTIFIC IDEAS TO THE OBSERVABLE WORLD AND DEVELOP RE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2604461_049"
+    },
+    {
+      "date": "2026-02-01",
+      "recipient": "SEDARO CORPORATION",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 899965,
+      "agency": "Department of Defense",
+      "description": "COMPREHENSIVE NEXT GENERATION DIGITAL-TWIN MODELING AND SIMULATION ENVIRONMENT FOR FOR SPACE DOMAIN USE CASES, INCORPORATING SATELLITE CONSTELLATIONS, DYNAMIC T",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA930026F6000_9700_FA930025D6000_9700"
+    },
+    {
+      "date": "2025-09-09",
+      "recipient": "THE MITRE CORPORATION",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 899785,
+      "agency": "Department of Defense",
+      "description": "DIGITAL TWINS COMMON REFERENCE MODEL",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0001425F2403_9700_TIRNO99D00005_2050"
+    },
+    {
+      "date": "2025-01-30",
+      "recipient": "ITA INTERNATIONAL LLC",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 898996,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "PHASE II STTR OPTIMIZING FACILITY HEALTH USING SYSTEM DIGITAL TWINS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25CA027_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-10-23",
+      "recipient": "CALIFORNIA INSTITUTE OF TECHNOLOGY",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 875000,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "HEAT28 URBAN DIGITAL TWIN [EARTH ACTION (EA) ELEMENT]",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NM0027F7002_8000_80NM0018D0004_8000"
+    },
+    {
+      "date": "2026-09-30",
+      "recipient": "UNIVERSITY OF MASSACHUSETTS LOWELL",
+      "state": "MA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 861756,
+      "agency": "Department of Health and Human Services",
+      "description": "EO 14398 - INTEGRATING PAT TOOLS (E.G., RAMAN SPECTROSCOPY) WITH DIGITAL TWIN MODELING TO CLARIFY THE UNCERTAINTY IN DIRECT CQA CONTROL WITHIN CONTINUOUS FRAMEW",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_75F40126C00156_7524_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-02-26",
+      "recipient": "SIMCRAFT LLC",
+      "state": "TX",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 848733,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "STTR PHASE II - MISSION OPERATIONS DIGITAL TWIN FOR DECISION MAKING (MODT)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25CA063_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2021-02-28",
+      "recipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 803444,
+      "agency": "Department of Defense",
+      "description": "FLIGHT TEST VEHICLE FOR DIGITAL TWIN",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA865120F1036_9700_FA865118D0001_9700"
+    },
+    {
+      "date": "2026-09-18",
+      "recipient": "THE MITRE CORPORATION",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 799725,
+      "agency": "Department of Veterans Affairs",
+      "description": "FFRDC TO VHA SIMULATION LEARNING EVALUATION, ASSESSMENT, AND RESEARCH NETWORK (SIMLEARN) FOR EXPANSION OF SIMLEARN'S DIGITAL TWIN CAPABILITIES ASSESSMENT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_36C10B26N0042_3600_36C10B25D0015_3600"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "UNIVERSITY OF MASSACHUSETTS",
+      "state": "MA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 750000,
+      "agency": "National Science Foundation",
+      "description": "CAREER: LEVERAGING TOES FOR ENERGY-EFFICIENT AND AGILE HUMANOID ROBOT LOCOMOTION -THIS FACULTY EARLY CAREER DEVELOPMENT PROGRAM (CAREER) AWARD SUPPORTS RESEARCH",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2541914_049"
+    },
+    {
+      "date": "2023-02-01",
+      "recipient": "GEORGIA TECH RESEARCH CORP",
+      "state": "GA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 749738,
+      "agency": "Department of Defense",
+      "description": "NEXT-GENERATION AUTONOMOUS NAVAL HUMANOID ROBOTS: CONTACT-AWARE PLANNING AND DECISION-MAKING FOR VERSATILE LOCOMOTION AND NAVIGATION",
+      "url": "https://www.usaspending.gov/award/ASST_NON_N000142312223_097"
+    },
+    {
+      "date": "2026-09-16",
+      "recipient": "W S DARLEY & CO",
+      "state": "IL",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 738995,
+      "agency": "Department of Defense",
+      "description": "4573189255!PUBLICS SAFETY QUADRUPED ROBOT KIT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_SPE8EL26FJ948_9700_SPE8EJ21D0025_9700"
+    },
+    {
+      "date": "2023-09-20",
+      "recipient": "TEXAS A&M TRANSPORTATION INSTITUTE",
+      "state": "TX",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 734554,
+      "agency": "Department of Transportation",
+      "description": "DIGITAL-TWIN ENABLED EXTENDED ACTIVE SAFETY ANALYSIS FOR MIXED TRAFFIC",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_693JJ323C000010_6925_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "GEORGIA TECH RESEARCH CORP",
+      "state": "GA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 700000,
+      "agency": "National Science Foundation",
+      "description": "COOPERATIVE TRANSPORT AND SOCIAL NAVIGATION OF PHYSICAL HUMAN-HUMANOID TEAMING WITH BIDIRECTIONAL COMMUNICATIONS -THE CREATION OF ROBOTS THAT CAN PARTNER SAFELY",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2611346_049"
+    },
+    {
+      "date": "2022-12-09",
+      "recipient": "SCIENCE APPLICATIONS INTERNATIONAL CORPORATION",
+      "state": "VT",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 680000,
+      "agency": "Department of Defense",
+      "description": "HARDWARE-IN-THE-LOOP (HWIL) COMPUTER TECHNOLOGY DEVELOPMENT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA865123FA023_9700_FA865122D1001_9700"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "UNIVERSITY OF NEW MEXICO",
+      "state": "NM",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 671236,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: RESEARCH NETWORK ON COMPUTATIONAL HUMAN-EMBODIED AI INTERACTION MODELS FOR ENGINEERED SYSTEMS -ADVANCES IN ROBOTICS, ARTIFICIAL INTELLIG",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2618854_049"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "THE RESEARCH FOUNDATION FOR THE STATE UNIVERSITY OF NEW YORK",
+      "state": "NY",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 663724,
+      "agency": "National Science Foundation",
+      "description": "CAREER: CONTEXTUAL HUMAN-CONGRUENT AI INTERACTIONS: CRAFTING SHARED MIND-MACHINE REPRESENTATION THROUGH COGNITIVE BEHAVIORAL ARCHITECTURES IN NURSING -FOR ROBOT",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2541391_049"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "IOWA STATE UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+      "state": "IA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 652495,
+      "agency": "National Science Foundation",
+      "description": "DYNAMIC CATCHING AND THROWING BY A HUMANOID EXPLOITING MULTIMODAL SENSING, IMPACT, AND WHOLE-BODY LOCOMOTION -EVERY DAY, PEOPLE CATCH AND/OR THROW OBJECTS WITH ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2616778_049"
+    },
+    {
+      "date": "2026-04-01",
+      "recipient": "THE PENNSYLVANIA STATE UNIVERSITY",
+      "state": "PA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 617816,
+      "agency": "National Science Foundation",
+      "description": "CAREER: DEXTEROUS AERIAL MANIPULATION IN THE WILD VIA PHYSICS-INFUSED INTELLIGENCE -THIS FACULTY EARLY CAREER DEVELOPMENT PROGRAM (CAREER) AWARD WILL SUPPORT RE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2541976_049"
+    },
+    {
+      "date": "2026-04-01",
+      "recipient": "KESTREL INTELLIGENCE, INC.",
+      "state": "ID",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 600000,
+      "agency": "Department of Defense",
+      "description": "COMMERCIAL SOLUTIONS OPENING (CSO) ENTITLED AGENTIC AI FOR OPTIMIZED COLD-REGION SENSING SPECIFICATIONS. (CSO-CRREL-25-0048)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W913E526CA002_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-01-15",
+      "recipient": "UNIVERSITY OF FLORIDA",
+      "state": "FL",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 590807,
+      "agency": "Department of Agriculture",
+      "description": "THE BERRYXPERT PROJECT AIMS TO REVOLUTIONIZE STRAWBERRY PRODUCTION BY DEVELOPING AN INNOVATIVE AUTOMATED RUNNER CUTTING SYSTEM, ADDRESSING A CRITICAL LABOR-INTE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_20266702145824_012"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "AUBURN UNIVERSITY",
+      "state": "AL",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 561467,
+      "agency": "National Science Foundation",
+      "description": "RI: PRINCIPLE-DRIVEN EMBODIED VISION: AUTONOMOUS RADIANCE MANIFOLD EXPLORATION FOR FUNCTIONAL AFFORDANCE DISCOVERY -INTELLIGENT EMBODIED AGENTS, SUCH AS ROBOTS,",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2615771_049"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "GEORGE MASON UNIVERSITY",
+      "state": "VA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 500000,
+      "agency": "National Science Foundation",
+      "description": "CYBERAI INNOVATION: MODERNIZING IOT/EDGE CYBERSECURITY EDUCATION FOR THE EMBODIED AI ERA THROUGH EXPERIENTIAL LEARNING AND RESEARCH -THE RAPID GROWTH OF EMBODIE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2623105_049"
+    },
+    {
+      "date": "2025-09-30",
+      "recipient": "CARNEGIE-MELLON UNIVERSITY",
+      "state": "PA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 499287,
+      "agency": "Department of the Interior",
+      "description": "FEDERAL AGENCY NAME: DEFENSE ADVANCED RESEARCH PROJECTS AGENCY (DARPA), DEFENSE SCIENCES OFFICE (DSO) FUNDING OPPORTUNITY TITLE: YOUNG FACULTY AWARD (YFA) FUNDI",
+      "url": "https://www.usaspending.gov/award/ASST_NON_D25AC00355_014"
+    },
+    {
+      "date": "2026-07-15",
+      "recipient": "THE JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY LLC",
+      "state": "MD",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 489989,
+      "agency": "Department of Defense",
+      "description": "COLLABORATIVE AUTONOMOUS ROBOTIC ENGAGEMENT (CARE) EFFORT UNDER THE JOHN HOPKINS UNIVERSITY (JHU)/APPLIED PHYSICS LABORATORY (APL) UNIVERSITY AFFILIATE RESEARCH",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126FE062_9700_HR001122D0001_9700"
+    },
+    {
+      "date": "2026-09-30",
+      "recipient": "UNIVERSITY OF MASSACHUSETTS LOWELL",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 456721,
+      "agency": "Department of Health and Human Services",
+      "description": "TO PROVIDE RESEARCH AND DEVELOPMENT SERVICES TO DESIGN, DEVELOP, VALIDATE, AND DELIVER AN AI-ASSISTED DIGITAL TWIN PLATFORM FOR PHARMACEUTICAL LYOPHILIZATION PR",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_75F40126C00093_7524_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "NORTHEASTERN UNIVERSITY",
+      "state": "MA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 456638,
+      "agency": "National Science Foundation",
+      "description": "REU SITE: HOME EMBODIED AI AND ROBOT TECHNOLOGY (HEART) UNDERGRADUATE RESEARCH EXPERIENCE -ARTIFICIAL INTELLIGENCE (AI) AND ROBOTICS TECHNOLOGIES HAVE UNDERGONE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2548331_049"
+    },
+    {
+      "date": "2024-12-01",
+      "recipient": "PURDUE UNIVERSITY",
+      "state": "IN",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 448375,
+      "agency": "Department of Defense",
+      "description": "DURIP: HUMANOID ROBOT FOR ROBOTICS LEARNING AND ARTIFICIAL INTELLIGENCE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_N000142512071_097"
+    },
+    {
+      "date": "2027-01-01",
+      "recipient": "TRUSTEES OF DARTMOUTH COLLEGE",
+      "state": "NH",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 405886,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: SHF: SCALABLE CROSS-LAYER CO-DESIGN FOR STABLE MIXED-PRECISION ACCELERATION -THE MOST CONSEQUENTIAL COMPUTING WORKLOADS TODAY ALL FACE S",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2621699_049"
+    },
+    {
+      "date": "2026-08-28",
+      "recipient": "THE TRUSTEES OF THE STEVENS INSTITUTE OF TECHNOLOGY",
+      "state": "NJ",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 404170,
+      "agency": "Department of Defense",
+      "description": "SYSTEMS ENGINEERING RESEARCH CENTER ADVANCING THE UNDERSTANDING AND ADOPTION OF DIGITAL TWINS ACROSS THE DEPARTMENT OF WAR",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HQ003426FE418_9700_HQ003424D0023_9700"
+    },
+    {
+      "date": "2023-07-06",
+      "recipient": "THE PENNSYLVANIA STATE UNIVERSITY",
+      "state": "PA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 404000,
+      "agency": "Department of Defense",
+      "description": "NAVY DIGITAL TWIN(NDT) HALTH MANAGEMENT (PHM) FOR ATTACK SUBMARINES AND UNMMANED UNDERWATER VEHICLE",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0002423F8369_9700_N0002418D6401_9700"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "RESEARCH FOUNDATION FOR THE STATE UNIVERSITY OF NEW YORK, THE",
+      "state": "NY",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 400000,
+      "agency": "National Science Foundation",
+      "description": "EAGER: EXPLORING ROBOT-K9 TEAMING THROUGH CANINE COGNITIVE MODELING AND MULTIMODAL COMMUNICATION -CANINES AND HUMANS TEAM TOGETHER IN A VARIETY OF SITUATIONS, W",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2629882_049"
+    },
+    {
+      "date": "2027-01-01",
+      "recipient": "TRUSTEES OF BOSTON UNIVERSITY",
+      "state": "MA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 394792,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: SHF: SCALABLE CROSS-LAYER CO-DESIGN FOR STABLE MIXED-PRECISION ACCELERATION -THE MOST CONSEQUENTIAL COMPUTING WORKLOADS TODAY ALL FACE S",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2621700_049"
+    },
+    {
+      "date": "2026-09-25",
+      "recipient": "BOSTON DYNAMICS, INC.",
+      "state": "MA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 393222,
+      "agency": "Department of Agriculture",
+      "description": "THE UNMANNED GROUND VEHICLE (UGV) SYSTEM IS A MOBILE ROBOTIC INSPECTION PLATFORM THAT COMBINES AUTONOMOUS NAVIGATION, IMAGING SYSTEMS, AND ONBOARD HIGH PERFORMA",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1232SA26P0484_12H2_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-11",
+      "recipient": "KNEXUS RESEARCH LLC",
+      "state": "DC",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 378092,
+      "agency": "Department of Defense",
+      "description": "THE DIGITAL TWIN WILL ACCURATELY MODEL AND SIMULATE THE PHYSICAL ENVIRONMENTS AND VARIOUS ASSETS WITHIN THE LASR FACILITY, PROVIDING NRL RESEARCHERS WITH AN EAS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0017326F0012_9700_47QTCA21D00F2_4732"
+    },
+    {
+      "date": "2025-01-28",
+      "recipient": "GLOBAL TECHNOLOGY CONNECTION, INC.",
+      "state": "GA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 374999,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "STTR PHASE III - MODEL-BASED ENTERPRISE ARCHITECTURE FOR INSTITUTIONAL MANAGEMENT DIGITAL TWINS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25CA049_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "ARIZONA STATE UNIVERSITY",
+      "state": "AZ",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 370487,
+      "agency": "National Science Foundation",
+      "description": "FRR: GENERATIVE-OPTIMIZATION SYNERGY FOR POLICY IMITATION IN CONTACT-RICH MANIPULATION -ABSTRACT HUMAN HANDS MANIPULATE OBJECTS WITH REMARKABLE SKILL, CONSTANTL",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2548766_049"
+    },
+    {
+      "date": "2026-08-15",
+      "recipient": "GEORGIA TECH RESEARCH CORP",
+      "state": "GA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 360000,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: CPS-FR: A CONTROL-THEORETIC FRAMEWORK FOR RELIABLE AND ROBUST DEEP NEURAL NETWORKS WITH APPLICATION TO SPACE CPS -THIS COLLABORATIVE RES",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2551281_049"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "UNIVERSITY OF WASHINGTON",
+      "state": "WA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 360000,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: LEARNING IN-CONTEXT IMPROVEMENT FOR ROBOTIC SYSTEMS VIA TRAINING-TIME FAILURE SIMULATION -ROBOTS ARE INCREASINGLY PRESENT IN FACTORIES, ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2535891_049"
+    },
+    {
+      "date": "2026-07-15",
+      "recipient": "UNIVERSITY OF ILLINOIS",
+      "state": "IL",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 356787,
+      "agency": "National Science Foundation",
+      "description": "CAREER: SHAPING EMBODIED INTELLIGENCE THROUGH LANGUAGE-GUIDED INTROSPECTION -ARTIFICIAL INTELLIGENCE (AI) SYSTEMS ARE INCREASINGLY DEPLOYED IN REAL-WORLD PHYSIC",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2542328_049"
+    },
+    {
+      "date": "2024-03-01",
+      "recipient": "UNIVERSITY OF CALIFORNIA, LOS ANGELES",
+      "state": "CA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 356699,
+      "agency": "National Science Foundation",
+      "description": "CAREER: LEARNING GENERALIZABLE AND INTERPRETABLE EMBODIED AI WITH HUMAN PRIORS -THIS RESEARCH AIMS TO LEVERAGE HUMAN INPUT TO FACILITATE LEARNING GENERALIZABLE ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2339769_049"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "REGENTS OF THE UNIVERSITY OF MICHIGAN",
+      "state": "MI",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 356515,
+      "agency": "National Science Foundation",
+      "description": "EAGER: TOWARD END-TO-END CONTROL FOR ROBOTIC LOWER-LIMB PROSTHESES WITH A VALIDATED SIMULATION APPROACH -THE LONG-TERM OBJECTIVE OF THIS PROJECT IS TO LEVERAGE ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2633025_049"
+    },
+    {
+      "date": "2026-03-23",
+      "recipient": "RIVERSIDE RESEARCH INSTITUTE",
+      "state": "VA",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 353069,
+      "agency": "Department of Defense",
+      "description": "ADAPTIVE FUSION, ANALYSIS + REASONING OF MULTI-SOURCE DATA (AFAR) FOCUS AREA D1 AGENTIC AI WORKFLOWS FOR DYNAMIC OPERATIONAL CONTEXTS (AWARD) MULTI-AGENT AGENTI",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA875026CB007_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-07-22",
+      "recipient": "ZEUS AI, INC.",
+      "state": "MA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 350000,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "SBIR PHASE III CONTRACT #80NSSC25C0437 ENTITLED \"A REGIONAL AIR QUALITY DIGITAL TWIN USING EARTHNET WITH SATELLITE AND AIRBORNE DATA ASSIMILATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0437_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-08-15",
+      "recipient": "UNIVERSITY OF NEW MEXICO",
+      "state": "NM",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 320000,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: CPS-FR: A CONTROL-THEORETIC FRAMEWORK FOR RELIABLE AND ROBUST DEEP NEURAL NETWORKS WITH APPLICATION TO SPACE CPS -THIS COLLABORATIVE RES",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2551283_049"
+    },
+    {
+      "date": "2026-08-15",
+      "recipient": "THE LELAND STANFORD JUNIOR UNIVERSITY",
+      "state": "CA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 320000,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: CPS-FR: A CONTROL-THEORETIC FRAMEWORK FOR RELIABLE AND ROBUST DEEP NEURAL NETWORKS WITH APPLICATION TO SPACE CPS -THIS COLLABORATIVE RES",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2551282_049"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "UNIVERSITY OF TEXAS AT AUSTIN",
+      "state": "TX",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 320000,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: LEARNING IN-CONTEXT IMPROVEMENT FOR ROBOTIC SYSTEMS VIA TRAINING-TIME FAILURE SIMULATION -ROBOTS ARE INCREASINGLY PRESENT IN FACTORIES, ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2535892_049"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "IOWA STATE UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+      "state": "IA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 315818,
+      "agency": "National Science Foundation",
+      "description": "CPS-FR: A STATISTICAL FRAMEWORK FOR REPEATABLE CPS PERFORMANCE ASSESSMENT -MODERN TRANSPORTATION, MANUFACTURING, AND SERVICE TECHNOLOGIES INCREASINGLY RELY ON S",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2550813_049"
+    },
+    {
+      "date": "2026-10-15",
+      "recipient": "UNIVERSITY OF NEW MEXICO",
+      "state": "NM",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 314390,
+      "agency": "Department of Transportation",
+      "description": "THIS STUDY WILL DEVELOP A DIGITAL TWIN (DT) METHODOLOGY FOR RAILCARS AND THEIR COMPONENTS TO INCREASE SAFETY ON RAILROADS ACROSS THE NETWORK AND TO ASSIST INSPE",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_693JJ626C000033_6930_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-15",
+      "recipient": "SUFFICIENTLY ADVANCED, INC.",
+      "state": "CA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 312500,
+      "agency": "National Science Foundation",
+      "description": "SBIR PHASE II: AI GENERATED ROBOTIC BEHAVIOR -THE BROADER IMPACT OF THIS SMALL BUSINESS INNOVATION RESEARCH (SBIR) PHASE II PROJECT WILL BE A DOMESTIC AUTOMATIO",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2537458_049"
+    },
+    {
+      "date": "2026-07-15",
+      "recipient": "PARALLEL ROBOTICS INC.",
+      "state": "MI",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 305000,
+      "agency": "National Science Foundation",
+      "description": "SBIR PHASE I: A NOVEL ARCHITECTURE FOR BLENDING HUMAN POWER AND COMPUTER CONTROL IN SURGICAL ROBOTS -THE BROADER IMPACT/COMMERCIAL POTENTIAL OF THIS SMALL BUSIN",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2507711_049"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "THE UNIVERSITY OF CENTRAL FLORIDA BOARD OF TRUSTEES",
+      "state": "FL",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 300461,
+      "agency": "National Science Foundation",
+      "description": "THEORETICAL FOUNDATIONS OF LONG-TERM REINFORCEMENT LEARNING UNDER UNCERTAINTY -REINFORCEMENT LEARNING HAS ACHIEVED REMARKABLE SUCCESS IN SIMULATED DECISION-MAKI",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2621991_049"
+    },
+    {
+      "date": "2026-07-16",
+      "recipient": "ZOZUDE LLC",
+      "state": "CA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 300000,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "NASA DEEP SPACE AUTONOMOUS ROBOTICS CHALLENGE",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC026F0064_8000_80JSC025D0055_8000"
+    },
+    {
+      "date": "2026-07-15",
+      "recipient": "REDWIRE SPACE TECHNOLOGIES, INC.",
+      "state": "IN",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 300000,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "ISS: GRAVITY-DEPENDENCE OF DENSE GRANULAR FLOWS: EXPERIMENTS AND DIGITAL TWINS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC026F0063_8000_80JSC025D0070_8000"
+    },
+    {
+      "date": "2024-10-01",
+      "recipient": "IRRADIANT SENSING CORPORATION",
+      "state": "CO",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 295000,
+      "agency": "National Science Foundation",
+      "description": "STTR PHASE I: NOVEL FLUORESCENCE-BASED FORCE SENSOR FOR HIGH-RESOLUTION TACTILE SENSING -THE BROADER IMPACT/COMMERCIAL IMPACTS OF THIS SMALL BUSINESS TECHNOLOGY",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2432516_049"
+    },
+    {
+      "date": "2023-01-01",
+      "recipient": "THE UNIVERSITY OF SOUTHERN MISSISSIPPI",
+      "state": "CA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 250886,
+      "agency": "National Science Foundation",
+      "description": "RII TRACK-4: NSF: OBTAINING DATA SCIENCE EXPERTISE TO ENABLE RAPID DATA DRIVEN MATERIAL DISCOVERY -DESIGNING NEW MATERIALS FOR ADVANCED APPLICATIONS, DESPITE BE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2229686_049"
+    },
+    {
+      "date": "2026-09-14",
+      "recipient": "CROWDPLAT, INC.",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 250000,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "BIOLOGICAL AND PHYSICAL SCIENCES (BPS) DIGITAL TWIN CHALLENGE: PREDICTING HUMAN RESPONSE TO DEEP SPACE",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC026F0092_8000_80JSC025D0040_8000"
+    },
+    {
+      "date": "2026-04-13",
+      "recipient": "APTIMA INC",
+      "state": "MA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 250000,
+      "agency": "Department of Defense",
+      "description": "TO DEVELOP MECHANICS AND UNCERTAINTY-DRIVEN STEPPING FOR KNOWLEDGE INTEGRATION AND PROPRIOCEPTIVE POLICY EFFICIENT ROBOTICS (MUDSKIPPER), WHICH IS A COMPREHENSI",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA153_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-25",
+      "recipient": "INFOBEYOND TECHNOLOGY LLC",
+      "state": "KY",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 250000,
+      "agency": "Department of Defense",
+      "description": "SBIR PHI TOPIC A254-042 FOR MECHANICS AND CONTROL OF AUTONOMOUS LEGGED ROBOTIC SYSTEMS IN MUD",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA188_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-25",
+      "recipient": "INTELLISENSE SYSTEMS INC",
+      "state": "CA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 249988,
+      "agency": "Department of Defense",
+      "description": "MECHANICS AND CONTROL OF AUTONOMOUS LEGGED ROBOTIC SYSTEMS IN MUD",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA191_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-04-13",
+      "recipient": "OFFROAD AUTONOMY INC",
+      "state": "CA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 249931,
+      "agency": "Department of Defense",
+      "description": "TO DEVELOP AN APPROACH FOR MUD ADAPTIVE LOCOMOTION (MAL) ENABLING QUADRUPED ROBOTS TO SAFELY AND EFFICIENTLY LOCOMOTE THROUGH DIFFERENT MUDDY TERRAIN.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA154_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-08-24",
+      "recipient": "ASK SAGE, INC.",
+      "state": "IN",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 242500,
+      "agency": "Department of Defense",
+      "description": "ASK SAGE TOKENS TO FIELD FULL, INTEGRATED AGENTIC AI ON TOP-TIER, GOVERNMENT-AUTHORIZED FRONTIER MODELS FOR SSO OPERATIONS BOTH CURRENT AND FUTURE TASKS AND RES",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W9124D26FA346_9700_W9128Z25DA001_9700"
+    },
+    {
+      "date": "2026-09-25",
+      "recipient": "THE TRUSTEES OF THE STEVENS INSTITUTE OF TECHNOLOGY",
+      "state": "NJ",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 232935,
+      "agency": "Department of Defense",
+      "description": "WRT-2619 DEVELOPMENT OF MANEUVERING SIMULATION TOOLS FOR UNMANNED SURFACE VEHICLE DIGITAL TWIN MODEL",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_HQ003426FE589_9700_HQ003424D0023_9700"
+    },
+    {
+      "date": "2026-09-30",
+      "recipient": "QUALTECH SYSTEMS, INC.",
+      "state": "CT",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 225000,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "SBIR PHASE I ORBIT-AFR: ONBOARD RESILIENCE AND BEHAVIOR-INFERENCE WITH INTEGRATED TEAMS DIGITAL-TWIN FOR AUTONOMOUS FAULT RESPONSE AND RECOVERY",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0383_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2017-08-24",
+      "recipient": "MODERN TECHNOLOGY SOLUTIONS, INC.",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 225000,
+      "agency": "Department of Defense",
+      "description": "IGF::OT::IGF THIS ORDER PROVIDES BY PROVIDING SUBJECT MATTER EXPERTISE AND PRODUCT DEVELOPMENT IN THE AREAS OF DIGITAL SIMULATION FRAMEWORKS, DOMAIN AND COMMON ",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_0014_9700_W31P4Q16D0017_9700"
+    },
+    {
+      "date": "2026-09-30",
+      "recipient": "NORTH AMERICAN MANUFACTURING PROS LLC",
+      "state": "AL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 224985,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "SBIR PHASE I AI/ML-AUGMENTED DIGITAL TWIN WITH IN-SITU PROCESS MONITORING FOR ACCELERATED LASER POWDER BED FUSION (L-PBF) QUALIFICATION OF GRX-810",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0281_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-30",
+      "recipient": "ALBATROSS LLC",
+      "state": "VA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 224185,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "SBIR PHASE I LUNANET - ROBOLINK 5G/NTN-ENABLED ROBOTIC MANIPULATION AND AUTONOMOUS SURFACE OPERATIONS FOR LUNAR AND PLANETARY EXPLORATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0196_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-08-13",
+      "recipient": "EWA GOVERNMENT SYSTEMS, INC.",
+      "state": "VA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 210000,
+      "agency": "Department of Defense",
+      "description": "DYNAMIC OPTIMIZATION FOR DEFENSE OF GROUND BASES USING ELECTROMAGNETIC WARFARE) DODGEBALL HARDWARE-IN-THE-LOOP (HWIL) VALIDATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX25CA010_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-08-01",
+      "recipient": "CHAKRA CONSULTING, INC.",
+      "state": "MD",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 207278,
+      "agency": "Department of Commerce",
+      "description": "AI-BASED VIDEO ANALYSIS AND AGENTIC AI INFRASTRUCTURE SUPPORT -  OU77-FY26-014-NEW",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26FNB770091_1341_1333ND21DNB770020_1341"
+    },
+    {
+      "date": "2025-07-08",
+      "recipient": "SENTINEL DEVICES LLC",
+      "state": "GA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 205465,
+      "agency": "Department of Energy",
+      "description": "CYBER-PHYSICAL AI FOR RESILIENT MONITORING",
+      "url": "https://www.usaspending.gov/award/ASST_NON_DESC0026167_089"
+    },
+    {
+      "date": "2025-09-30",
+      "recipient": "SIEMENS INDUSTRY SOFTWARE INC.",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 199779,
+      "agency": "Department of Health and Human Services",
+      "description": "INTEGRATION PLATFORM OF PATS AND DIGITAL TWIN FOR LYOPHILIZATION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_75F40125P00306_7524_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "UNIVERSITY OF WEST FLORIDA",
+      "state": "FL",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 196215,
+      "agency": "National Science Foundation",
+      "description": "ERI: ROBOTIC SYSTEM FOR MANIPULATION OF BIOLOGICAL CELLS AND OTHER MICROSCOPIC OBJECTS -IN RECENT YEARS, MANIPULATION OF CELLS AND MICROSCALE OBJECTS HAS RECEIV",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2553194_049"
+    },
+    {
+      "date": "2026-08-26",
+      "recipient": "STORSOFT TECHNOLOGY CORP",
+      "state": "MS",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 195930,
+      "agency": "Department of Commerce",
+      "description": "OU77-FY26-213-NEWPROCUREMENT OF HIGH-SPEED STORAGE FOR GENERATIVE AI EVALUATIONS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26FNB770193_1341_NNG15SD89B_8000"
+    },
+    {
+      "date": "2024-07-26",
+      "recipient": "ARROW TECH ASSOCIATES, INC.",
+      "state": "VT",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 176193,
+      "agency": "Department of Defense",
+      "description": "REAL-TIME MAGNETIC FIELD GENERATOR FOR HARDWARE-IN-THE-LOOP TESTING PHASE I",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA865124PB013_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-03-24",
+      "recipient": "CONTINUUM DYNAMICS INC",
+      "state": "NJ",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 174854,
+      "agency": "Department of Defense",
+      "description": "RESEARCH AND DEVELOPMENT SERVICES IN ACCORDANCE WTIH THE CONTRACTOR'S PHASE I PROPOSAL ENTITLED \"ENHANCING NAVY SUSTAINMENT WITH INTEGRATED DIGITAL TWIN SOLUTIO",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0002425CS082_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-09",
+      "recipient": "PROMETHEUS COMPUTING, LLC",
+      "state": "NC",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 171053,
+      "agency": "Department of Commerce",
+      "description": "MULTIMODAL DIGITAL TWIN GENERATION AND RF ANALYSIS SUPPORT OU67-FY26-143-NEW",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26FNB670060_1341_1333ND21DNB770022_1341"
+    },
+    {
+      "date": "2026-07-01",
+      "recipient": "UNIVERSITY OF GEORGIA RESEARCH FOUNDATION, INC.",
+      "state": "GA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 170834,
+      "agency": "Department of Agriculture",
+      "description": "THE U.S. BERRY INDUSTRY HAS EXPERIENCED RAPID GROWTH IN THE PAST SEVERAL DECADES AND ACCOUNTED FOR 22.1% OF THE FRUIT MARKET WITH A TOTAL VALUE OF $7.5 BILLION ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_20246702146427_012"
+    },
+    {
+      "date": "2026-04-01",
+      "recipient": "LOUISIANA TECH UNIVERSITY",
+      "state": "LA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 163896,
+      "agency": "National Science Foundation",
+      "description": "CRII: FRR: INTELLIGENT GROUND MOBILE ROBOTS INTEGRATING VISUAL AND OLFACTORY SENSING FOR INDOOR ODOR, GAS, AND VOC SOURCE LOCALIZATION -THIS PROJECT AIMS TO DEV",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2451631_049"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "VANDERBILT UNIVERSITY",
+      "state": "TN",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 151766,
+      "agency": "National Science Foundation",
+      "description": "CONFERENCE: NSF CISE CPS WORKSHOP: A ROADMAP FOR AI-ENABLED CPS AND THE EMERGING DIMENSIONS OF INTELLIGENT CONTROL -THIS PROJECT BRINGS TOGETHER ABOUT 50 LEADIN",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2638589_049"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "UNIVERSITY OF WEST FLORIDA",
+      "state": "FL",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 150443,
+      "agency": "National Science Foundation",
+      "description": "ERI: DISCRETE VARIABLE STIFFNESS GRIPPERS FOR SAFE AND SUSTAINABLE MARINE HARVESTING -THIS ENGINEERING RESEARCH INITIATION (ERI) AWARD WILL ADVANCE FUNDAMENTAL ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2553491_049"
+    },
+    {
+      "date": "2025-09-29",
+      "recipient": "DEEPSPACE TECHNOLOGIES INC",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 149997,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "LUNAR DIGITAL TWIN",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0186_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-09-29",
+      "recipient": "ALARISPRO, INC.",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 149410,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "SBIR I AI-ENHANCED DIGITAL TWIN FRAMEWORK FOR UAS COMPONENT RELIABILITY IN SUPPORT OF IN-TIME AVIATION SAFETY MANAGEMENT SYSTEMS (IASMS)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0128_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-18",
+      "recipient": "WESTWOOD ROBOTICS CORPORATION",
+      "state": "CA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 145780,
+      "agency": "Department of Commerce",
+      "description": "OU73-FY26-079-NEWPROCUREMENT OF HUMANOID ROBOT FOR NIST EL",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB730572_1341_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-08-20",
+      "recipient": "INTELLISENSE SYSTEMS INC",
+      "state": "CA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 139964,
+      "agency": "Department of Defense",
+      "description": "COMPREHENSIVE INTELLIGENT VALIDATION FRAMEWORK FOR DIGITAL TWINS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA930225P0082_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-03-05",
+      "recipient": "ARCH SYSTEMS LLC",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 139956,
+      "agency": "Department of Defense",
+      "description": "TWINTRAP: AI/ML-ENABLED DIGITAL TWIN DECOY NETWORKS FOR ADVANCED CYBER DECEPTION AND THREAT ENGAGEMENT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA700026P0026_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-05-06",
+      "recipient": "UNIVERSITY OF TEXAS AT AUSTIN",
+      "state": "TX",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 125000,
+      "agency": "Department of Defense",
+      "description": "SUBMARINE DIGITAL TWIN SYSTEMS ENGINEERING AND TECHNICAL SUPPORT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0002426F8514_9700_N0002417D6421_9700"
+    },
+    {
+      "date": "2023-09-21",
+      "recipient": "NATION HEALTH LLC",
+      "state": "CA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 115300,
+      "agency": "Department of Health and Human Services",
+      "description": "ADIBOT-A UVC AUTONOMOUS ROBOT FOR THE FORT YUMA SERVICE UNIT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_75H71223P00209_7527_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "CORNELL UNIVERSITY",
+      "state": "NY",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 100964,
+      "agency": "National Science Foundation",
+      "description": "COLLABORATIVE RESEARCH: RESEARCH NETWORK ON COMPUTATIONAL HUMAN-EMBODIED AI INTERACTION MODELS FOR ENGINEERED SYSTEMS -ADVANCES IN ROBOTICS, ARTIFICIAL INTELLIG",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2618855_049"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "CARNEGIE-MELLON UNIVERSITY",
+      "state": "PA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 99999,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE: THE PURPOSE OF THIS GRANT IS TO CREATE A NOVEL PHYSICAL AI MODEL THAT CAN RAPIDLY LEARN AND EXECUTE NEW INDUSTRIAL INSERTION OPERATIONS WITH A ROBOT.AC",
+      "url": "https://www.usaspending.gov/award/ASST_NON_70NANB26H359_013"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "CARNEGIE-MELLON UNIVERSITY",
+      "state": "PA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 99999,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE: THE PURPOSE OF THIS GRANT IS TO DEVELOP SEVERAL GENERAL-PURPOSE DESIGN IMPROVEMENTS TO PHYSICAL AI MODELS THAT CAN IMPROVE THEIR USABILITY AND ADOPTION",
+      "url": "https://www.usaspending.gov/award/ASST_NON_70NANB26H352_013"
+    },
+    {
+      "date": "2025-10-01",
+      "recipient": "CARNEGIE-MELLON UNIVERSITY",
+      "state": "PA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 99999,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE: THE PURPOSE OF THIS GRANT IS TO DEVELOP AN ARTIFICIAL INTELLIGENCE (AI) FOUNDATION MODEL THAN CAN BE RAPIDLY ADAPTED FOR COMPLETING A WIDE VARIETY OF R",
+      "url": "https://www.usaspending.gov/award/ASST_NON_70NANB25H123_013"
+    },
+    {
+      "date": "2027-01-01",
+      "recipient": "IOWA STATE UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+      "state": "IA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 99323,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE: THE PURPOSE OF THIS GRANT IS TO DEVELOP A THEORETICAL FRAMEWORK FOR APPLYING TEST METHOD-BASED EVALUATIONS TO CASCADE-STRUCTURED ROBOTIC SYSTEMS (SYSTE",
+      "url": "https://www.usaspending.gov/award/ASST_NON_70NANB26H354_013"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "UNIVERSITY OF MASSACHUSETTS LOWELL",
+      "state": "MA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 97553,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE: THE PURPOSE OF THIS GRANT IS TO CREATE A DATA GENERATION PIPELINE AND DATASET THAT CAN BE USED TO BUILD MANUFACTURING-RELEVANT PERFORMANCE BENCHMARKS F",
+      "url": "https://www.usaspending.gov/award/ASST_NON_70NANB26H351_013"
+    },
+    {
+      "date": "2026-09-16",
+      "recipient": "8-KOI INC",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 94888,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "ELECTRICAL BLANKET PURCHASE AGREEMENT CALL FOR CAMERA INSTALL DIGITAL TWIN POWER AT KENNEDY SPACE CENTER.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80KSC026FA054_8000_80KSC024AA002_8000"
+    },
+    {
+      "date": "2026-10-01",
+      "recipient": "PROSPICIENCE, LLC.",
+      "state": "MD",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 94171,
+      "agency": "Department of Commerce",
+      "description": "PURPOSE: THE PURPOSE OF THIS GRANT IS TO DISSEMINATE INITIAL TEST METHODS FOR EVALUATING THE RELIABILITY OF HUMANOID MOBILITY AND MANIPULATION TO INDUSTRY AND A",
+      "url": "https://www.usaspending.gov/award/ASST_NON_70NANB26H340_013"
+    },
+    {
+      "date": "2026-04-24",
+      "recipient": "GHOST ROBOTICS CORPORATION",
+      "state": "NM",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 78000,
+      "agency": "Department of Defense",
+      "description": "1 YEAR VISION 60 WARRANTY PACKAGE FOR TWO (2) SECURITY FORCES GHOST ROBOTICS QUADRUPEDAL UNMANNED GROUND VEHICLES.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA480126C0004_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-06-30",
+      "recipient": "PARASANTI INC",
+      "state": "TX",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 74869,
+      "agency": "Department of Defense",
+      "description": "JARVIS - AGENTIC AI FOR SENSOR FUSION",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0151_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-06-24",
+      "recipient": "AD HOC RESEARCH ASSOCIATES LLC",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 74636,
+      "agency": "Department of Defense",
+      "description": "CLOSING THE AIR FORCE LOGISTICS READINESS GAP: ARTIFICIAL INTELLIGENCE (AI) DRIVEN DIGITAL TWINS FOR PREDICTIVE, TRUSTED DECISION SUPPORT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0086_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-07-13",
+      "recipient": "NAURAVA TECHNOLOGIES INC.",
+      "state": "MA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 74621,
+      "agency": "Department of Defense",
+      "description": "AUTOMATED INSPECTION REPORTS WITH PHYSICS-INFORMED DIGITAL TWINS FOR AEROSPACE COMPOSITES",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0085_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-12-19",
+      "recipient": "ATLANTIC DIVING SUPPLY, INC.",
+      "state": "VA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 70200,
+      "agency": "Department of Defense",
+      "description": "4570342399!SIMVENTIONS AUTONOMOUS ROBOT SUPPORT SYS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_SPE8EL26F10ZS_9700_SPE8EJ21D0020_9700"
+    },
+    {
+      "date": "2023-11-15",
+      "recipient": "MISSISSIPPI STATE UNIVERSITY",
+      "state": "MS",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 67536,
+      "agency": "Department of Agriculture",
+      "description": "** AWARDS ISSUED PRIOR TO JANUARY 20, 2025, WERE FUNDED UNDER PREVIOUS ADMINISTRATIONS AND MAY NOT REFLECT THE PRIORITIES AND POLICIES OF THE CURRENT ADMINISTRA",
+      "url": "https://www.usaspending.gov/award/ASST_NON_20246702141439_012"
+    },
+    {
+      "date": "2025-06-18",
+      "recipient": "ARIZONA STATE UNIVERSITY",
+      "state": "AZ",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 66035,
+      "agency": "Department of Defense",
+      "description": "UNMANNED GROUND VEHICLES ALGORITHMS.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N6600125P6224_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2027-01-01",
+      "recipient": "CHAKRA CONSULTING, INC.",
+      "state": "MD",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 65322,
+      "agency": "Department of Commerce",
+      "description": "OU77-FY27-126-NEW - THE PURPOSE OF THIS REQUIREMENT IS TO PROVIDE SERVICES TO SUPPORT THE EVALUATION INFRASTRUCTURE OF NIST HUMAN LANGUAGE TECHNOLOGIES (HLT) AN",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND27F0010_1341_1333ND21DNB770020_1341"
+    },
+    {
+      "date": "2026-06-30",
+      "recipient": "TENNANT SALES AND SERVICE COMPANY",
+      "state": "IN",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 61238,
+      "agency": "Department of Defense",
+      "description": "THE PURPOSE OF THIS DELIVERY ORDER IS FOR THE PROCUREMENT OF A MID-SIZED AUTONOMOUS ROBOTIC FLOOR SCRUBBER.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_FA465426F0010_9700_GS07F098CA_4732"
+    },
+    {
+      "date": "2025-07-25",
+      "recipient": "AUGUST SCHELL ENTERPRISES, INC.",
+      "state": "VA",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 59975,
+      "agency": "Department of the Interior",
+      "description": "ACHP REQUIRES SNORKEL AI DEVELOPMENT PLATFORM SOFTWARE WHICH PROVIDES A FULLY INTEGRATED PLATFORM SUPPORTING A BROAD SUITE OF AI DEVELOPMENT USE CASES INCLUDING",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_140D0425F0656_1406_NNG15SD80B_8000"
+    },
+    {
+      "date": "2026-09-29",
+      "recipient": "ENTERPRISE TECHNOLOGY SOLUTIONS, INC.",
+      "state": "AL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 57181,
+      "agency": "Department of Defense",
+      "description": "REAL-TIME INNOVATIONS (RTI) IS A SOFTWARE SUITE OF TOOLS USED TO SUPPORT THE HARDWARE-IN-THE-LOOP (HWIL) AVIATION SYSTEM INTEGRATION LAB (AVNSIL) FLIGHT SIMULAT",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W9124P26FA666_9700_W52P1J20D0049_9700"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "OREGON STATE UNIVERSITY",
+      "state": "OR",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 50000,
+      "agency": "National Science Foundation",
+      "description": "I-CORPS: TRANSLATION POTENTIAL OF AN ARTIFICIAL INTELLIGENCE (AI)-ENABLED AUTONOMOUS SUBSEA CONNECTION SYSTEM -THIS I-CORPS PROJECT IS BASED ON THE DEVELOPMENT ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2630730_049"
+    },
+    {
+      "date": "2026-07-15",
+      "recipient": "GEORGIA SOUTHERN UNIVERSITY RESEARCH & SERVICE FOUNDATION INC",
+      "state": "GA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 49661,
+      "agency": "National Science Foundation",
+      "description": "NSF FF: PLANNING: A DATA EXPLORATION AND STORYTELLING TOOL FOR SCIENCE CLASSROOMS -THIS FINDERS FOUNDRY AWARD SUPPORTS THE CREATION OF A TOOL FOR STUDENTS TO IN",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2627588_049"
+    },
+    {
+      "date": "2026-06-01",
+      "recipient": "UNIVERSITY OF MARYLAND, COLLEGE PARK",
+      "state": "MD",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 49600,
+      "agency": "National Science Foundation",
+      "description": "CONFERENCE: SYMPOSIUM ON CLOSING STRATEGY GAPS FOR THE FUTURE OF AI INFRASTRUCTURE -THIS PROJECT SUPPORTS A SYMPOSIUM ON CLOSING CRITICAL STRATEGY GAPS FOR THE ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2619116_049"
+    },
+    {
+      "date": "2026-09-01",
+      "recipient": "TRUSTEES OF BOSTON COLLEGE",
+      "state": "MA",
+      "slice": "Robotics Sim Grants SBIR",
+      "value_usd": 48689,
+      "agency": "National Science Foundation",
+      "description": "NSF FF: PLANNING: THE HOME-TO-SCHOOL AI BRIDGE: DEMOCRATIZING AI LITERACY THROUGH PHYSICAL COMPUTING -THIS FINDERS FOUNDRY AWARD IMPROVES HIGH SCHOOL STUDENTS' ",
+      "url": "https://www.usaspending.gov/award/ASST_NON_2627855_049"
+    },
+    {
+      "date": "2026-09-10",
+      "recipient": "TRUEINSIGHT LLC",
+      "state": "MD",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 43425,
+      "agency": "Department of Commerce",
+      "description": "OU73-FY26-130-NEW. INTEGRATED SIMULATION, DIGITAL TWIN, AND DATA ANALYTICS PLATFORM, ALTAIR LICENSES.",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB730468_1341_-NONE-_-NONE-"
+    },
+    {
+      "date": "2024-08-09",
+      "recipient": "ARCADUS LLC",
+      "state": "TN",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 42721,
+      "agency": "Department of Commerce",
+      "description": "PROVIDE SERVICES TO EXACT REPLICA OF A SPACE AT A SPECIFIC MOMENT IN TIME, A MATTERPORT DIGITAL TWIN ALLOWS FOR EASY AND ACCURATE DOCUMENTATION, INCLUDING MEASU",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333MK24P0166_1330_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-07-31",
+      "recipient": "COMMANDER PROPERTIES, INC.",
+      "state": "MA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 41580,
+      "agency": "Smithsonian Institution",
+      "description": "SERVICES: LODGING FOR LIVING EARTH DIGITAL TWIN WORKSHOP",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_33131226P00540214_3300_-NONE-_-NONE-"
+    },
+    {
+      "date": "2025-07-31",
+      "recipient": "ROCKWELL AUTOMATION, INC.",
+      "state": "MD",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 38745,
+      "agency": "Department of Defense",
+      "description": "JACKAL UNMANNED GROUND VEHICLE (UGV) PLATFORMS AND OUTDOOR NAVIGATION SENSORS",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX25PA056_9700_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-24",
+      "recipient": "OXIDATION TECHNOLOGIES, LLC",
+      "state": "IA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 31750,
+      "agency": "Department of Commerce",
+      "description": "ROBOTIC MANIPULATION, TELEOPERATION AI PLATFORM - OU73-FY26-091-NEW",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB730607_1341_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-05-21",
+      "recipient": "BONSAI ROBOTICS INC",
+      "state": "CA",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 29778,
+      "agency": "Department of Agriculture",
+      "description": "AUTONOMOUS ROBOTIC MOBILE PLATFORM.  (UNMANNED GROUND VEHICLE - UGV)",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1232SA26P0273_12H2_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-22",
+      "recipient": "SUNCORE DISTRIBUTION LLC",
+      "state": "TX",
+      "slice": "Robotics PhysicalAI Contracts",
+      "value_usd": 28965,
+      "agency": "Department of Commerce",
+      "description": "ROBOTIC MANIPULATION, TELEOPERATION AI PLATFORM - OU73-FY26-091-NEW",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB730519_1341_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-09-07",
+      "recipient": "MISCELLANEOUS FOREIGN AWARDEES",
+      "state": "EGY",
+      "slice": "AI Eval Agentic Contracts",
+      "value_usd": 26194,
+      "agency": "Department of State",
+      "description": "CAI PDS ACC AGENTIC AI BOOTCAMP",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_19EG3026P1188_1900_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-11-18",
+      "recipient": "EMBRY-RIDDLE AERONAUTICAL UNIVERSITY, INC.",
+      "state": "FL",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 25428,
+      "agency": "National Aeronautics and Space Administration",
+      "description": "COMPLETION, VALIDATION, AND SPACEPORT DIGITAL TWIN (SDT) INTEGRATION OF THE EXISTING PROTOTYPE SUMO-BASED SPACEPORT TRAFFIC MODEL IN SUPPORT OF NASA KENNEDY SPA",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC27P0258_8000_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-04-29",
+      "recipient": "ASS MONDIALE DE LA ROUTE",
+      "state": "KY",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 25000,
+      "agency": "Department of Transportation",
+      "description": "FHWA CO-SPONSORSHIP THROUGH A SUPPLEMENTAL CONTRIBUTION TO PIARC TO SUPPORT THE SPECIAL PROJECT ON DIGITAL TWINS GLOBAL PROGRESS: REAL-WORLD PRACTICES AND OUTCO",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_693JJ326P000010_6925_-NONE-_-NONE-"
+    },
+    {
+      "date": "2026-07-31",
+      "recipient": "PRESIDENT AND FELLOWS OF HARVARD COLLEGE",
+      "state": "MA",
+      "slice": "Sim DigitalTwin Contracts",
+      "value_usd": 25000,
+      "agency": "Smithsonian Institution",
+      "description": "SERVICES: LIVING EARTH DIGITAL TWIN INNOVATION WORKSHOP",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_33131226P00540802_3300_-NONE-_-NONE-"
+    }
+  ],
+  "lead_time_audit": [
+    {
+      "company": "Ultra Robotics Corp. (NYC)",
+      "registry": "SEC Form D: Aug 21, 2026 ($57.09M sold of $62.09M)",
+      "press": "Public Series A press hit Oct 2026 ($50M Series A / $62M total)",
+      "verdict": "+40 to 70 days ahead of press",
+      "category": "ahead_press"
+    },
+    {
+      "company": "Cypher Robotics Inc. (Waterloo, ON)",
+      "registry": "Canada contracts.csv: Dec 23, 2025 ($2.54M CAD ISED research)",
+      "press": "Zero press articles anywhere; only open canada.ca procurement row",
+      "verdict": "Permanent stealth (no PR)",
+      "category": "stealth"
+    },
+    {
+      "company": "Mondio Robotics, Inc. (San Antonio, TX)",
+      "registry": "SEC Form D: Dec 18, 2026 ($50K of $200K)",
+      "press": "Zero web results (search engines autocorrect to unrelated Mondo Robotics)",
+      "verdict": "Ahead of search & press",
+      "category": "stealth"
+    },
+    {
+      "company": "Andromeda Robotics, Inc. (San Francisco, CA)",
+      "registry": "SEC Form D: Nov 13, 2026 ($30.02M sold of $75.00M)",
+      "press": "No major PR cycle; Dealroom & trackers mirrored the Form D within 24-72h",
+      "verdict": "Ahead of PR; parity with paid DBs ($0 vs $25K/yr)",
+      "category": "parity"
+    },
+    {
+      "company": "Parallel Robotics, Inc. (Ann Arbor, MI)",
+      "registry": "SEC Form D: Sep 21, 2026 ($7.31M sold) + $305K NSF Phase I",
+      "press": "No standalone press release; mirrored by PitchBook & Form-D trackers",
+      "verdict": "Ahead of PR; parity with paid DBs",
+      "category": "parity"
+    },
+    {
+      "company": "Luminous Robotics, Inc. (Boston, MA)",
+      "registry": "SEC Form D: Oct 21, 2026 ($2.40M sold of $7.00M)",
+      "press": "No US equity press release (separate news covered Australian ARENA grant)",
+      "verdict": "Ahead of US equity PR",
+      "category": "parity"
+    },
+    {
+      "company": "Locus Robotics Corp. (Wilmington, MA)",
+      "registry": "SEC Form D: Aug 24, 2026 ($41.60M Series G)",
+      "press": "Covered by FinSMEs in late Aug / early Sep 2026",
+      "verdict": "Counter-example: only 5-15 days lead",
+      "category": "counter"
+    },
+    {
+      "company": "FireFly Robotics, Inc. (Salt Lake City, UT)",
+      "registry": "SEC Form D: Oct 13, 2026 ($3.40M share sales)",
+      "press": "Nasdaq direct-listing S-1 news hit in Oct 2026",
+      "verdict": "Counter-example: 0-15 days lead",
+      "category": "counter"
+    }
+  ]
+}

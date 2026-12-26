@@ -19,6 +19,7 @@ import SocialLinks from './SocialLinks.vue';
 					:to="label === 'Home' ? '/' : '/' + label.toLowerCase()"
 					>{{ label }}</SiteLink
 				>
+				<a href="/llms.txt">llms.txt</a>
 			</nav>
 			<a href="#app" aria-label="Back to top"><Icon name="up" /></a>
 		</div>

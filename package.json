@@ -5,9 +5,12 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
-		"build": "run-p type-check \"build-only {@}\" --",
+		"build": "npm run type-check && npm run build-only && npm run agent-surface && npm run eval:agent",
 		"preview": "vite preview",
 		"build-only": "vite build",
+		"agent-surface": "node scripts/generate-agent-surface.mjs",
+		"eval:agent": "node scripts/eval-agent-visibility.mjs",
+		"eval:agent:strict": "node scripts/eval-agent-visibility.mjs --self-test",
 		"type-check": "vue-tsc --build --force"
 	},
 	"dependencies": {

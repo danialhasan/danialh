@@ -12,6 +12,7 @@ import {
 	type VerdictType,
 } from '@/data/research-stream';
 import { BLOG_POSTS } from '@/data/blogs';
+import { DATA_DROPS } from '@/data/site-pages';
 import ResearchReceiptCard from '@/components/ResearchReceiptCard.vue';
 import StackTracker from '@/components/StackTracker.vue';
 
@@ -75,6 +76,7 @@ watch(
 				>
 				<SiteLink class="inline-link" to="/research#protocol">How I test ↓</SiteLink>
 				<a class="inline-link" href="/stack-2027/">2027 Physical AI Stack Guide ↗</a>
+				<a class="inline-link" href="/drops/physical-ai-capital-2026/">Physical AI Capital Map ↗</a>
 			</nav>
 		</PageIntro>
 
@@ -88,6 +90,22 @@ watch(
 				</p>
 			</div>
 			<span class="stack-banner-cta">Open guide <Icon name="arrow" /></span>
+		</a>
+
+		<a
+			v-for="drop in DATA_DROPS"
+			:key="drop.slug"
+			v-reveal
+			v-sheen
+			class="stack-banner"
+			:href="drop.path"
+		>
+			<div>
+				<span class="eyeline">{{ drop.category }} · {{ drop.date }}</span>
+				<h2>{{ drop.title }}</h2>
+				<p class="lab-section-copy">{{ drop.summary }}</p>
+			</div>
+			<span class="stack-banner-cta">Open dataset <Icon name="arrow" /></span>
 		</a>
 
 		<section id="experiments" class="lab-section" aria-labelledby="experiments-heading">
