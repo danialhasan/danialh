@@ -17,6 +17,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import edgeNegotiate, { prefersMarkdown } from '../netlify/edge-functions/markdown-negotiation.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -282,6 +283,61 @@ async function runEvalSuite(distDir, expectedData) {
 				}
 			}
 		}
+
+		// --- D7: Edge Accept: text/markdown Content-Negotiation Verification ---
+		const invokeEdge = async (routePath, acceptHeader, method = 'GET') => {
+			const reqUrl = `${baseUrl}${routePath}`;
+			const req = new Request(reqUrl, {
+				method,
+				headers: acceptHeader ? { Accept: acceptHeader } : {},
+			});
+			const context = {
+				next: () =>
+					fetch(reqUrl, {
+						method,
+						headers: { 'x-md-negotiation-internal': '1' },
+					}),
+			};
+			return edgeNegotiate(req, context);
+		};
+
+		// Strict RFC 9110 Accept parser checks (zero human/SEO regressions)
+		assert(prefersMarkdown('text/markdown') === true, 'D7: prefersMarkdown failed for text/markdown');
+		assert(prefersMarkdown('text/markdown, text/html;q=0.8') === true, 'D7: prefersMarkdown failed for q_md > q_html');
+		assert(prefersMarkdown('text/markdown, text/html') === true, 'D7: prefersMarkdown failed for md-first tie');
+		assert(prefersMarkdown('text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8') === false, 'D7 REGRESSION: browser Accept matched Markdown');
+		assert(prefersMarkdown('*/*') === false, 'D7 REGRESSION: wildcard */* matched Markdown');
+		assert(prefersMarkdown('text/plain') === false, 'D7 REGRESSION: text/plain matched Markdown');
+		assert(prefersMarkdown('text/html, text/markdown;q=0.5') === false, 'D7 REGRESSION: lower-q text/markdown beat text/html');
+		assert(prefersMarkdown('text/html, text/markdown') === false, 'D7 REGRESSION: html-first tie served Markdown');
+		assert(prefersMarkdown('text/markdown;q=0') === false, 'D7 REGRESSION: q=0 text/markdown served Markdown');
+
+		// Browser HTML pass-through + Vary: Accept + RFC 8288 Link discovery
+		const humanHome = await invokeEdge('/', 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8');
+		assert(humanHome.status === 200 && (humanHome.headers.get('content-type') || '').includes('text/html'), 'D7 REGRESSION: browser GET / did not return HTML');
+		assert((humanHome.headers.get('vary') || '').toLowerCase().includes('accept'), 'D7 CACHE BUG: browser GET / missing Vary: Accept');
+		assert((humanHome.headers.get('link') || '').includes('llms.txt'), 'D7: browser GET / missing Link discovery header');
+
+		// All 12 routes serve exact Markdown when client explicitly sends Accept: text/markdown
+		for (const r of expectedRoutes) {
+			const mdEdgeRes = await invokeEdge(r, 'text/markdown, text/html;q=0.8');
+			const mdCt = mdEdgeRes.headers.get('content-type') || '';
+			const mdBody = await mdEdgeRes.text();
+			assert(mdEdgeRes.status === 200 && mdCt.includes('text/markdown'), `D7: Accept: text/markdown on ${r} returned ${mdEdgeRes.status} ${mdCt}`);
+			assert((mdEdgeRes.headers.get('vary') || '').toLowerCase().includes('accept'), `D7 CACHE BUG: negotiated ${r} missing Vary: Accept`);
+			assert(mdEdgeRes.headers.get('x-content-negotiated') === 'markdown', `D7: ${r} missing X-Content-Negotiated: markdown`);
+			assert(!/^\s*(?:<!doctype|<html)\b/i.test(mdBody.slice(0, 160)), `D7 SOFT-404: negotiated ${r} leaked HTML`);
+			assert(mdBody === mdByPath[r], `D7 DRIFT: negotiated ${r} body diverged from .md mirror`);
+		}
+
+		// HEAD support with Accept: text/markdown (empty body, valid headers)
+		const headRes = await invokeEdge('/', 'text/markdown', 'HEAD');
+		assert(headRes.status === 200 && (headRes.headers.get('content-type') || '').includes('text/markdown'), 'D7: HEAD / with Accept: text/markdown failed');
+		assert((await headRes.text()) === '', 'D7: HEAD / returned non-empty body');
+
+		// Unknown path with Accept: text/markdown must NOT serve HTML as text/markdown
+		const unknownRes = await invokeEdge('/route-that-definitely-does-not-exist', 'text/markdown');
+		assert((unknownRes.headers.get('content-type') || '').includes('text/html'), 'D7 SOFT-404: unknown route falsely negotiated as text/markdown');
 
 		return {
 			passed: failures.length === 0,

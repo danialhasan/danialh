@@ -3,6 +3,11 @@
 [build]
   publish = "dist"
   command = "npm run build"
+  edge_functions = "netlify/edge-functions"
+
+[[edge_functions]]
+  path = "/*"
+  function = "markdown-negotiation"
 
 [build.environment]
   NODE_VERSION = "22"
