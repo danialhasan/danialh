@@ -1,0 +1,23 @@
+{
+	"name": "danialh-edge-telemetry",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"types": "wrangler types",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run --reporter=basic",
+		"bundle": "esbuild src/index.ts --bundle --minify --format=esm --target=es2022 --platform=browser --conditions=workerd,worker,browser --outfile=dist/worker.js",
+		"deploy": "wrangler deploy"
+	},
+	"dependencies": {
+		"effect": "^3.14.0"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20250401.0",
+		"esbuild": "^0.25.0",
+		"typescript": "^5.8.0",
+		"vitest": "^3.1.0",
+		"wrangler": "^4.10.0"
+	}
+}

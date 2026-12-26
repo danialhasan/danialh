@@ -89,7 +89,11 @@ function startNetlifyMirrorServer(distDir) {
 
 async function fetchRaw(baseUrl, routePath, ua = 'Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/gptbot)') {
 	const res = await fetch(`${baseUrl}${routePath}`, {
-		headers: { 'User-Agent': ua, Accept: 'text/html,text/markdown,text/plain,*/*' },
+		headers: {
+			'User-Agent': ua,
+			Accept: 'text/html,text/markdown,text/plain,*/*',
+			'X-Self-Eval': '1',
+		},
 	});
 	const body = await res.text();
 	return { status: res.status, contentType: res.headers.get('content-type') || '', body };
