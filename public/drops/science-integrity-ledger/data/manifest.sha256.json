@@ -1,0 +1,1557 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-26T07:29:43.701053Z",
+  "retrieved_at": "2026-12-26T07:25:50.872186Z",
+  "coverage": {
+    "crossref_by_nature": {
+      "Retraction": 69481,
+      "Correction": 1581,
+      "Expression of concern": 3751,
+      "Reinstatement": 167
+    },
+    "grant_numbers_queried": 495,
+    "matched_grant_numbers": 366,
+    "matched_applications": 4639
+  },
+  "notes": "Raw timestamps mark retrieval in UTC. Derived timestamps give the latest input retrieval. Row counts exclude headers. Pages count cases. The schema and specification count as one document each. The root manifest.sha256 covers this manifest to avoid a self-hash.",
+  "files": {
+    "SCANNER_SPEC.md": {
+      "sha256": "20b8cf9d4859380fcb3d8c7f6d2fb54e2f8d261a812129419ec87802ea10b106",
+      "bytes": 6885,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z"
+    },
+    "data/normalized/citations.jsonl": {
+      "sha256": "747a42b2e4411a774869afef96b3a306d6c96baf52cb6a473b9dc04f2601542b",
+      "bytes": 81325,
+      "rows": 40,
+      "retrieved_at": "2026-12-26T07:22:43.955300Z"
+    },
+    "data/normalized/findings.jsonl": {
+      "sha256": "782977ab23ec94fa548bb1f47937c25028d45b136465772a0b6ced98fa778728",
+      "bytes": 133855,
+      "rows": 152,
+      "retrieved_at": "2026-12-26T07:25:28.981310Z"
+    },
+    "data/normalized/nih_projects.jsonl": {
+      "sha256": "0c06c04c0a6a7086007d541e7214172cf486a26c038851aafeeb55e14e6cfe9c",
+      "bytes": 2348165,
+      "rows": 4639,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z"
+    },
+    "data/normalized/retractions.jsonl": {
+      "sha256": "90ce55cc95169fe93ae8622b30022218e932d42a5b9e94742be7957f664192cf",
+      "bytes": 28211386,
+      "rows": 69481,
+      "retrieved_at": "2026-12-26T07:22:42.615766Z"
+    },
+    "data/raw/federal_register/07-2866.xml": {
+      "sha256": "cc8915e6289d689d687d3568f4207ee2827045a1bf4a5970bbaf8ceb40f26f98",
+      "bytes": 3912,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:25.316466Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2007/06/11/07-2866.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2010-16824.xml": {
+      "sha256": "95eccac5029e81a907f61277856cc2b8dfdd7d07edf4848a78a9bc8331724f48",
+      "bytes": 5573,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:14.265066Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2010/07/09/2010-16824.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2010-21579.xml": {
+      "sha256": "91ac17778089bdd27bd6e9413e52b1a60bd25b7b976c076a3a78b8bdfaa8e2a5",
+      "bytes": 5222,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:13.950695Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2010/08/31/2010-21579.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2010-31168.xml": {
+      "sha256": "8422752e7119830fa6c6284fc13c8c1dca19d4d906277e46be5fffcd9a9a00dd",
+      "bytes": 5435,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:13.583232Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2010/12/13/2010-31168.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2010-8386.xml": {
+      "sha256": "df677abecc12dbf5f64622bf9aae440e057416caa264d4e257232e09b4dd4dd7",
+      "bytes": 6790,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:14.985690Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2010/04/13/2010-8386.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2010-8387.xml": {
+      "sha256": "6f30698e177f231eff00cbf3d676f6e0d12affe1294ee8d60fbb64f33e778ae7",
+      "bytes": 4583,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:14.627099Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2010/04/13/2010-8387.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-10150.xml": {
+      "sha256": "f98e798d0d66cbac79a18706ceea7d2762ffdc2cfba543b451b5298b4f3dfca5",
+      "bytes": 4909,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:12.875674Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/04/27/2011-10150.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-10157.xml": {
+      "sha256": "6ca84cdcad9136f7b91ab2d4443ad02e2ceaba71b00f120a29a8113569b60c40",
+      "bytes": 5927,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:10.642490Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/04/27/2011-10157.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-19930.xml": {
+      "sha256": "be92838bb0f01a7d9e38c9ce8fdd243fee9a500c7a00350c8c90c7889b636022",
+      "bytes": 5785,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:10.290211Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/08/05/2011-19930.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-25537.xml": {
+      "sha256": "496036dab216366e33cf9691f92418258acde255a9ba14fb3acd8ee77c312542",
+      "bytes": 6987,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:09.918074Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/10/04/2011-25537.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-26127.xml": {
+      "sha256": "49814c2974134b88917b9fe10475d81974b25e0f3be2d120b0eadbdd906a2111",
+      "bytes": 5377,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:06.939907Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/10/11/2011-26127.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-26453.xml": {
+      "sha256": "07dfcb77857958d04a34622fe72a1ad747af373599aa43fd2fc97700c741dffe",
+      "bytes": 4356,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:04.404116Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/10/13/2011-26453.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-27022.xml": {
+      "sha256": "bc86a780be21ac60cced1906e3ceaef163b4e8e69ef001516e6beca5c5a9bf04",
+      "bytes": 4706,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:03.862332Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/10/19/2011-27022.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-28619.xml": {
+      "sha256": "0e4173dbbbbd61911f2424ab0aa052c699c4e92fe9b23119791c0a52ee85ce10",
+      "bytes": 8757,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:00.905402Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/11/04/2011-28619.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-2975.xml": {
+      "sha256": "83b3666b15fb522a9f8877c20362e8695a6df05dfd237834aa715cafcfdfe8a9",
+      "bytes": 4989,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:13.232550Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/02/10/2011-2975.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-32914.xml": {
+      "sha256": "2af929792419a7e3245c34e8648cffc156bf9b65d10522256e78988c4bd7936c",
+      "bytes": 8004,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:57.852041Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2011/12/23/2011-32914.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-33650.xml": {
+      "sha256": "eba0bcd1af5806932f9b89d82e86b3b02e585271dc0e2c39df956c581e805da2",
+      "bytes": 6438,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:55.253079Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/01/03/2011-33650.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2011-33651.xml": {
+      "sha256": "3b5b60d782eb549e21731d4843bcd72fe21eca8ea6ca5b5db5b46f6e9e77055f",
+      "bytes": 7832,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:54.846998Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/01/03/2011-33651.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-13829.xml": {
+      "sha256": "274293f091c74eea42d28649acfd0b074f16b4a249bb44586448aa1b0858a628",
+      "bytes": 3020,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:48.705631Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/06/07/2012-13829.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-15887.xml": {
+      "sha256": "c60b664ae687794bdd86bcfdd62d80f7466f984e6c8c3d941fd252500c911b85",
+      "bytes": 9987,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:48.796584Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/06/28/2012-15887.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-16572.xml": {
+      "sha256": "d05279bf8e862487d8e3e92b81ca9a2fe148b1f1935be6d619156e3ac2330a51",
+      "bytes": 9876,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:48.476137Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/07/06/2012-16572.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-18990.xml": {
+      "sha256": "3dc09cad9074b2d98444296cb6e2ae34c8c2dca4b11b0ab4becda73e555862e7",
+      "bytes": 8902,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:48.112971Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/08/03/2012-18990.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-21236.xml": {
+      "sha256": "5cfec5973f08ecbb77c048f793a2b41677a4e18760af147504f575d8d8dbe103",
+      "bytes": 8933,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:47.764111Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/08/28/2012-21236.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-21992.xml": {
+      "sha256": "ac1fab05ab68658d23cf27f68d044bc4629198851df36fef5f10c02485c3881e",
+      "bytes": 12371,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:47.404164Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/09/06/2012-21992.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-2276.xml": {
+      "sha256": "d969d5d19decc711481ad077f8fb08e5075fe7c55360b069e7a14d9abc1c612b",
+      "bytes": 3921,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:51.922242Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/02/02/2012-2276.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-28209.xml": {
+      "sha256": "b1b88347a1d1fef4a41f731a01354674bed9ab7bc35a4610cd24bbf8203e2a6b",
+      "bytes": 12200,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:47.097045Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/11/20/2012-28209.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-30866.xml": {
+      "sha256": "b501cde664658e07a353669a850f2ab25d7e4d00001aa33caa9e3ed7de2da2c6",
+      "bytes": 9306,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:46.692294Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/12/26/2012-30866.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-31275.xml": {
+      "sha256": "60fd84403fd17d61c8adfe9529db9b62740921e2940728c9a461a022c569d3ce",
+      "bytes": 5787,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:46.312627Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/12/28/2012-31275.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-31287.xml": {
+      "sha256": "533e4758f30b879c8b3a1d022c340abe07b05ee50789804ab711f81dad7c38c9",
+      "bytes": 5279,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:45.949208Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/12/28/2012-31287.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-4366.xml": {
+      "sha256": "44c2b84ff5c2d2dd5a52b0c55480939084cff000932f96e31d5a20287947e997",
+      "bytes": 13703,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:49.584181Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/02/27/2012-4366.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2012-8903.xml": {
+      "sha256": "8502d06f25a4b1d963bfe1787c3bb05944c18b1682b5cabdef82226f2689514d",
+      "bytes": 4915,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:49.169446Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2012/04/13/2012-8903.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-00010.xml": {
+      "sha256": "df49c9d9d02503dad676d4478cc616954e55db168e0dd5bf794a18889801fb5c",
+      "bytes": 5892,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:45.598546Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/01/07/2013-00010.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-01454.xml": {
+      "sha256": "c4ba1f3a81dd41662b0bd2646fc406ed34290067e9d87325d08582dd1c9654af",
+      "bytes": 8544,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:45.182317Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/01/25/2013-01454.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-02487.xml": {
+      "sha256": "4d317ba551081f64d37d68dbba858c0c73fd1659333dfd55c7cd7aafc181efcc",
+      "bytes": 9630,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:43.942819Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/02/05/2013-02487.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-05301.xml": {
+      "sha256": "8dade770aed449d1c1c1cff86a6c76f35e833ecf9c35b5004394f1d116df8282",
+      "bytes": 10302,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:43.604725Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/03/07/2013-05301.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-08207.xml": {
+      "sha256": "83e0166d5fbe096ade71434d871134c3c9f5685a8206a49c4591bc3994edfda6",
+      "bytes": 10312,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:43.253364Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/04/09/2013-08207.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-10085.xml": {
+      "sha256": "30fd76ef39b064aa495327435b4560cc4bb617a8accbb18376ae29fe38f6e6e9",
+      "bytes": 5161,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:42.894161Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/04/30/2013-10085.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-18979.xml": {
+      "sha256": "6e7d7f22e507ac5ffffca641b838ebb7aa7ac8bb24fad68b63a2cc52364b2b0d",
+      "bytes": 5548,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:42.513674Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/08/06/2013-18979.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-23971.xml": {
+      "sha256": "f663913ed052804ab58f5d3f7402faccde662e37dcd6f97cdff72bfeae21beff",
+      "bytes": 9040,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:42.138491Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/10/02/2013-23971.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-26991.xml": {
+      "sha256": "a3ad46888d30ce0f6b4034aafefdd3bfef9d8e34d04b63cfa0e0ffe569133c46",
+      "bytes": 5870,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:39.170385Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/11/12/2013-26991.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-28887.xml": {
+      "sha256": "e15595e7ee799713ef43cd4488944a8ea9c81c54715f3cb24a7cb5ab777bde57",
+      "bytes": 4849,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:37.687893Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/12/04/2013-28887.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-30424.xml": {
+      "sha256": "4be8ef6068546e5ff557f75b66947bd22fa70df00c5c2f039062d88eb3c22448",
+      "bytes": 5088,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:37.311006Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/12/23/2013-30424.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2013-31160.xml": {
+      "sha256": "6c05407e9d44d45ba7c5809e1fe50b46e2ad730d23a485d40e36633258c07062",
+      "bytes": 8038,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:36.953590Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2013/12/30/2013-31160.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-05921.xml": {
+      "sha256": "488019853ffc0c19dafc687c714f90adf561a9b4614f963ea922dc52a3d8e4d9",
+      "bytes": 6219,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:36.602163Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/03/18/2014-05921.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-09434.xml": {
+      "sha256": "c889d048955f764cc13b670256173f5642825c5f792dd436759cfa442ea74770",
+      "bytes": 13581,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:36.182896Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/04/25/2014-09434.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-12442.xml": {
+      "sha256": "40b0299b401eb544348c6655a9a740907e6225aca87c37a36a70337260ea7ecd",
+      "bytes": 5637,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:34.045119Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/05/29/2014-12442.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-14627.xml": {
+      "sha256": "c296aaea6011dd856b5f26e419421e99626ebe60d2cf82e2e47a81d3ad46cacb",
+      "bytes": 3713,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:33.703836Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/06/23/2014-14627.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-18173.xml": {
+      "sha256": "735280d28da4dec4a113b95da63418e40a2a989f8846e43f4b43c88211dfab36",
+      "bytes": 4546,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:33.180170Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/08/01/2014-18173.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-21284.xml": {
+      "sha256": "ecce8d62c3f6bd52bd5739e95a7ab43d342b7ccab1153224e6be84bf6b413805",
+      "bytes": 2978,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:48.363420Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/09/11/2014-21284.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-22191.xml": {
+      "sha256": "5b076e08b0ff3df2e8b83f1655763caf864ff6831ac95bb82382c6142ffe21e4",
+      "bytes": 9469,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:30.195926Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/09/18/2014-22191.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-22192.xml": {
+      "sha256": "7ad46a67bfbbd3ae32f9e18a52df35995aab3a226d19010d53c8635bcf249c1e",
+      "bytes": 10171,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:27.845057Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/09/18/2014-22192.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-25887.xml": {
+      "sha256": "01caa70e613f296752b0d2d9d22bd963d5b1af993115896726d156c042a94b15",
+      "bytes": 8147,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:27.462839Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/10/31/2014-25887.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-27813.xml": {
+      "sha256": "352252f963883497190a003b04f5dc9d763fd33b295ecaee5575c47c5fda602a",
+      "bytes": 8257,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:27.147872Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/11/25/2014-27813.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-29295.xml": {
+      "sha256": "3e4b54a1fd3b39a9a7a82dd8ee1866a5423fce1ae2a717f83b15257135d2a6c5",
+      "bytes": 7500,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:24.529770Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/12/15/2014-29295.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2014-29337.xml": {
+      "sha256": "f4587d78edddeee1e6d2a9a17ecf56dfaaf4af329ce40d7ad960bc1735ecfb54",
+      "bytes": 8104,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:24.136566Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2014/12/15/2014-29337.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-00802.xml": {
+      "sha256": "a4da4d6b74bec4d2f6332d3bb9397b05c5c72ba11f65bf709d81a5e228fd7d78",
+      "bytes": 5965,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:21.842068Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/01/20/2015-00802.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-01427.xml": {
+      "sha256": "fcfdd3b588e0c711441717c3c7e2816f7e2fdfa0258ca1bc9a975710025a5497",
+      "bytes": 7677,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:21.529554Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/01/27/2015-01427.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-07896.xml": {
+      "sha256": "98e9cf247e7374eeae37e3b46107474a5c9275603075dc2777e30eb0fe31b373",
+      "bytes": 7604,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:21.163874Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/04/07/2015-07896.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-07897.xml": {
+      "sha256": "a75515fdcbde0a752f904e361f11e0f8aa0aade471e9ecf665bd5db42199cc75",
+      "bytes": 7561,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:19.179283Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/04/07/2015-07897.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-10203.xml": {
+      "sha256": "d2af9ea72d08bab0eb413675af3a0fb522d2df320a9614bcd7354e50432e623c",
+      "bytes": 3462,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:18.829293Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/05/01/2015-10203.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-13054.xml": {
+      "sha256": "cdc6751c770a3b1979c566df8259d2f0c08c3714799ad3edd812160f6be31132",
+      "bytes": 5169,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:18.499579Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/06/01/2015-13054.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-18088.xml": {
+      "sha256": "19e8f33131cb3356145b87cd3cbb45a1378cd50a8dea9c5fc4938b33e98d7601",
+      "bytes": 6341,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:18.098407Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/07/23/2015-18088.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-18756.xml": {
+      "sha256": "adf4e3d1d3fb85f2cac7e1fbba84423c06d6dd628cff37f53dd4d4f0990d123f",
+      "bytes": 7021,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:16.275610Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/07/31/2015-18756.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-19738.xml": {
+      "sha256": "a33e9fc198f897b2af2acc2f8eb9b44ad203b1d720de8ec05e248f8c7cfa5d12",
+      "bytes": 2775,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:48.016949Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/08/11/2015-19738.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-21354.xml": {
+      "sha256": "24d0ae02cfbcd72f23ae2d526f3a7652557226d1539352a1d0d3c522eb28defb",
+      "bytes": 5156,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:15.906330Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/08/28/2015-21354.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-21421.xml": {
+      "sha256": "38580717cf99ec1cf682d128d0da88a79eadb85da14c92f29439df9c0da3b57e",
+      "bytes": 6390,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:15.520783Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/08/31/2015-21421.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-28437.xml": {
+      "sha256": "40218a8a46dfb1e202812d9fc78e9a77c19c0cba34ac3377857e9fa761dd41c6",
+      "bytes": 8691,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:15.142533Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/11/09/2015-28437.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-28440.xml": {
+      "sha256": "51e6e917d4f0221896b53f210e74da3f27919cde14a0a867740d3cdddba52797",
+      "bytes": 3370,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:47.625942Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/11/09/2015-28440.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2015-31057.xml": {
+      "sha256": "322dc7f7dd62575cd7a5e26bf48e3d3abda4706d77e27e6ed56c5893b537dd1e",
+      "bytes": 10652,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:12.460485Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2015/12/10/2015-31057.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2016-11062.xml": {
+      "sha256": "31f7e677ac7f56c1018177f6515335657dc562f6989ef1ad248f2a97028a053f",
+      "bytes": 6581,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:12.089710Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2016/05/11/2016-11062.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2016-11317.xml": {
+      "sha256": "5d0cd9de744e7bd567fc59a900b6813a7f1f988d6f79175aff08476b7ed6d793",
+      "bytes": 9682,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:10.510430Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2016/05/13/2016-11317.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2016-12800.xml": {
+      "sha256": "3e1268cdd1da928a40a6ca64558a0f925e26407b71b706dab4d16f00ba415a39",
+      "bytes": 15235,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:10.197148Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2016/05/31/2016-12800.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2016-13072.xml": {
+      "sha256": "e0daf0db19301ca7092b483a57b274fc232050013c5a428dd34e8e7bb677c97a",
+      "bytes": 9608,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:09.862258Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2016/06/03/2016-13072.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2016-17495.xml": {
+      "sha256": "2c6a699324db53ab01f1803023af2db7085381e11853c333594efab0e761f42b",
+      "bytes": 15972,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:09.547151Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2016/07/25/2016-17495.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2016-20834.xml": {
+      "sha256": "79712db6c5899094ac1a4e535090f803e21716db3df42100136540ac17ae3391",
+      "bytes": 6692,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:09.136365Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2016/08/30/2016-20834.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2017-07006.xml": {
+      "sha256": "4d41d2410f16eb1cfe50e4465acd23f23065c590668c9970055a15f1c63d0a5e",
+      "bytes": 3329,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:47.273523Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2017/04/07/2017-07006.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2017-12744.xml": {
+      "sha256": "2be93480cccdceb94b87ec36f957f1a2825b85ba65b50bb4dce8bbe4d5b3c4d8",
+      "bytes": 7028,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:06.086014Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2017/06/20/2017-12744.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2017-14075.xml": {
+      "sha256": "80cf11b6371929f6096c59970463b98af33f4af8f1f72b0cbe5d3885ede2f62d",
+      "bytes": 10508,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:05.704134Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2017/07/06/2017-14075.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2017-15159.xml": {
+      "sha256": "56d47ee154ed29bf6d6d6361cb191379941f252a1affbc0189a14c5993069d06",
+      "bytes": 5203,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:05.391963Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2017/07/19/2017-15159.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2017-16311.xml": {
+      "sha256": "8d94eeba3547f1ea68a8da2abfec3f33f88feab648abdcfe25ac0d233afa5bab",
+      "bytes": 8476,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:05.009052Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2017/08/03/2017-16311.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2017-21367.xml": {
+      "sha256": "07c0886e2c0e3a5a68ad94af915212b14b65d454be33c8a5fe0919a2f0927f22",
+      "bytes": 8790,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:04.628627Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2017/10/04/2017-21367.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2017-26961.xml": {
+      "sha256": "8593b2565d134f77ce41307aecb36e7049a908d9eb020663c34ea087207a779b",
+      "bytes": 6777,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:04.221992Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2017/12/15/2017-26961.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2017-28409.xml": {
+      "sha256": "034edac522552b4a0316db3e321255877553c4051aa3b4843e39fa860fa88e68",
+      "bytes": 4611,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:46.931727Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/01/03/2017-28409.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-05774.xml": {
+      "sha256": "06ef60a01185c515451fcfd557cd8a125a34a8a212ab633facf21e67b701664f",
+      "bytes": 7602,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:03.835081Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/03/22/2018-05774.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-07521.xml": {
+      "sha256": "a7d456419e64360de5f3a0706ae2e7192d4215305bfa440ede3b624eb5b27003",
+      "bytes": 7770,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:03.445211Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/04/12/2018-07521.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-07782.xml": {
+      "sha256": "b7193bd46b4843b39ac737ad5e5465951b176d9068aac00fe37e0699d7d6d198",
+      "bytes": 15274,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:03.133235Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/04/16/2018-07782.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-10310.xml": {
+      "sha256": "f069015e3312900ef438e794f96c11cfeebabb56f27b308a5248cefd83f30d52",
+      "bytes": 7163,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:00.575700Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/05/15/2018-10310.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-10592.xml": {
+      "sha256": "b53ec08dd93032f00b71b0f71d78401b8443c94af6483e52e29816288dec6c1b",
+      "bytes": 6388,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:24:00.178537Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/05/18/2018-10592.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-12047.xml": {
+      "sha256": "2867b3f5fca7218eaa10a70a4926b90bc279b07cd225829a33b709a8f2ec3b89",
+      "bytes": 7122,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:57.099410Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/06/05/2018-12047.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-19019.xml": {
+      "sha256": "1c370da86f09664d91d31ad2494c131b876a04701a3819df9b2c192044126f5c",
+      "bytes": 6718,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:54.091929Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/08/31/2018-19019.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-26379.xml": {
+      "sha256": "8db375d123cd563362186f35d4741fab5cdebd06e46157cb3a141e2ba29d6685",
+      "bytes": 9654,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:51.500709Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/12/06/2018-26379.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-27874.xml": {
+      "sha256": "bd10cbb62c96735ef7e7115ebb6c267e45774a5837f495f3c4748f1e83d6a7c3",
+      "bytes": 8909,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:51.129456Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/12/26/2018-27874.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2018-28139.xml": {
+      "sha256": "5a4706f28a16dd752331f80765685fb2f7e803f81aaad51d91a9b47dee903e38",
+      "bytes": 6608,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:48.101854Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2018/12/28/2018-28139.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2019-00667.xml": {
+      "sha256": "acb2649522facd8dde647eb88ae8e68c6102b4d35a693d6aca781162782bc98c",
+      "bytes": 7494,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:45.447551Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2019/02/01/2019-00667.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2019-06206.xml": {
+      "sha256": "6bc590e8d1f1e9eea5833598bdd5387ea591d57de23d066a13e7b5be681420d4",
+      "bytes": 10848,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:45.087943Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2019/04/01/2019-06206.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2019-10874.xml": {
+      "sha256": "695239699f1aa5ef0ccf66b35acf768c210ad552b97815139982a72bdc97df72",
+      "bytes": 12288,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:42.076248Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2019/05/24/2019-10874.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2019-18305.xml": {
+      "sha256": "1b14f442605c3fefeacf6144ec60cabd03c74bcf6fcfd859b09323d8a9f3b21e",
+      "bytes": 7796,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:39.066425Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2019/08/26/2019-18305.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2019-24689.xml": {
+      "sha256": "c5bbeb82899a323f1134af6a1e0ca0a059b74458f3bd0cad562dc1065028908a",
+      "bytes": 24782,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:36.401154Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2019/11/14/2019-24689.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2019-24691.xml": {
+      "sha256": "a4717fdd693b44169f7190bd8c1c60590d21bca48d9200043c1173651ddd535e",
+      "bytes": 10861,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:36.074268Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2019/11/14/2019-24691.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2019-26072.xml": {
+      "sha256": "251c2ace6c437ec19823dcdb877f3cbeea34fcfa664b328e6216122cec56c799",
+      "bytes": 3537,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:46.539970Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2019/12/03/2019-26072.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-00036.xml": {
+      "sha256": "917d569ecbe133efef968121d4d8a053bbad846eda8bd4e1dbe3543e75c471af",
+      "bytes": 10523,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:33.059367Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/01/07/2020-00036.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-00874.xml": {
+      "sha256": "270e3b62a9058f5aecfbf97fee6ee0ed0f5354bcf63eccece2ba1418d37a74be",
+      "bytes": 8637,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:30.065098Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/01/21/2020-00874.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-09945.xml": {
+      "sha256": "1d8c19b0341820edf1c6c163aad281cfc47847e577370c3b38c3c77c788e5c76",
+      "bytes": 3236,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:46.179425Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/05/11/2020-09945.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-10253.xml": {
+      "sha256": "e69a389e30c0e3c3f3563fc737b2038481b673cf163e053006ed78f03248266f",
+      "bytes": 18473,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:28.825570Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/05/13/2020-10253.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-11158.xml": {
+      "sha256": "91563008daaf162cc9e5aa541f053d4a41a46d2f88ad242a1ee444ca67972503",
+      "bytes": 11049,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:28.454560Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/05/26/2020-11158.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-16034.xml": {
+      "sha256": "13bc62f0d49a8dab4b5e0687f046245b3fa6d30a185a28ac811f08a9ca6dd714",
+      "bytes": 7927,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:28.139842Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/07/24/2020-16034.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-17602.xml": {
+      "sha256": "565988b138c893b264d47b9ff54e30bb2682393b299a738ad499095a0c91114a",
+      "bytes": 44010,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:27.761564Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/08/12/2020-17602.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-17800.xml": {
+      "sha256": "a2e2abc814207b8cda7a1f614ec56c7576a559786091677f4c87bf3afdc07361",
+      "bytes": 12179,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:27.413958Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/08/14/2020-17800.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-18137.xml": {
+      "sha256": "187e3ff4c46308fb7196cdb11f84e95eaa2e606f7541d100d288d648ac4c96a0",
+      "bytes": 16443,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:27.072039Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/08/19/2020-18137.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-26100.xml": {
+      "sha256": "1c162151d7d69128d95ec7e35287f21d60bd5df479015412143f9bd0cb92e2f6",
+      "bytes": 20381,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:24.758917Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/11/25/2020-26100.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-27309.xml": {
+      "sha256": "54059fcab08c02cdfc3629341944c6990993a9a886dd0d2c4ba062aa7d891a62",
+      "bytes": 8141,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:24.428263Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/12/11/2020-27309.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2020-28566.xml": {
+      "sha256": "9765bcd792addb7fb8d3052b8ed2bf0d8fc1e459b9a17a97daf2f216543c9640",
+      "bytes": 8876,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:24.054613Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2020/12/28/2020-28566.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2021-02272.xml": {
+      "sha256": "81c28f48960fc287762f01dbb4da81e360e486fc50a4dddeb378161fb703ad62",
+      "bytes": 5034,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:45.842443Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2021/02/04/2021-02272.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2021-02273.xml": {
+      "sha256": "ae8c9589106f9f6ce9918d940f96b13fa51d2b9504e9a883793ca7c0232fbf84",
+      "bytes": 7792,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:21.082004Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2021/02/04/2021-02273.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2021-17777.xml": {
+      "sha256": "be3a71269da374b80c98f6b659931975b4b5a891c9a6d5a799000419885373e2",
+      "bytes": 21628,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:18.822007Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2021/08/19/2021-17777.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2021-20268.xml": {
+      "sha256": "6dbb42ec8f179a37c3dcdd9774f3e8e6ea1b56ae21aefba2486935f89a2d9af9",
+      "bytes": 15870,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:18.484438Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2021/09/20/2021-20268.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-05217.xml": {
+      "sha256": "6040f84bedc6ababcbde6a150a12cf0e562574070202c7c2b75233213d3a8913",
+      "bytes": 9171,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:18.089967Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/03/11/2022-05217.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-05659.xml": {
+      "sha256": "6b2ee521512766ea883c369b138b61f04e699973ec3a80068ab9ac7334fc4807",
+      "bytes": 8014,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:15.790222Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/03/17/2022-05659.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-06246.xml": {
+      "sha256": "0ff98321be9da3cf25e5100e499ef8cf848bd699e22c645f4907d8c8f4c5f922",
+      "bytes": 24766,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:15.432224Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/03/24/2022-06246.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-06247.xml": {
+      "sha256": "c57b7410b339941aa8cf9ec7ea40303df046e534dc84192e5b8a78c9d486d44f",
+      "bytes": 24247,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:15.090960Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/03/24/2022-06247.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-07632.xml": {
+      "sha256": "1f2c17a4532b5c4b100abcae441311ad05407311eb4a9fc005f47f53c2833ed8",
+      "bytes": 17376,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:12.062590Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/04/11/2022-07632.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-16946.xml": {
+      "sha256": "4c71fdd7bfd8be3d9ea5aba7ba1bb9383b7442959235179588faca45a18dff67",
+      "bytes": 12444,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:10.461968Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/08/08/2022-16946.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-17264.xml": {
+      "sha256": "001deecda8153784a5a3e6664c0edfc31b0b133cdb9c866a6f04eefeb36c13d5",
+      "bytes": 16043,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:10.098416Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/08/11/2022-17264.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-19263.xml": {
+      "sha256": "fa35214ae00b06e99d51fed594f1734526a848c09d8af2fa5b50ac832e63c00e",
+      "bytes": 17390,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:09.743706Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/09/07/2022-19263.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-20070.xml": {
+      "sha256": "cb7d66277bf398c1385fd36921c7d730dfc77434b881935c3314a894e4c20367",
+      "bytes": 3861,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:45.423647Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/09/16/2022-20070.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-25031.xml": {
+      "sha256": "afd8885af25f015f312ef7f87f8ac8056732e02c76dc8ed0c41b5dc48ab5924d",
+      "bytes": 7416,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:09.393575Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/11/17/2022-25031.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-25866.xml": {
+      "sha256": "e85e35c6d5b38d0dd560f42a17baf96e7a781e98bf6d3d60042cfa281c54e149",
+      "bytes": 15119,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:09.031739Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/11/28/2022-25866.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2022-27316.xml": {
+      "sha256": "fae063aef4cd5dc3f45e5bbf19739b3bf82eb11863392980f507ab1f2bfaef15",
+      "bytes": 10723,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:06.022945Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2022/12/16/2022-27316.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-07850.xml": {
+      "sha256": "d9d6212cdd4a7bcae19dc7139a65d50ccaff6797ee6e54b74b7dccf1ffa02897",
+      "bytes": 17223,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:23:03.008501Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/04/13/2023-07850.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-09355.xml": {
+      "sha256": "7c042e8833034ce4d00e74e0ba5e61c92a679ba135fb945b0282b62d92599e0a",
+      "bytes": 12562,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:59.988446Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/05/03/2023-09355.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-13847.xml": {
+      "sha256": "f125bfcb7c6fd09535275c1a2e3ee5ab67cda908e563433d2860c28bc64e0805",
+      "bytes": 13958,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:58.128601Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/06/29/2023-13847.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-14426.xml": {
+      "sha256": "2a9150028394d2f609c2b87b48982f40ae969614a706b6e8c99d20e7ac8ffba0",
+      "bytes": 16658,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:57.809326Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/07/07/2023-14426.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-18954.xml": {
+      "sha256": "61131409d45280621d551a3feb383180bb902e269b06d0994eb801c94d777d9c",
+      "bytes": 9832,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:57.430835Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/09/01/2023-18954.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-19086.xml": {
+      "sha256": "343d05fdd2a82aa8b9dc1be5ccc29b2d510de7c4015a2bf9296a2c776791827b",
+      "bytes": 8459,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:57.009287Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/09/05/2023-19086.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-19779.xml": {
+      "sha256": "840189ddf86529e8c235ffa4f7ddfb3cfa3ed4475784fc594a4ae8bf3840f3e8",
+      "bytes": 36330,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:54.802402Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/09/13/2023-19779.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-19780.xml": {
+      "sha256": "79fc7c6bfcda39bab31bf51c385690689aa27bd37d41e9e473b55bffb3b4cc0c",
+      "bytes": 31718,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:54.412169Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/09/13/2023-19780.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-23464.xml": {
+      "sha256": "446bc28b3b8f66e46ab736986d7e5536915881cba0a562303226bb35d40c7766",
+      "bytes": 12400,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:54.054670Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/10/24/2023-23464.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2023-25603.xml": {
+      "sha256": "3e4929ac798948da5a5f7787e593ae439bb835f7cb50e8e468dd7276aba23c28",
+      "bytes": 32990,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:52.617296Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2023/11/20/2023-25603.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2024-07575.xml": {
+      "sha256": "935bb446cbf292b23e1a0697f8ad6cda41a4af9d3039ce49a73010076a7e841a",
+      "bytes": 16907,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:52.243065Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2024/04/10/2024-07575.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2024-11829.xml": {
+      "sha256": "63c5cc6a4ca16be1cf357448ed7215c7c0ad6097785fe2162e3de99b25a55c39",
+      "bytes": 12814,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:51.864307Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2024/05/30/2024-11829.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2024-12167.xml": {
+      "sha256": "174abc46cf81b09eb30239b0b0cb1d88c09b262c7a2e523ff1455e9a0d93cdce",
+      "bytes": 9670,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:51.525923Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2024/06/04/2024-12167.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2024-18289.xml": {
+      "sha256": "83100aa8152f0922dc009e2ad393b1fd2f4c9972a3f52d5a50e64bec19106019",
+      "bytes": 25520,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:51.170916Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2024/08/15/2024-18289.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2024-21016.xml": {
+      "sha256": "520a90794c3874ac7ff97bded5f3e4d91feecd72755f24b4e5e8889ce44bbe30",
+      "bytes": 10145,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:50.771317Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2024/09/17/2024-21016.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2024-23689.xml": {
+      "sha256": "c42db8739e9f7fb7bee835821e0ec259b0ad79754b5faca1b316b806100ce2ec",
+      "bytes": 14179,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:50.428767Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2024/10/15/2024-23689.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2025-04489.xml": {
+      "sha256": "223e97515948266e96eac4be6b184f0353890628ed0ba15ec92f62b58630e5e2",
+      "bytes": 15104,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:50.052559Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2025/03/19/2025-04489.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2025-15283.xml": {
+      "sha256": "e173da49886b3ede1b334e19e46fc11f126e8c8847f62660a23b952749213e6b",
+      "bytes": 4478,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:49.701050Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2025/08/12/2025-15283.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2026-03593.xml": {
+      "sha256": "246896c1ef0a790feac0d55a137f8d6e34ceec876100e0161b157a1a063d3da8",
+      "bytes": 2877,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:45.041401Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2026/02/24/2026-03593.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2026-04984.xml": {
+      "sha256": "94a9ef308daa4e6b50b2066a5c7a4e92b0cb529c68060be129cfd2e57050f46c",
+      "bytes": 21562,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:49.360710Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2026/03/13/2026-04984.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/2026-08675.xml": {
+      "sha256": "4aa9cc4a19a08ae3cc42bea2eb339cb60d87600172c14308dde2331515db9c6e",
+      "bytes": 23602,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:22:49.026190Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2026/05/05/2026-08675.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E6-10440.xml": {
+      "sha256": "419b078b441fb82109184c606c69b4b7625a6d53219b6a7261c07d08d02a1e1b",
+      "bytes": 5588,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:28.981310Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2006/07/05/E6-10440.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E6-19889.xml": {
+      "sha256": "39b72f7fb7e026227182167597d0f05979bfff9b925950ef722b45f447abe710",
+      "bytes": 4959,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:28.625816Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2006/11/24/E6-19889.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E6-20754.xml": {
+      "sha256": "9cb887ab3fca7facb2a7dbd269e6bad243869af1219ad5bc3aff1545c887f28b",
+      "bytes": 4788,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:28.320192Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2006/12/07/E6-20754.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E6-20927.xml": {
+      "sha256": "03bc7a92d46240fa90a59fcd37ddc9e41890e5bb484954470eee2fb092b079c2",
+      "bytes": 3565,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:27.961087Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2006/12/08/E6-20927.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E7-11908.xml": {
+      "sha256": "8cb70f6abd67a8e82b482a218d170982aba52a06c34db3bd6aa01167d716f7cd",
+      "bytes": 4266,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:24.965549Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2007/06/20/E7-11908.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E7-14185.xml": {
+      "sha256": "9f474b049681ce58ec3cb783b8fe6ffff0d4080c82413020244195c3059b39d0",
+      "bytes": 4244,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:22.225977Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2007/07/23/E7-14185.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E7-42.xml": {
+      "sha256": "6cdb93f35759995c816864bf4d923b4cc04ac6d9933ee74ef5a21a3c218b6cbe",
+      "bytes": 3707,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:25.927612Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2007/01/09/E7-42.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E7-9735.xml": {
+      "sha256": "e44a3effaed79f55841c8f5e6fa612edc266806fddb6b8eb02f77b586079f37d",
+      "bytes": 3941,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:25.619433Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2007/05/21/E7-9735.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E9-14900.xml": {
+      "sha256": "705c3a6f844124919898c67981deb3c515652dcf2d1427ab5a98aec86039d216",
+      "bytes": 4161,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:18.926105Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2009/06/24/E9-14900.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E9-1819.xml": {
+      "sha256": "a6d223f1d02992a9c160cda46cbe8338e0b2e7b780c87f2627a64b7a1efd69b2",
+      "bytes": 3979,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:21.888633Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2009/01/29/E9-1819.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E9-19795.xml": {
+      "sha256": "edf19e549a57516789872f432319a9438a21e88fd13f2a23a2b765c37b6d2c51",
+      "bytes": 7406,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:16.659893Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2009/08/18/E9-19795.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E9-22118.xml": {
+      "sha256": "dde8dc82ca217564ae8305b6ee08ceadf1beaa322cb3e36e7a4d2897753fa42b",
+      "bytes": 3470,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:16.279723Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2009/09/15/E9-22118.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E9-24392.xml": {
+      "sha256": "5cc61fb7fc0eafe1a22a4669764ae4573f30188e87efee928ff4f16b5e82df4d",
+      "bytes": 4223,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:15.930190Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2009/10/09/E9-24392.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register/E9-28814.xml": {
+      "sha256": "30351dbe6137f9c2f9f34be1f9e08bf4d3bc9a4162ecd8f8e390cc32a090ac39",
+      "bytes": 6701,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:15.294274Z",
+      "source_url": "https://www.federalregister.gov/documents/full_text/xml/2009/12/02/E9-28814.xml",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/federal_register.json": {
+      "sha256": "3f19d83dd42381d2fd2bd9d43fb8d3de3a65819e5b4ea36452e190adc1c67a5f",
+      "bytes": 142809,
+      "rows": 184,
+      "retrieved_at": "2026-12-26T07:22:44.857007Z",
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Findings+of+Research+Misconduct%22&conditions%5Bagencies%5D%5B%5D=health-and-human-services-department&conditions%5Btype%5D%5B%5D=NOTICE&per_page=1000&order=newest&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=document_number&fields%5B%5D=publication_date&fields%5B%5D=agencies&fields%5B%5D=html_url&fields%5B%5D=full_text_xml_url&fields%5B%5D=correction_of&fields%5B%5D=corrections&fields%5B%5D=action",
+      "source": "Federal Register / Office of Research Integrity"
+    },
+    "data/raw/nih_reporter/batch-01-0.json": {
+      "sha256": "5ddf9f02518a49898682cd8e28d8681319b7f08d5659da874d2a82a8d01dfe07",
+      "bytes": 47819,
+      "rows": 192,
+      "retrieved_at": "2026-12-26T07:25:29.496055Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-02-0.json": {
+      "sha256": "99c941f0a9637e76ad73659f0559103fdbcc8e4b909a3b428430c535506b8e24",
+      "bytes": 117284,
+      "rows": 500,
+      "retrieved_at": "2026-12-26T07:25:30.879601Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-02-1000.json": {
+      "sha256": "fafcad4d0177fc82cdff40aa4342683d2c076f29cb0f31b7bc20244b1318d1d0",
+      "bytes": 92217,
+      "rows": 371,
+      "retrieved_at": "2026-12-26T07:25:33.624402Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-02-500.json": {
+      "sha256": "c99cb3eb53a970fc14790c225b208b5b96dfad79e5d7f2602f8c729dfe721d3a",
+      "bytes": 119298,
+      "rows": 500,
+      "retrieved_at": "2026-12-26T07:25:32.263002Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-03-0.json": {
+      "sha256": "734582806928cecda463f59f48f90f8ec4fbef1950f3ecc38c5fe3665c0750f8",
+      "bytes": 122352,
+      "rows": 500,
+      "retrieved_at": "2026-12-26T07:25:35.041876Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-03-500.json": {
+      "sha256": "8512187e41f173d40aea25ef185c1bb9796c665df00e9f69cf79369ffb17eb50",
+      "bytes": 7774,
+      "rows": 30,
+      "retrieved_at": "2026-12-26T07:25:36.314805Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-04-0.json": {
+      "sha256": "e091a8c62df06d5338c5e1d6a1a21143b4630eeb410db9f68165c763a46be43c",
+      "bytes": 47552,
+      "rows": 192,
+      "retrieved_at": "2026-12-26T07:25:37.617578Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-05-0.json": {
+      "sha256": "996e4e50710578375167785ebac2f86e082d71fee124acaa7f1ef1b1bd027c05",
+      "bytes": 59283,
+      "rows": 239,
+      "retrieved_at": "2026-12-26T07:25:38.938630Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-06-0.json": {
+      "sha256": "0935c228b7509b94878f1926d274f6f4041bf40949b17740f0e8c31094fb4f16",
+      "bytes": 67552,
+      "rows": 275,
+      "retrieved_at": "2026-12-26T07:25:40.256117Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-07-0.json": {
+      "sha256": "c35cd5e1a681a23c663e3d46016f0473591f277ae703a66f4b8cfa40609daa0c",
+      "bytes": 89042,
+      "rows": 366,
+      "retrieved_at": "2026-12-26T07:25:41.590091Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-08-0.json": {
+      "sha256": "9dfb4a5faf8f37d4e88d18f79d6ab26b862b16669929b926950673b0c99b3db9",
+      "bytes": 82595,
+      "rows": 334,
+      "retrieved_at": "2026-12-26T07:25:42.888333Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-09-0.json": {
+      "sha256": "58cf361efcbc037cb3477fbed91c9e8f395df4ecc9a10bf30e0d2f01d866886e",
+      "bytes": 41448,
+      "rows": 162,
+      "retrieved_at": "2026-12-26T07:25:44.199405Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-10-0.json": {
+      "sha256": "df332ac986bdf8908e238db323df9442e374ceb339e0224954ff7e07dc282494",
+      "bytes": 10404,
+      "rows": 39,
+      "retrieved_at": "2026-12-26T07:25:45.409722Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-11-0.json": {
+      "sha256": "05179a78f2e00597068697cdc09bc1b2826bd906139db70afaadecb1913e8014",
+      "bytes": 28013,
+      "rows": 112,
+      "retrieved_at": "2026-12-26T07:25:46.672284Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-12-0.json": {
+      "sha256": "abdbfc134b481452a55a056fd83366ad6330030c81eca643140af159009b2cf9",
+      "bytes": 120025,
+      "rows": 500,
+      "retrieved_at": "2026-12-26T07:25:48.220046Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-12-500.json": {
+      "sha256": "d61a4c6a5ff7dabb3cd526d158dfa9db2f92758757e0e8705c6aa7eb4f22985e",
+      "bytes": 58717,
+      "rows": 237,
+      "retrieved_at": "2026-12-26T07:25:49.614563Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/nih_reporter/batch-13-0.json": {
+      "sha256": "970e85f53e05a04c2fb6f2a76d6884016d1f8bea56f9bbc2c0656703d73f5186",
+      "bytes": 22968,
+      "rows": 90,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z",
+      "source_url": "https://api.reporter.nih.gov/v2/projects/search",
+      "source": "NIH RePORTER"
+    },
+    "data/raw/openalex.json": {
+      "sha256": "61c597b9f22ea3a9384a80e6ce461516b3e6a56d96ada265be99df5f83f53aca",
+      "bytes": 26949,
+      "rows": 40,
+      "retrieved_at": "2026-12-26T07:22:43.955300Z",
+      "source_url": "https://api.openalex.org/works?filter=doi%3A10.1002%2Fcam4.1353%7C10.1007%2Fs00213-019-05249-5%7C10.1007%2Fs00213-020-05548-2%7C10.1016%2Fj.jaci.2014.12.013%7C10.1016%2Fs2213-8587%2821%2900263-1%7C10.1038%2Fncomms8872%7C10.1038%2Fnmicrobiol.2016.203%7C10.1038%2Fs41419-018-0454-8%7C10.1038%2Fs41430-021-00991-6%7C10.1038%2Fs41467-019-09865-9%7C10.1038%2Fs41467-020-17687-3%7C10.1038%2Fs41598-018-21331-y%7C10.1038%2Fsrep26051%7C10.1039%2Fc7ra05444k%7C10.1039%2Fd0ra04566g%7C10.1155%2F2019%2F9742765%7C10.1155%2F2020%2F6659314%7C10.1172%2Fjci78253%7C10.1172%2Fjci81187%7C10.1186%2Fs12889-020-09939-0%7C10.1186%2Fs12943-018-0933-7%7C10.1186%2Fs12943-019-0981-7%7C10.1186%2Fs12943-019-1108-x%7C10.1186%2Fs12943-020-01206-5%7C10.1186%2Fs13045-019-0830-6%7C10.1186%2Fs13046-018-0677-7%7C10.1186%2Fs13287-021-02265-1%7C10.1186%2Fs13578-020-00416-0%7C10.1371%2Fjournal.pbio.1002593%7C10.1371%2Fjournal.pone.0124344%7C10.1371%2Fjournal.pone.0158347%7C10.1371%2Fjournal.pone.0230615%7C10.1371%2Fjournal.pone.0232974%7C10.1371%2Fjournal.pone.0239799%7C10.1371%2Fjournal.pone.0247642%7C10.1371%2Fjournal.pone.0259283%7C10.3389%2Ffbioe.2021.705886%7C10.3389%2Ffchem.2020.00799%7C10.3390%2Fjfb6010104%7C10.7554%2Felife.12248&select=id%2Cdoi%2Cpublication_year%2Cis_retracted%2Ccited_by_count%2Ccounts_by_year&per_page=40",
+      "source": "OpenAlex"
+    },
+    "data/raw/pmc_notices.xml": {
+      "sha256": "f5c615877b494d7cfa3783bc6d6e44889557cd2b1b617904178e067144b31efc",
+      "bytes": 458200,
+      "rows": 40,
+      "retrieved_at": "2026-12-26T07:22:44.691687Z",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5898414,13179128,6461254,11465825,8348868,11213499,11137134,10507466,9879001,10654567,10484450,11300294,11513733,6023297,10586418,9778587,9639172,11659612,10757124,11156375,9948469,9205067,10057760,9270785,11034067,6913924,8022223,9256696,9338635,9668138,10014094,9713613,10499779,10115267,10616166,10422759,10354919,11513715,10834373,10631952&retmode=xml",
+      "source": "PubMed Central"
+    },
+    "data/raw/retraction_watch.csv": {
+      "sha256": "5c84931f842b092594bd87b3125cc96f8df8bb2be53ce82d02340b53cc62bdd5",
+      "bytes": 69224835,
+      "rows": 74980,
+      "retrieved_at": "2026-12-26T07:22:42.615766Z",
+      "source_url": "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv",
+      "source": "Crossref / Retraction Watch"
+    },
+    "data/sources.json": {
+      "sha256": "45a3c112fcf38309395a4055430ac859a21b803a880fe5ecb1ed0eb2c207f2e0",
+      "bytes": 96632,
+      "rows": 184,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z"
+    },
+    "outputs/index.html": {
+      "sha256": "f363ac90013b4b262cc7b11dac6c1464dd5adf22740245a26bf5cb65c0e1bc9e",
+      "bytes": 252365,
+      "rows": 192,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z"
+    },
+    "outputs/index.md": {
+      "sha256": "cdee57232861570dc09b19a47d804f041d1958b53e1c7f2cd8ef971ecccf2687",
+      "bytes": 90724,
+      "rows": 192,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z"
+    },
+    "outputs/ledger.csv": {
+      "sha256": "efee965a4dc56640bfdcc640993a82bce9865c2a3c851fa0342137ceb2b497b3",
+      "bytes": 470844,
+      "rows": 192,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z"
+    },
+    "outputs/ledger.jsonl": {
+      "sha256": "107de513c5f05dc1d5a4afe30e36f1cd68e4a0be10f083f53f937c17ca60a241",
+      "bytes": 509908,
+      "rows": 192,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z"
+    },
+    "outputs/receipt.schema.json": {
+      "sha256": "b52fa68220ae48c6daccd36b02cc4989ff17b6ceaed16d17b59268f12a4409f0",
+      "bytes": 3257,
+      "rows": 1,
+      "retrieved_at": "2026-12-26T07:25:50.872186Z"
+    }
+  }
+}

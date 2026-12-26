@@ -51,6 +51,7 @@ function contentTypeFor(filePath) {
 	if (filePath.endsWith('.xml')) return 'application/xml; charset=utf-8';
 	if (filePath.endsWith('.txt')) return 'text/plain; charset=utf-8';
 	if (filePath.endsWith('.json')) return 'application/json; charset=utf-8';
+	if (filePath.endsWith('.jsonl') || filePath.endsWith('.ndjson')) return 'application/x-ndjson; charset=utf-8';
 	if (filePath.endsWith('.csv')) return 'text/csv; charset=utf-8';
 	return 'application/octet-stream';
 }
@@ -245,7 +246,9 @@ async function runEvalSuite(distDir, expectedData) {
 			{ q: 'Which US operating robotics startups filed SEC Form D in H2 2026?', route: '/drops/physical-ai-capital-2026/', mustContain: ['Ultra Robotics', '$57,089,457', 'ANDROMEDA ROBOTICS', 'Parallel Robotics', 'Luminous Robotics'] },
 			{ q: 'Are VC funds/SPVs separated from operating robotics startups?', route: '/drops/physical-ai-capital-2026/', mustContain: ['Separated From Operating Startups', 'Chang Robotics Fund', 'Slip Robotics V Investor'] },
 			{ q: 'Does Drop 1 honestly disclose the empirical lead-time audit falsifier?', route: '/drops/physical-ai-capital-2026/', mustContain: ['+40 to 70 days ahead of press', '24 to 72 hours', 'Cypher Robotics', 'Mondio Robotics'] },
-			{ q: 'Can an agent fetch the entire site corpus in one request via /llms-full.txt?', route: '/llms-full.txt', mustContain: ['Danial Hasan', 'Ultra Robotics', 'Larus Technologies', '130/130 towel vertices', 'AI Science Protocol'] },
+			{ q: 'Does the Open Scientific Integrity Ledger expose all 192 Tier 1 records, 366 NIH grants, and post-retraction citation totals without JS?', route: '/drops/science-integrity-ledger/', mustContain: ['192', '40', '152', '366', '5,146', '10.7554/eLife.12248', 'FR-2026-08675', 'SHA256SUMS.txt'] },
+			{ q: 'Does the Open Scientific Integrity Ledger preserve strict non-defamation policy framing?', route: '/drops/science-integrity-ledger/', mustContain: ['A journal retraction alone does not establish misconduct', 'Federal Register', 'NIH RePORTER', 'OpenAlex'] },
+			{ q: 'Can an agent fetch the entire site corpus in one request via /llms-full.txt?', route: '/llms-full.txt', mustContain: ['Danial Hasan', 'Ultra Robotics', 'Larus Technologies', '130/130 towel vertices', 'AI Science Protocol', 'Open Scientific Integrity Ledger', '10.7554/eLife.12248'] },
 		];
 
 		let qaPassed = 0;

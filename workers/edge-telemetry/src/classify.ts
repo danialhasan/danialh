@@ -9,6 +9,8 @@ export type ClientType =
 export type SurfaceType =
 	| 'dataset_csv'
 	| 'dataset_json'
+	| 'dataset_jsonl'
+	| 'dataset_checksums'
 	| 'llms_txt'
 	| 'markdown_mirror'
 	| 'markdown_negotiated'
@@ -51,9 +53,6 @@ const STATIC_EXT_RE =
 
 const SCANNER_PATH_RE =
 	/(?:^\/(?:wp-admin|wp-content|wp-includes|wp-login\.php|xmlrpc\.php|\.env|\.git|phpmyadmin|cgi-bin|k\.php)\b|\.(?:php|asp|aspx|jsp|cgi|sql|bak)$)/i;
-
-const DATASET_PATH_RE =
-	/(?:^\/drops\/([^/]+)\/data\/([^/]+)\.(csv|json)$|^\/research\/([^/]+)\.(json|csv)$|\.csv$)/i;
 
 const AI_BOT_RULES: ReadonlyArray<readonly [RegExp, string]> = [
 	[/OAI-SearchBot/i, 'OAI-SearchBot'],
@@ -157,7 +156,7 @@ export function parseDatasetPath(pathname: string): {
 	readonly datasetFile: string | null;
 	readonly fileExt: string | null;
 } {
-	const dropMatch = /^\/drops\/([^/]+)\/data\/([^/]+)\.(csv|json)$/i.exec(pathname);
+	const dropMatch = /^\/drops\/([^/]+)\/data\/([^/]+)\.(csv|json|jsonl|ndjson)$/i.exec(pathname);
 	if (dropMatch) {
 		return {
 			isDataset: true,
@@ -166,7 +165,16 @@ export function parseDatasetPath(pathname: string): {
 			fileExt: (dropMatch[3] ?? '').toLowerCase(),
 		};
 	}
-	const researchMatch = /^\/research\/([^/]+)\.(csv|json)$/i.exec(pathname);
+	const dropChecksumsMatch = /^\/drops\/([^/]+)\/(?:data\/)?(SHA256SUMS\.txt)$/i.exec(pathname);
+	if (dropChecksumsMatch) {
+		return {
+			isDataset: true,
+			dropSlug: dropChecksumsMatch[1] ?? null,
+			datasetFile: (dropChecksumsMatch[2] ?? 'sha256sums.txt').toLowerCase(),
+			fileExt: 'txt',
+		};
+	}
+	const researchMatch = /^\/research\/([^/]+)\.(csv|json|jsonl|ndjson)$/i.exec(pathname);
 	if (researchMatch) {
 		return {
 			isDataset: true,
@@ -175,13 +183,14 @@ export function parseDatasetPath(pathname: string): {
 			fileExt: (researchMatch[2] ?? '').toLowerCase(),
 		};
 	}
-	if (/\.csv$/i.test(pathname)) {
+	if (/\.(?:csv|jsonl|ndjson)$/i.test(pathname)) {
 		const parts = pathname.split('/');
+		const ext = (pathname.split('.').pop() ?? 'csv').toLowerCase();
 		return {
 			isDataset: true,
 			dropSlug: null,
 			datasetFile: (parts[parts.length - 1] ?? pathname).toLowerCase(),
-			fileExt: 'csv',
+			fileExt: ext,
 		};
 	}
 	return { isDataset: false, dropSlug: null, datasetFile: null, fileExt: null };
@@ -193,6 +202,8 @@ export function classifySurface(
 	dataset: ReturnType<typeof parseDatasetPath>,
 ): SurfaceType {
 	if (dataset.isDataset) {
+		if (dataset.fileExt === 'txt') return 'dataset_checksums';
+		if (dataset.fileExt === 'jsonl' || dataset.fileExt === 'ndjson') return 'dataset_jsonl';
 		return dataset.fileExt === 'json' ? 'dataset_json' : 'dataset_csv';
 	}
 	if (pathname === '/llms.txt' || pathname === '/llms-full.txt') return 'llms_txt';

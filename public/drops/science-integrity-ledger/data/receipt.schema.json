@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tier 1 case receipt",
+  "description": "Validates the receipt object of one ledger line. A source digest covers the entire raw response named by source_file. The separate reason_evidence object identifies the journal notice when the source is an index.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "source_url", "source_file", "primary_url", "retrieved_at", "source_sha256", "tier", "adjudication_status", "official_reason", "zombie_citations"],
+  "properties": {
+    "source": {"enum": ["Federal Register / Office of Research Integrity", "Crossref / Retraction Watch"]},
+    "source_url": {"$ref": "#/$defs/url"},
+    "source_file": {"type": "string", "pattern": "^data/raw/[A-Za-z0-9_./-]+$"},
+    "primary_url": {"$ref": "#/$defs/url"},
+    "retrieved_at": {"$ref": "#/$defs/timestamp"},
+    "source_sha256": {"$ref": "#/$defs/hash"},
+    "tier": {"const": 1},
+    "adjudication_status": {"enum": ["official_finding", "retraction"]},
+    "official_reason": {"type": "string", "pattern": "\\S", "description": "Contiguous official text excerpt after XML markup removal and whitespace normalization."},
+    "zombie_citations": {"type": ["integer", "null"], "minimum": 0, "description": "Sum of reported OpenAlex annual counts strictly after the retraction year. Null means unavailable or inapplicable."},
+    "reason_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "source_url", "source_file", "primary_url", "retrieved_at", "source_sha256", "pmcid", "credit", "license_url"],
+      "properties": {
+        "source": {"const": "PubMed Central"},
+        "source_url": {"$ref": "#/$defs/url"},
+        "source_file": {"const": "data/raw/pmc_notices.xml"},
+        "primary_url": {"type": "string", "pattern": "^https://pmc\\.ncbi\\.nlm\\.nih\\.gov/articles/PMC[0-9]+/$"},
+        "retrieved_at": {"$ref": "#/$defs/timestamp"},
+        "source_sha256": {"$ref": "#/$defs/hash"},
+        "pmcid": {"type": "string", "pattern": "^PMC[0-9]+$"},
+        "credit": {"type": "string", "minLength": 1},
+        "license_url": {"type": "string", "pattern": "^https://creativecommons\\.org/licenses/by/[34]\\.0/$"}
+      }
+    }
+  },
+  "if": {"properties": {"adjudication_status": {"const": "retraction"}}},
+  "then": {
+    "required": ["reason_evidence"],
+    "properties": {
+      "source": {"const": "Crossref / Retraction Watch"},
+      "source_file": {"const": "data/raw/retraction_watch.csv"},
+      "primary_url": {"pattern": "^https://doi\\.org/10\\.[0-9]{4,9}/\\S+$"}
+    }
+  },
+  "else": {
+    "properties": {
+      "source": {"const": "Federal Register / Office of Research Integrity"},
+      "source_file": {"pattern": "^data/raw/federal_register/[A-Za-z0-9]+-[0-9]+\\.xml$"},
+      "primary_url": {"pattern": "^https://www\\.federalregister\\.gov/documents/"},
+      "zombie_citations": {"type": "null"},
+      "reason_evidence": false
+    }
+  },
+  "$defs": {
+    "url": {"type": "string", "format": "uri", "pattern": "^https://[^/\\s]+/\\S+$"},
+    "timestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

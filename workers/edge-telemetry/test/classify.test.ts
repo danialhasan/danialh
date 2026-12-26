@@ -144,6 +144,53 @@ describe('decideTelemetry', () => {
 		expect(botCsv?.client.isBot).toBe(true);
 	});
 
+	it('captures dataset_download for Open Scientific Integrity Ledger JSONL, CSV, manifest JSON, and SHA256SUMS.txt', () => {
+		const jsonl = decideTelemetry({
+			method: 'GET',
+			pathname: '/drops/science-integrity-ledger/data/ledger.jsonl',
+			status: 200,
+			userAgent: gptBotUa,
+			accept: '*/*',
+			contentType: 'application/x-ndjson; charset=utf-8',
+			negotiatedHeader: null,
+			selfEvalHeader: null,
+		});
+		expect(jsonl?.event).toBe('dataset_download');
+		expect(jsonl?.surfaceType).toBe('dataset_jsonl');
+		expect(jsonl?.dropSlug).toBe('science-integrity-ledger');
+		expect(jsonl?.datasetFile).toBe('ledger.jsonl');
+		expect(jsonl?.fileExt).toBe('jsonl');
+
+		const checksums = decideTelemetry({
+			method: 'GET',
+			pathname: '/drops/science-integrity-ledger/SHA256SUMS.txt',
+			status: 200,
+			userAgent: chromeUa,
+			accept: '*/*',
+			contentType: 'text/plain; charset=utf-8',
+			negotiatedHeader: null,
+			selfEvalHeader: null,
+		});
+		expect(checksums?.event).toBe('dataset_download');
+		expect(checksums?.surfaceType).toBe('dataset_checksums');
+		expect(checksums?.dropSlug).toBe('science-integrity-ledger');
+		expect(checksums?.datasetFile).toBe('sha256sums.txt');
+		expect(checksums?.client.isBot).toBe(false);
+
+		const md = decideTelemetry({
+			method: 'GET',
+			pathname: '/drops/science-integrity-ledger/',
+			status: 200,
+			userAgent: chromeUa,
+			accept: 'text/markdown, text/html;q=0.8',
+			contentType: 'text/markdown; charset=utf-8',
+			negotiatedHeader: 'markdown',
+			selfEvalHeader: null,
+		});
+		expect(md?.event).toBe('agent_fetch');
+		expect(md?.surfaceType).toBe('markdown_negotiated');
+	});
+
 	it('captures agent_fetch for Accept: text/markdown negotiation and /llms.txt', () => {
 		const negotiated = decideTelemetry({
 			method: 'GET',

@@ -49,6 +49,18 @@
     Content-Type = "text/markdown; charset=utf-8"
     X-Robots-Tag = "index, follow"
 
+[[headers]]
+  for = "/drops/*/data/*.jsonl"
+  [headers.values]
+    Content-Type = "application/x-ndjson; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
+[[headers]]
+  for = "/drops/*/SHA256SUMS.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
 # SPA routing fallback (Netlify serves pre-rendered files in dist/ first before falling back)
 [[redirects]]
   from = "/*"

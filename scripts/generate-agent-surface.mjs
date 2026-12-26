@@ -131,7 +131,7 @@ function replaceMetaAndHead(baseHtml, { title, description, canonicalUrl, mdAltU
 }
 
 function buildNavHtml() {
-	return `<nav aria-label="Main"><a href="/">Home</a> · <a href="/research">Research</a> · <a href="/writing">Writing</a> · <a href="/speaking">Speaking</a> · <a href="/work">Work with me</a> · <a href="/about">About</a> · <a href="/stack-2027/">2027 Physical AI Stack</a> · <a href="/drops/physical-ai-capital-2026/">Physical AI Capital Map</a> · <a href="/llms.txt">llms.txt</a></nav>`;
+	return `<nav aria-label="Main"><a href="/">Home</a> · <a href="/research">Research</a> · <a href="/writing">Writing</a> · <a href="/speaking">Speaking</a> · <a href="/work">Work with me</a> · <a href="/about">About</a> · <a href="/stack-2027/">2027 Physical AI Stack</a> · <a href="/drops/science-integrity-ledger/">Open Scientific Integrity Ledger</a> · <a href="/drops/physical-ai-capital-2026/">Physical AI Capital Map</a> · <a href="/llms.txt">llms.txt</a></nav>`;
 }
 
 function buildHomeContent({ PROFILE, PROOF_ITEMS, RESEARCH_STREAM, BLOG_POSTS, DATA_DROPS }) {
@@ -529,6 +529,44 @@ function enhanceDataDrop(dropEntry) {
 	const mdRel = `${dropEntry.path.replace(/^\/+/, '')}index.md`;
 	const mdUrl = `${SITE_ORIGIN}/${mdRel}`;
 
+	// Static-markdown drops (e.g., Open Scientific Integrity Ledger) carry pre-verified HTML + index.md + SHA256SUMS.txt
+	if (dropEntry.staticMarkdownRelative) {
+		const staticMdPath = path.join(ROOT, dropEntry.staticMarkdownRelative);
+		const md = fs.readFileSync(staticMdPath, 'utf8');
+		writeFile(mdRel, md);
+
+		let raw = fs.readFileSync(dropDistHtml, 'utf8');
+		if (!/rel="canonical"/i.test(raw)) {
+			const distList = Object.entries(drop.files || {})
+				.filter(([, meta]) => meta.encodingFormat && meta.encodingFormat !== 'text/markdown')
+				.map(([name, meta]) => ({
+					'@type': 'DataDownload',
+					name,
+					encodingFormat: meta.encodingFormat,
+					contentUrl: meta.url || `${SITE_ORIGIN}${meta.href}`,
+				}));
+			const jsonLd = {
+				'@context': 'https://schema.org',
+				'@type': 'Dataset',
+				name: drop.title,
+				description: drop.summary,
+				url: canonicalUrl,
+				datePublished: drop.date,
+				dateModified: drop.date,
+				creator: { '@type': 'Person', name: 'Danial Hasan', url: `${SITE_ORIGIN}/` },
+				distribution: distList,
+			};
+			const headInsert = [
+				`<link rel="canonical" href="${canonicalUrl}">`,
+				`<link rel="alternate" type="text/markdown" href="${mdUrl}" title="${escHtml(drop.title)} (Markdown)">`,
+				`<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+			].join('\n');
+			raw = raw.replace(/<\/head>/i, `${headInsert}\n</head>`);
+			fs.writeFileSync(dropDistHtml, raw, 'utf8');
+		}
+		return { canonicalUrl, mdUrl, title: drop.title, date: drop.date, md };
+	}
+
 	const jsonLd = {
 		'@context': 'https://schema.org',
 		'@type': 'Dataset',
@@ -865,6 +903,7 @@ async function main() {
 		'',
 	].join('\n');
 	writeFile('llms.txt', llmsTxt);
+	fs.writeFileSync(path.join(ROOT, 'public/llms.txt'), llmsTxt, 'utf8');
 
 	// 12. Auto-generated /llms-full.txt
 	const llmsFull = [

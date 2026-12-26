@@ -77,6 +77,9 @@ watch(
 				<SiteLink class="inline-link" to="/research#protocol">How I test ↓</SiteLink>
 				<a class="inline-link" href="/stack-2027/">2027 Physical AI Stack Guide ↗</a>
 				<a class="inline-link" href="/drops/physical-ai-capital-2026/">Physical AI Capital Map ↗</a>
+				<a class="inline-link" href="/drops/science-integrity-ledger/"
+					>Scientific Integrity Ledger ↗</a
+				>
 			</nav>
 		</PageIntro>
 

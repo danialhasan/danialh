@@ -33,7 +33,9 @@ const notes = WRITING_EXPERIMENT_NOTES.map((note) => ({
 				<div>
 					<h2 id="writing-drops-heading">Open data drops</h2>
 				</div>
-				<span class="lab-count">{{ DATA_DROPS.length }} drop</span>
+				<span class="lab-count"
+					>{{ DATA_DROPS.length }} {{ DATA_DROPS.length === 1 ? 'drop' : 'drops' }}</span
+				>
 			</div>
 			<a
 				v-for="drop in DATA_DROPS"
@@ -44,7 +46,9 @@ const notes = WRITING_EXPERIMENT_NOTES.map((note) => ({
 				:href="drop.path"
 			>
 				<div>
-					<span class="eyeline">{{ drop.category }} · Interactive dataset &amp; CSVs</span>
+					<span class="eyeline"
+						>{{ drop.category }} · {{ drop.formatLabel ?? 'Interactive dataset & CSVs' }}</span
+					>
 					<h3>{{ drop.title }}</h3>
 					<p class="blog-summary">{{ drop.summary }}</p>
 				</div>
