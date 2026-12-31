@@ -383,10 +383,15 @@ function buildBlogPostContent(post) {
 			<p>${escHtml(post.category)} · ${escHtml(post.date)} · ${escHtml(post.readTime)}</p>
 			<h1>${escHtml(post.title)}</h1>
 			<p>${escHtml(post.summary)}</p>
+			${
+				post.heroFigure
+					? `<figure><img src="${escHtml(post.heroFigure.src)}" alt="${escHtml(post.heroFigure.alt)}"${post.heroFigure.width ? ` width="${escHtml(post.heroFigure.width)}"` : ''}${post.heroFigure.height ? ` height="${escHtml(post.heroFigure.height)}"` : ''} /><figcaption>${escHtml(post.heroFigure.caption)}</figcaption></figure>`
+					: ''
+			}
 			${post.media ? `<p>Media: ${escHtml(post.media.caption)}${post.media.ctaHref ? ` <a href="${escHtml(post.media.ctaHref)}">${escHtml(post.media.ctaLabel || post.media.ctaHref)}</a>` : ''}</p>` : ''}
 			${post.sections.map((s) => `
 				<section>
-					<h2>${escHtml(s.heading)}</h2>
+					${s.heading ? `<h2>${escHtml(s.heading)}</h2>` : ''}
 					${s.paragraphs.map((p) => `<p>${escHtml(p)}</p>`).join('\n')}
 					${s.quote ? `<blockquote><p>${escHtml(s.quote)}</p></blockquote>` : ''}
 					${renderTableHtml(s.table)}
@@ -418,6 +423,9 @@ function buildBlogPostContent(post) {
 		'',
 		post.summary,
 		'',
+		...(post.heroFigure
+			? [`![${post.heroFigure.alt}](${SITE_ORIGIN}${post.heroFigure.src})`, `*${post.heroFigure.caption}*`, '']
+			: []),
 		...(post.media
 			? [
 					`**Media:** ${post.media.caption}${post.media.ctaHref ? ` (${SITE_ORIGIN}${post.media.ctaHref})` : ''}`,
@@ -425,8 +433,7 @@ function buildBlogPostContent(post) {
 				]
 			: []),
 		...post.sections.flatMap((s) => [
-			`## ${s.heading}`,
-			'',
+			...(s.heading ? [`## ${s.heading}`, ''] : []),
 			...s.paragraphs.flatMap((p) => [p, '']),
 			...(s.quote ? [`> ${s.quote}`, ''] : []),
 			...renderTableMd(s.table),
@@ -868,12 +875,13 @@ async function main() {
 	const sortedPosts = sortByDateDesc(BLOG_POSTS);
 	for (const post of sortedPosts) {
 		const routePath = `/writing/${post.slug}`;
+		const resolvedOgImage = post.ogImage || post.heroFigure?.src;
 		emitSpaRoute({
 			routePath,
 			title: `${post.title} | Writing | Danial Hasan`,
 			description: post.summary,
 			ogType: 'article',
-			ogImage: post.ogImage,
+			ogImage: resolvedOgImage,
 			lastmod: post.date,
 			priority: '0.85',
 			jsonLd: {
@@ -884,7 +892,7 @@ async function main() {
 				datePublished: post.date,
 				dateModified: post.date,
 				url: `${SITE_ORIGIN}${routePath}`,
-				...(post.ogImage ? { image: `${SITE_ORIGIN}${post.ogImage}` } : {}),
+				...(resolvedOgImage ? { image: `${SITE_ORIGIN}${resolvedOgImage}` } : {}),
 				author: { '@type': 'Person', name: 'Danial Hasan', url: `${SITE_ORIGIN}/` },
 			},
 			content: buildBlogPostContent(post),

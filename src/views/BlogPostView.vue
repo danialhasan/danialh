@@ -34,8 +34,9 @@ watchEffect(() => {
 	if (canonical) canonical.setAttribute('href', fullUrl);
 	const ogUrl = document.querySelector('meta[property="og:url"]');
 	if (ogUrl) ogUrl.setAttribute('content', fullUrl);
-	if (post.value.ogImage) {
-		const fullImg = `https://www.danialh.com${post.value.ogImage}`;
+	const resolvedOgImage = post.value.ogImage ?? post.value.heroFigure?.src;
+	if (resolvedOgImage) {
+		const fullImg = `https://www.danialh.com${resolvedOgImage}`;
 		const ogImg = document.querySelector('meta[property="og:image"]');
 		if (ogImg) ogImg.setAttribute('content', fullImg);
 		const twImg = document.querySelector('meta[name="twitter:image"]');
@@ -59,6 +60,19 @@ watchEffect(() => {
 				<p class="copy">{{ post.summary }}</p>
 			</PageIntro>
 
+			<figure v-if="post.heroFigure" class="blog-figure blog-hero-figure">
+				<img
+					:src="post.heroFigure.src"
+					:alt="post.heroFigure.alt"
+					:width="post.heroFigure.width"
+					:height="post.heroFigure.height"
+					loading="eager"
+					fetchpriority="high"
+					decoding="async"
+				/>
+				<figcaption>{{ post.heroFigure.caption }}</figcaption>
+			</figure>
+
 			<figure v-if="post.media" v-reveal class="blog-media">
 				<video
 					controls
@@ -78,8 +92,13 @@ watchEffect(() => {
 			</figure>
 
 			<article class="blog-body">
-				<section v-for="section in post.sections" :key="section.heading" v-reveal class="blog-section">
-					<h2>{{ section.heading }}</h2>
+				<section
+					v-for="(section, sIdx) in post.sections"
+					:key="section.heading || 'sec-' + sIdx"
+					v-reveal
+					class="blog-section"
+				>
+					<h2 v-if="section.heading">{{ section.heading }}</h2>
 					<p v-for="(paragraph, i) in section.paragraphs" :key="'p-' + i">{{ paragraph }}</p>
 					<blockquote v-if="section.quote" class="blog-quote">
 						<p>{{ section.quote }}</p>

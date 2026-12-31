@@ -884,8 +884,16 @@
 		line-height: 1.55;
 		color: var(--muted);
 	}
+	.blog-hero-figure {
+		margin-top: clamp(30px, 3.6vw, 48px);
+		max-width: 920px;
+	}
+	.blog-hero-figure figcaption {
+		margin-top: 12px;
+		font-size: 15px;
+	}
 	.blog-example {
-		margin-top: 20px;
+		margin: 22px 0;
 		padding: 18px 20px;
 		background: var(--surface);
 		border: 1px solid var(--line);

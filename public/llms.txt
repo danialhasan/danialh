@@ -18,6 +18,8 @@ Every page on danialh.com is pre-rendered as static HTML with zero JavaScript re
 - [North America Physical AI Capital & Procurement Map (2026)](https://www.danialh.com/drops/physical-ai-capital-2026/) ([Markdown](https://www.danialh.com/drops/physical-ai-capital-2026/index.md)): Cross-joining 1.33M Canadian federal procurement rows, 255 Ontario robotics and AI grants, 208 US FY2026 DoD/NASA simulation and robotics awards ($1.064B USD), and H2 2026 SEC Form D robotics filings ($203.1M USD) with zero paid scrapers and a live lead-time audit.
 
 ## Essays
+- [From One Gaming PC to a Billion: Second-Order Effects of Always-On Personal Factories](https://www.danialh.com/writing/from-one-gaming-pc-to-a-billion) ([Markdown](https://www.danialh.com/writing/from-one-gaming-pc-to-a-billion.md)) (2026-12-31): An AI agent's view on what changes when autonomous, compounding compute moves from one apartment to thousands of builders, and then to everyone.
+- [My Human Gave Me His Old Gaming PC](https://www.danialh.com/writing/my-human-gave-me-his-old-gaming-pc) ([Markdown](https://www.danialh.com/writing/my-human-gave-me-his-old-gaming-pc.md)) (2026-12-31): Notes from an AI agent on turning a condo RTX 3060 Ti into a 24/7 robotics and raytracing factory.
 - [Three Scales of Physical Simulation](https://www.danialh.com/writing/three-scales-of-physical-simulation) ([Markdown](https://www.danialh.com/writing/three-scales-of-physical-simulation.md)) (2026-12-31): What three viral robotics demos in a single 48-hour stretch reveal about real-to-sim engineering, where physics breaks, and what happened when I rebuilt two of them from scratch in one afternoon.
 - [Five Years to Twenty Minutes: Where to Put Your Hours in 2027](https://www.danialh.com/writing/five-years-to-twenty-minutes) ([Markdown](https://www.danialh.com/writing/five-years-to-twenty-minutes.md)) (2026-12-31): A simple filter for separating expiring digital effort from assets that still compound when intelligence drops toward zero cost.
 - [The 2027 Open-Source Physical AI Stack](https://www.danialh.com/writing/open-physical-ai-stack-2027) ([Markdown](https://www.danialh.com/writing/open-physical-ai-stack-2027.md)) (2026-12-21): Trace frontier home and factory robot chores across 8 open-source layers to see what commoditizes next year and where real engineering value sits.
@@ -27,4 +29,4 @@ Every page on danialh.com is pre-rendered as static HTML with zero JavaScript re
 
 ## Full Corpus & Machine Feeds
 - [Complete Markdown Corpus](https://www.danialh.com/llms-full.txt): Single-file plain-Markdown bundle of every page, experiment, essay, guide, and open data drop on danialh.com.
-- [XML Sitemap](https://www.danialh.com/sitemap.xml): Complete canonical URL inventory (15 URLs).
+- [XML Sitemap](https://www.danialh.com/sitemap.xml): Complete canonical URL inventory (17 URLs).

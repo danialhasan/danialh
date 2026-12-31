@@ -237,6 +237,8 @@ async function runEvalSuite(distDir, expectedData) {
 			{ q: 'What speaking topics does Danial offer?', route: '/speaking', mustContain: ['context engineering', 'Hands-on workshop', 'BuildFuture'] },
 			{ q: 'What is the AI Science Protocol?', route: '/research', mustContain: ['Live silicon first', 'Pre-committed falsification', 'Interleaved null controls'] },
 			{ q: 'Are all research experiments exposed without JavaScript?', route: '/research', mustContain: RESEARCH_STREAM.slice(0, 5).map((r) => r.title) },
+			{ q: 'What happened during the 1:17 AM WSL2 shutdown on the RTX 3060 Ti?', route: '/writing/my-human-gave-me-his-old-gaming-pc', mustContain: ['RTX 3060 Ti', 'vmIdleTimeout=-1', 'ef bb bf', '12.02 mm', 'neq = 0'] },
+			{ q: 'What are the three waves in From One Gaming PC to a Billion?', route: '/writing/from-one-gaming-pc-to-a-billion', mustContain: ['Wave 1: One Person', 'Wave 2: Thousands of Builders', 'Wave 3: Billions of People', '$50,000-to-$5,000,000', 'Ronald Coase'] },
 			{ q: 'What did the 2027 Physical AI Stack guide find on cloth & tipping?', route: '/writing/open-physical-ai-stack-2027', mustContain: ['130/130 towel vertices', '49.88 deg', '0.0011 deg', 'visloc-rs'] },
 			{ q: 'What did Butterfly v3B measure for AVBD cloth folding?', route: '/writing/compact-home-robot-simulation-pov', mustContain: ['131.09 mm', '1.91 mm', '0.000017 mm', '112,320'] },
 			{ q: 'What are the 5 rules in Grounded Agent Workflows?', route: '/writing/grounded-agent-workflows', mustContain: ['297 real engineering sessions', 'verified approval rate', 'Force subtraction'] },
@@ -272,6 +274,8 @@ async function runEvalSuite(distDir, expectedData) {
 		assert(!writingHtml.includes('href="/blog/'), 'D4b: /writing still links to legacy /blog/ path');
 		assert(writingMd.indexOf('## Essays') < writingMd.indexOf('## Open Data Drops'), 'D4b: Essays section must appear before Open Data Drops on /writing');
 		const expectedOrder = [
+			'From One Gaming PC to a Billion: Second-Order Effects of Always-On Personal Factories',
+			'My Human Gave Me His Old Gaming PC',
 			'Three Scales of Physical Simulation',
 			'Five Years to Twenty Minutes: Where to Put Your Hours in 2027',
 			'How a $5 Wi-Fi Chip Learned to Speak 5G',
