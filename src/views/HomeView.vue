@@ -32,8 +32,8 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 				<p class="copy">
 					I build AI systems at <a :href="PROFILE.links.appear">Appear</a> and test models on real
 					hardware. <br />Outside work, I advise founders at
-					<a :href="PROFILE.links.hasanlabs">HasanLabs</a> and host hands-on AI and robotics events
-					in Toronto.
+					<a :href="PROFILE.links.hasanlabs">HasanLabs</a> and co-organize
+					<a :href="PROFILE.links.tpi">Toronto Physical Intelligence</a> events.
 				</p>
 				<div class="hero-links">
 					<SiteLink v-sheen class="lab-link" to="/research"
@@ -60,8 +60,8 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 				<p>
 					I build AI systems at <a :href="PROFILE.links.appear">Appear</a> and test models on real
 					hardware. Outside work, I advise founders at
-					<a :href="PROFILE.links.hasanlabs">HasanLabs</a> and host hands-on AI and robotics events
-					in Toronto.
+					<a :href="PROFILE.links.hasanlabs">HasanLabs</a> and co-organize
+					<a :href="PROFILE.links.tpi">Toronto Physical Intelligence</a> events.
 				</p>
 				<SocialLinks />
 			</div>

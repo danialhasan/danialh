@@ -41,6 +41,9 @@ const formats = SPEAKING_FORMATS;
 						loading="lazy"
 					/>
 				</article>
+				<a class="inline-link" :href="PROFILE.links.tpi"
+					>Toronto Physical Intelligence on Luma <Icon name="arrow"
+				/></a>
 				<a class="inline-link" :href="PROFILE.links.workshop"
 					>Intro to Harness Engineering on Luma <Icon name="arrow"
 				/></a>

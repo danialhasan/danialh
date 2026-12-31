@@ -139,7 +139,7 @@ function buildHomeContent({ PROFILE, PROOF_ITEMS, RESEARCH_STREAM, BLOG_POSTS, D
 	const html = `
 		${buildNavHtml()}
 		<h1>${escHtml(PROFILE.name)}</h1>
-		<p>I build AI systems at <a href="${escHtml(PROFILE.links.appear)}">Appear</a> and test models on real hardware. Outside work, I advise founders at <a href="${escHtml(PROFILE.links.hasanlabs)}">HasanLabs</a> and host hands-on AI and robotics events in Toronto.</p>
+		<p>I build AI systems at <a href="${escHtml(PROFILE.links.appear)}">Appear</a> and test models on real hardware. Outside work, I advise founders at <a href="${escHtml(PROFILE.links.hasanlabs)}">HasanLabs</a> and co-organize <a href="${escHtml(PROFILE.links.tpi)}">Toronto Physical Intelligence</a> events.</p>
 		<h2>Open Research Lab Highlights</h2>
 		<ul>
 			${topResearch.map((r) => `<li><a href="/research#${escHtml(r.id)}"><strong>${escHtml(r.title)}</strong></a> [${escHtml(r.verdict)} · ${escHtml(r.field)} · ${escHtml(r.date)}] — ${escHtml(r.headlineTakeaway)}</li>`).join('\n')}
@@ -166,13 +166,14 @@ function buildHomeContent({ PROFILE, PROOF_ITEMS, RESEARCH_STREAM, BLOG_POSTS, D
 			<li>X: <a href="${escHtml(PROFILE.links.x)}" rel="me">@danialhasan</a></li>
 			<li>LinkedIn: <a href="${escHtml(PROFILE.links.linkedin)}" rel="me">dhasandev</a></li>
 			<li>Advisory: <a href="${escHtml(PROFILE.links.hasanlabs)}">HasanLabs</a></li>
+			<li>Community Events: <a href="${escHtml(PROFILE.links.tpi)}">Toronto Physical Intelligence (Luma)</a></li>
 		</ul>
 	`;
 	const md = [
 		`# ${PROFILE.name}`,
 		`> Canonical URL: ${SITE_ORIGIN}/`,
 		'',
-		`Toronto-based applied AI engineer and independent open-science researcher. I build AI systems at [Appear](${PROFILE.links.appear}) and test models on real hardware. Outside work, I advise founders through [HasanLabs](${PROFILE.links.hasanlabs}) and host hands-on AI and robotics events in Toronto.`,
+		`Toronto-based applied AI engineer and independent open-science researcher. I build AI systems at [Appear](${PROFILE.links.appear}) and test models on real hardware. Outside work, I advise founders through [HasanLabs](${PROFILE.links.hasanlabs}) and co-organize [Toronto Physical Intelligence](${PROFILE.links.tpi}) events.`,
 		'',
 		'## Featured Interactive Guides & Open Data Drops',
 		`- [The 2027 Open-Source Physical AI Stack](${SITE_ORIGIN}/stack-2027/): 8-layer architecture map across 3 physical robot workloads with 7 verified lab receipts.`,
@@ -193,6 +194,7 @@ function buildHomeContent({ PROFILE, PROOF_ITEMS, RESEARCH_STREAM, BLOG_POSTS, D
 		`- X: ${PROFILE.links.x}`,
 		`- LinkedIn: ${PROFILE.links.linkedin}`,
 		`- HasanLabs: ${PROFILE.links.hasanlabs}`,
+		`- Toronto Physical Intelligence (Luma): ${PROFILE.links.tpi}`,
 		'',
 	].join('\n');
 	return { html, md };
@@ -352,7 +354,7 @@ function buildSpeakingContent({ PROFILE, PROOF_ITEMS, SPEAKING_TOPICS, SPEAKING_
 		<ul>${SPEAKING_FORMATS.map((f) => `<li><strong>${escHtml(f.title)}:</strong> ${escHtml(f.body)}</li>`).join('\n')}</ul>
 		<h2>Past Sessions</h2>
 		<ul>${PROOF_ITEMS.map((e) => `<li><strong>${escHtml(e.org)} (${escHtml(e.tag)}):</strong> ${escHtml(e.title)} ${escHtml(e.body)}</li>`).join('\n')}</ul>
-		<p>Community workshop series: <a href="${escHtml(PROFILE.links.workshop)}">Intro to Harness Engineering on Luma</a>.</p>
+		<p>Community events: <a href="${escHtml(PROFILE.links.tpi)}">Toronto Physical Intelligence on Luma</a> · <a href="${escHtml(PROFILE.links.workshop)}">Intro to Harness Engineering on Luma</a>.</p>
 	`;
 	const md = [
 		'# Speaking & Workshops | Danial Hasan',
@@ -369,6 +371,7 @@ function buildSpeakingContent({ PROFILE, PROOF_ITEMS, SPEAKING_TOPICS, SPEAKING_
 		'## Past Sessions',
 		...PROOF_ITEMS.map((e) => `- **${e.org} (${e.tag}):** ${e.title} ${e.body}`),
 		'',
+		`- Toronto Physical Intelligence (Luma): ${PROFILE.links.tpi}`,
 		`- Workshop link: ${PROFILE.links.workshop}`,
 		'',
 	].join('\n');
@@ -412,7 +415,7 @@ function buildAboutContent({ PROFILE }) {
 		<h2>Open Research</h2>
 		<p>I study how models behave, how to run them faster on GPUs, how to build photoreal physics simulation environments for physical AI and robotics, and how to tell when a coding agent has found a shortcut in a benchmark. I publish experiments, including failed predictions, in the <a href="/research">Open Research Lab</a>.</p>
 		<h2>In Toronto</h2>
-		<p>I organize hands-on <a href="/speaking">AI and robotics events and workshops</a> in Toronto where engineers build on real hardware and test systems in the open.</p>
+		<p>I co-organize <a href="${escHtml(PROFILE.links.tpi)}">Toronto Physical Intelligence</a> and host hands-on <a href="/speaking">AI and robotics events and workshops</a> in Toronto where engineers build on real hardware and test systems in the open.</p>
 		<h2>Verified Links</h2>
 		<ul>
 			<li>Email: <a href="mailto:${escHtml(PROFILE.email)}">${escHtml(PROFILE.email)}</a></li>
@@ -437,6 +440,7 @@ function buildAboutContent({ PROFILE }) {
 		`- GitHub: ${PROFILE.links.github}`,
 		`- X: ${PROFILE.links.x}`,
 		`- LinkedIn: ${PROFILE.links.linkedin}`,
+		`- Toronto Physical Intelligence (Luma): ${PROFILE.links.tpi}`,
 		'',
 	].join('\n');
 	return { html, md };

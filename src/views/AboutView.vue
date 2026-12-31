@@ -46,8 +46,9 @@ import SocialLinks from '@/components/SocialLinks.vue';
 			<h2>In Toronto</h2>
 			<div class="copy">
 				<p>
-					I organize hands-on <SiteLink to="/speaking">AI and robotics events and workshops</SiteLink>
-					in Toronto where engineers build on real hardware and test systems in the open.
+					I co-organize <a :href="PROFILE.links.tpi">Toronto Physical Intelligence</a> and host
+					hands-on <SiteLink to="/speaking">AI and robotics events and workshops</SiteLink> in
+					Toronto where engineers build on real hardware and test systems in the open.
 				</p>
 			</div>
 		</section>

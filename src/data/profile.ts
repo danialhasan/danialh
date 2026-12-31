@@ -25,6 +25,7 @@ export const PROFILE = {
 		linkedin: 'https://www.linkedin.com/in/dhasandev',
 		remedys: 'https://remedys.ai',
 		squad: 'https://trysquad.ai',
+		tpi: 'https://lu.ma/tpi-to',
 		workshop: 'https://luma.com/x18r7e9n',
 	},
 };
