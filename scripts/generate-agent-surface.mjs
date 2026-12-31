@@ -75,7 +75,7 @@ function routeToMdPath(routePath) {
 	return `${routePath}.md`;
 }
 
-function replaceMetaAndHead(baseHtml, { title, description, canonicalUrl, mdAltUrl, ogType = 'website', jsonLd, staticBodyHtml }) {
+function replaceMetaAndHead(baseHtml, { title, description, canonicalUrl, mdAltUrl, ogType = 'website', ogImage, jsonLd, staticBodyHtml }) {
 	let out = baseHtml;
 	const safeTitle = escHtml(title);
 	const safeDesc = escHtml(description);
@@ -115,6 +115,17 @@ function replaceMetaAndHead(baseHtml, { title, description, canonicalUrl, mdAltU
 		/<meta\s+name="twitter:description"[\s\S]*?\/>/i,
 		`<meta name="twitter:description" content="${safeDesc}" />`,
 	);
+	if (ogImage) {
+		const fullImg = escHtml(ogImage.startsWith('http') ? ogImage : `${SITE_ORIGIN}${ogImage}`);
+		out = out.replace(
+			/<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/i,
+			`<meta property="og:image" content="${fullImg}" />`,
+		);
+		out = out.replace(
+			/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/i,
+			`<meta name="twitter:image" content="${fullImg}" />`,
+		);
+	}
 
 	if (jsonLd) {
 		const ldScript = `<script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2)}\n\t\t</script>`;
@@ -301,6 +312,40 @@ function buildWritingContent({ BLOG_POSTS, EXTERNAL_POSTS, WRITING_EXPERIMENT_NO
 	return { html, md };
 }
 
+function renderFiguresHtml(figureGroups) {
+	if (!figureGroups?.length) return '';
+	return figureGroups
+		.flatMap((g) => g.items)
+		.map(
+			(f) =>
+				`<figure><img src="${escHtml(f.src)}" alt="${escHtml(f.alt)}" /><figcaption>${escHtml(f.caption)}</figcaption></figure>`,
+		)
+		.join('\n');
+}
+
+function renderFiguresMd(figureGroups) {
+	if (!figureGroups?.length) return [];
+	return figureGroups
+		.flatMap((g) => g.items)
+		.flatMap((f) => [`![${f.alt}](${SITE_ORIGIN}${f.src})`, `*${f.caption}*`, '']);
+}
+
+function renderTableHtml(table) {
+	if (!table) return '';
+	return `<table><thead><tr>${table.headers.map((h) => `<th>${escHtml(h)}</th>`).join('')}</tr></thead><tbody>${table.rows.map((r) => `<tr>${r.map((c) => `<td>${escHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+function renderTableMd(table) {
+	if (!table) return [];
+	const sep = table.headers.map(() => '---');
+	return [
+		`| ${table.headers.join(' | ')} |`,
+		`| ${sep.join(' | ')} |`,
+		...table.rows.map((r) => `| ${r.join(' | ')} |`),
+		'',
+	];
+}
+
 function buildBlogPostContent(post) {
 	const html = `
 		${buildNavHtml()}
@@ -313,8 +358,25 @@ function buildBlogPostContent(post) {
 				<section>
 					<h2>${escHtml(s.heading)}</h2>
 					${s.paragraphs.map((p) => `<p>${escHtml(p)}</p>`).join('\n')}
+					${s.quote ? `<blockquote><p>${escHtml(s.quote)}</p></blockquote>` : ''}
+					${renderTableHtml(s.table)}
+					${s.ordered ? `<ol>${s.ordered.map((o) => `<li>${escHtml(o)}</li>`).join('')}</ol>` : ''}
+					${renderFiguresHtml(s.figureGroups)}
 					${s.example ? `<h3>${escHtml(s.example.label)}</h3><ol>${s.example.steps.map((st) => `<li>${escHtml(st)}</li>`).join('')}</ol>` : ''}
 					${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
+					${(s.afterParagraphs || []).map((p) => `<p>${escHtml(p)}</p>`).join('\n')}
+					${(s.subsections || [])
+						.map(
+							(sub) => `
+						<h3>${escHtml(sub.heading)}</h3>
+						${(sub.paragraphs || []).map((p) => `<p>${escHtml(p)}</p>`).join('\n')}
+						${renderFiguresHtml(sub.figureGroups)}
+						${sub.ordered ? `<ol>${sub.ordered.map((o) => `<li>${escHtml(o)}</li>`).join('')}</ol>` : ''}
+						${sub.bullets ? `<ul>${sub.bullets.map((b) => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
+						${(sub.afterParagraphs || []).map((p) => `<p>${escHtml(p)}</p>`).join('\n')}
+					`,
+						)
+						.join('\n')}
 				</section>
 			`).join('\n')}
 		</article>
@@ -336,8 +398,22 @@ function buildBlogPostContent(post) {
 			`## ${s.heading}`,
 			'',
 			...s.paragraphs.flatMap((p) => [p, '']),
+			...(s.quote ? [`> ${s.quote}`, ''] : []),
+			...renderTableMd(s.table),
+			...(s.ordered ? [...s.ordered.map((o, i) => `${i + 1}. ${o}`), ''] : []),
+			...renderFiguresMd(s.figureGroups),
 			...(s.example ? [`### ${s.example.label}`, ...s.example.steps.map((st, i) => `${i + 1}. ${st}`), ''] : []),
 			...(s.bullets ? [...s.bullets.map((b) => `- ${b}`), ''] : []),
+			...(s.afterParagraphs || []).flatMap((p) => [p, '']),
+			...(s.subsections || []).flatMap((sub) => [
+				`### ${sub.heading}`,
+				'',
+				...(sub.paragraphs || []).flatMap((p) => [p, '']),
+				...renderFiguresMd(sub.figureGroups),
+				...(sub.ordered ? [...sub.ordered.map((o, i) => `${i + 1}. ${o}`), ''] : []),
+				...(sub.bullets ? [...sub.bullets.map((b) => `- ${b}`), ''] : []),
+				...(sub.afterParagraphs || []).flatMap((p) => [p, '']),
+			]),
 		]),
 	].join('\n');
 	return { html, md };
@@ -680,7 +756,7 @@ async function main() {
 	const llmsFullSections = [];
 	const routeManifest = [];
 
-	function emitSpaRoute({ routePath, title, description, ogType = 'website', lastmod = BUILD_DATE, priority = '0.8', jsonLd, content }) {
+	function emitSpaRoute({ routePath, title, description, ogType = 'website', ogImage, lastmod = BUILD_DATE, priority = '0.8', jsonLd, content }) {
 		const canonicalUrl = `${SITE_ORIGIN}${routePath}`;
 		const mdPath = routeToMdPath(routePath);
 		const mdUrl = `${SITE_ORIGIN}${mdPath}`;
@@ -690,6 +766,7 @@ async function main() {
 			canonicalUrl,
 			mdAltUrl: mdUrl,
 			ogType,
+			ogImage,
 			jsonLd,
 			staticBodyHtml: content.html,
 		});
@@ -765,6 +842,7 @@ async function main() {
 			title: `${post.title} | Blog | Danial Hasan`,
 			description: post.summary,
 			ogType: 'article',
+			ogImage: post.ogImage,
 			lastmod: post.date,
 			priority: '0.85',
 			jsonLd: {
@@ -775,6 +853,7 @@ async function main() {
 				datePublished: post.date,
 				dateModified: post.date,
 				url: `${SITE_ORIGIN}${routePath}`,
+				...(post.ogImage ? { image: `${SITE_ORIGIN}${post.ogImage}` } : {}),
 				author: { '@type': 'Person', name: 'Danial Hasan', url: `${SITE_ORIGIN}/` },
 			},
 			content: buildBlogPostContent(post),

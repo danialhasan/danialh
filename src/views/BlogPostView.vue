@@ -30,13 +30,20 @@ watchEffect(() => {
 	if (canonical) canonical.setAttribute('href', fullUrl);
 	const ogUrl = document.querySelector('meta[property="og:url"]');
 	if (ogUrl) ogUrl.setAttribute('content', fullUrl);
+	if (post.value.ogImage) {
+		const fullImg = `https://www.danialh.com${post.value.ogImage}`;
+		const ogImg = document.querySelector('meta[property="og:image"]');
+		if (ogImg) ogImg.setAttribute('content', fullImg);
+		const twImg = document.querySelector('meta[name="twitter:image"]');
+		if (twImg) twImg.setAttribute('content', fullImg);
+	}
 });
 </script>
 <template>
 	<div class="wrap inside blog-article">
 		<template v-if="post">
 			<div class="blog-crumb">
-				<SiteLink class="inline-link" to="/research#blogs">← Open Research Lab · Blogs</SiteLink>
+				<SiteLink class="inline-link" to="/writing">← Writing &amp; Blogs</SiteLink>
 			</div>
 			<PageIntro :phase="9">
 				<p class="eyeline blog-meta">
@@ -69,7 +76,44 @@ watchEffect(() => {
 			<article class="blog-body">
 				<section v-for="section in post.sections" :key="section.heading" v-reveal class="blog-section">
 					<h2>{{ section.heading }}</h2>
-					<p v-for="(paragraph, i) in section.paragraphs" :key="i">{{ paragraph }}</p>
+					<p v-for="(paragraph, i) in section.paragraphs" :key="'p-' + i">{{ paragraph }}</p>
+					<blockquote v-if="section.quote" class="blog-quote">
+						<p>{{ section.quote }}</p>
+					</blockquote>
+					<div v-if="section.table" class="table-scroll blog-table-wrap">
+						<table class="blog-table">
+							<thead>
+								<tr>
+									<th v-for="header in section.table.headers" :key="header" scope="col">{{ header }}</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr v-for="(row, rIdx) in section.table.rows" :key="rIdx">
+									<td v-for="(cell, cIdx) in row" :key="cIdx">{{ cell }}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<ol v-if="section.ordered" class="blog-ordered">
+						<li v-for="(item, idx) in section.ordered" :key="idx">{{ item }}</li>
+					</ol>
+					<div
+						v-for="(group, gIdx) in section.figureGroups"
+						:key="'fg-' + gIdx"
+						:class="['blog-figure-group', group.layout === 'pair' ? 'blog-figure-pair' : 'blog-figure-stack']"
+					>
+						<figure v-for="fig in group.items" :key="fig.src" class="blog-figure">
+							<img
+								:src="fig.src"
+								:alt="fig.alt"
+								:width="fig.width"
+								:height="fig.height"
+								loading="lazy"
+								decoding="async"
+							/>
+							<figcaption>{{ fig.caption }}</figcaption>
+						</figure>
+					</div>
 					<div v-if="section.example" v-sheen class="blog-example">
 						<p class="eyeline">{{ section.example.label }}</p>
 						<ol>
@@ -79,11 +123,40 @@ watchEffect(() => {
 					<ul v-if="section.bullets" class="blog-list">
 						<li v-for="(bullet, idx) in section.bullets" :key="idx">{{ bullet }}</li>
 					</ul>
+					<p v-for="(paragraph, i) in section.afterParagraphs" :key="'ap-' + i">{{ paragraph }}</p>
+					<div v-for="sub in section.subsections" :key="sub.heading" class="blog-subsection">
+						<h3>{{ sub.heading }}</h3>
+						<p v-for="(paragraph, i) in sub.paragraphs" :key="'sp-' + i">{{ paragraph }}</p>
+						<div
+							v-for="(group, gIdx) in sub.figureGroups"
+							:key="'sfg-' + gIdx"
+							:class="['blog-figure-group', group.layout === 'pair' ? 'blog-figure-pair' : 'blog-figure-stack']"
+						>
+							<figure v-for="fig in group.items" :key="fig.src" class="blog-figure">
+								<img
+									:src="fig.src"
+									:alt="fig.alt"
+									:width="fig.width"
+									:height="fig.height"
+									loading="lazy"
+									decoding="async"
+								/>
+								<figcaption>{{ fig.caption }}</figcaption>
+							</figure>
+						</div>
+						<ol v-if="sub.ordered" class="blog-ordered">
+							<li v-for="(item, idx) in sub.ordered" :key="idx">{{ item }}</li>
+						</ol>
+						<ul v-if="sub.bullets" class="blog-list">
+							<li v-for="(bullet, idx) in sub.bullets" :key="idx">{{ bullet }}</li>
+						</ul>
+						<p v-for="(paragraph, i) in sub.afterParagraphs" :key="'sap-' + i">{{ paragraph }}</p>
+					</div>
 				</section>
 			</article>
 
 			<nav class="blog-footer-nav" aria-label="Blog navigation">
-				<SiteLink class="inline-link" to="/research#blogs">All blogs</SiteLink>
+				<SiteLink class="inline-link" to="/writing">All writing &amp; blogs</SiteLink>
 				<SiteLink class="inline-link" to="/research#experiments"
 					>Browse experiments <Icon name="next"
 				/></SiteLink>

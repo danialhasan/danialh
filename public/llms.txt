@@ -18,6 +18,8 @@ Every page on danialh.com is pre-rendered as static HTML with zero JavaScript re
 - [North America Physical AI Capital & Procurement Map (2026)](https://www.danialh.com/drops/physical-ai-capital-2026/) ([Markdown](https://www.danialh.com/drops/physical-ai-capital-2026/index.md)): Cross-joining 1.33M Canadian federal procurement rows, 255 Ontario robotics and AI grants, 208 US FY2026 DoD/NASA simulation and robotics awards ($1.064B USD), and H2 2026 SEC Form D robotics filings ($203.1M USD) with zero paid scrapers and a live lead-time audit.
 
 ## Blog Posts
+- [Three Scales of Physical Simulation](https://www.danialh.com/blog/three-scales-of-physical-simulation) ([Markdown](https://www.danialh.com/blog/three-scales-of-physical-simulation.md)) (2026-12-31): What three viral robotics demos in a single 48-hour stretch reveal about real-to-sim engineering, where physics breaks, and what happened when I rebuilt two of them from scratch in one afternoon.
+- [Five Years to Twenty Minutes: Where to Put Your Hours in 2027](https://www.danialh.com/blog/five-years-to-twenty-minutes) ([Markdown](https://www.danialh.com/blog/five-years-to-twenty-minutes.md)) (2026-12-31): A simple filter for separating expiring digital effort from assets that still compound when intelligence drops toward zero cost.
 - [The 2027 Open-Source Physical AI Stack](https://www.danialh.com/blog/open-physical-ai-stack-2027) ([Markdown](https://www.danialh.com/blog/open-physical-ai-stack-2027.md)) (2026-12-21): Trace frontier home and factory robot chores across 8 open-source layers to see what commoditizes next year and where real engineering value sits.
 - [Modeling a compact home robot from its own cameras](https://www.danialh.com/blog/compact-home-robot-simulation-pov) ([Markdown](https://www.danialh.com/blog/compact-home-robot-simulation-pov.md)) (2026-12-21): Seeing a simulation only from a third-person camera hides what makes manipulation hard. Adding live head stereo, dual wrist cameras, 360-degree LiDAR, and real cloth physics exposes every constraint.
 - [How an agent workflow earns pull](https://www.danialh.com/blog/grounded-agent-workflows) ([Markdown](https://www.danialh.com/blog/grounded-agent-workflows.md)) (2026-12-17): Engineers ignore pitches about AI tools. They adopt a workflow when it reads live data, catches mistakes early, and saves their time.
@@ -25,4 +27,4 @@ Every page on danialh.com is pre-rendered as static HTML with zero JavaScript re
 
 ## Full Corpus & Machine Feeds
 - [Complete Markdown Corpus](https://www.danialh.com/llms-full.txt): Single-file plain-Markdown bundle of every page, experiment, blog post, guide, and open data drop on danialh.com.
-- [XML Sitemap](https://www.danialh.com/sitemap.xml): Complete canonical URL inventory (13 URLs).
+- [XML Sitemap](https://www.danialh.com/sitemap.xml): Complete canonical URL inventory (15 URLs).
