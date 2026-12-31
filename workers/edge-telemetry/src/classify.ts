@@ -213,7 +213,7 @@ export function classifySurface(
 	if (pathname === '/robots.txt') return 'robots';
 	if (pathname.startsWith('/drops/')) return 'drop_page';
 	if (pathname.startsWith('/stack-2027')) return 'stack_guide';
-	if (pathname.startsWith('/blog/')) return 'blog';
+	if (pathname.startsWith('/writing/') || pathname.startsWith('/blog/')) return 'blog';
 	return 'page';
 }
 

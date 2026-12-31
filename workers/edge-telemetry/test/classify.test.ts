@@ -260,6 +260,30 @@ describe('decideTelemetry', () => {
 		});
 		expect(res).toBeNull();
 	});
+
+	it('classifies both canonical /writing/:slug and legacy /blog/:slug essay fetches', () => {
+		const canonical = decideTelemetry({
+			method: 'GET',
+			pathname: '/writing/five-years-to-twenty-minutes',
+			status: 200,
+			userAgent: gptBotUa,
+			accept: 'text/html',
+			negotiatedHeader: null,
+			selfEvalHeader: null,
+		});
+		expect(canonical?.surfaceType).toBe('blog');
+
+		const legacy = decideTelemetry({
+			method: 'GET',
+			pathname: '/blog/five-years-to-twenty-minutes',
+			status: 200,
+			userAgent: gptBotUa,
+			accept: 'text/html',
+			negotiatedHeader: null,
+			selfEvalHeader: null,
+		});
+		expect(legacy?.surfaceType).toBe('blog');
+	});
 });
 
 describe('PostHog payload hygiene & fail-open behavior', () => {

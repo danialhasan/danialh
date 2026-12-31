@@ -8,7 +8,11 @@ import { BLOG_POSTS, getBlogBySlug } from '@/data/blogs';
 
 const route = useRoute();
 const post = computed(() => getBlogBySlug(String(route.params.slug ?? '')));
-const otherPosts = computed(() => BLOG_POSTS.filter((item) => item.slug !== post.value?.slug));
+const otherPosts = computed(() =>
+	[...BLOG_POSTS]
+		.filter((item) => item.slug !== post.value?.slug)
+		.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+);
 const format = new Intl.DateTimeFormat('en-US', {
 	month: 'short',
 	day: 'numeric',
@@ -18,14 +22,14 @@ const format = new Intl.DateTimeFormat('en-US', {
 
 watchEffect(() => {
 	if (!post.value) return;
-	const fullUrl = `https://www.danialh.com/blog/${post.value.slug}`;
-	document.title = `${post.value.title} | Blog | Danial Hasan`;
+	const fullUrl = `https://www.danialh.com/writing/${post.value.slug}`;
+	document.title = `${post.value.title} | Writing | Danial Hasan`;
 	const metaDesc = document.querySelector('meta[name="description"]');
 	if (metaDesc) metaDesc.setAttribute('content', post.value.summary);
 	const ogDesc = document.querySelector('meta[property="og:description"]');
 	if (ogDesc) ogDesc.setAttribute('content', post.value.summary);
 	const ogTitle = document.querySelector('meta[property="og:title"]');
-	if (ogTitle) ogTitle.setAttribute('content', `${post.value.title} | Blog | Danial Hasan`);
+	if (ogTitle) ogTitle.setAttribute('content', `${post.value.title} | Writing | Danial Hasan`);
 	const canonical = document.querySelector('link[rel="canonical"]');
 	if (canonical) canonical.setAttribute('href', fullUrl);
 	const ogUrl = document.querySelector('meta[property="og:url"]');
@@ -43,7 +47,7 @@ watchEffect(() => {
 	<div class="wrap inside blog-article">
 		<template v-if="post">
 			<div class="blog-crumb">
-				<SiteLink class="inline-link" to="/writing">← Writing &amp; Blogs</SiteLink>
+				<SiteLink class="inline-link" to="/writing">← Writing</SiteLink>
 			</div>
 			<PageIntro :phase="9">
 				<p class="eyeline blog-meta">
@@ -155,8 +159,8 @@ watchEffect(() => {
 				</section>
 			</article>
 
-			<nav class="blog-footer-nav" aria-label="Blog navigation">
-				<SiteLink class="inline-link" to="/writing">All writing &amp; blogs</SiteLink>
+			<nav class="blog-footer-nav" aria-label="Writing navigation">
+				<SiteLink class="inline-link" to="/writing">All writing</SiteLink>
 				<SiteLink class="inline-link" to="/research#experiments"
 					>Browse experiments <Icon name="next"
 				/></SiteLink>
@@ -164,14 +168,14 @@ watchEffect(() => {
 
 			<section v-if="otherPosts.length" class="lab-section">
 				<div class="section-head">
-					<h2>More posts</h2>
+					<h2>More writing</h2>
 				</div>
 				<SiteLink
 					v-for="item in otherPosts"
 					:key="item.slug"
 					v-sheen
 					class="blog-row"
-					:to="'/blog/' + item.slug"
+					:to="'/writing/' + item.slug"
 				>
 					<div>
 						<span class="eyeline">{{ item.category }}</span>
@@ -185,9 +189,9 @@ watchEffect(() => {
 
 		<template v-else>
 			<PageIntro :phase="9">
-				<h1>Post not found</h1>
-				<p class="copy">That blog post does not exist or moved.</p>
-				<SiteLink class="inline-link" to="/research#blogs">Back to Blogs <Icon name="next" /></SiteLink>
+				<h1>Entry not found</h1>
+				<p class="copy">That essay does not exist or moved.</p>
+				<SiteLink class="inline-link" to="/writing">Back to Writing <Icon name="next" /></SiteLink>
 			</PageIntro>
 		</template>
 	</div>

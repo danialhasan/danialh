@@ -11,7 +11,6 @@ import {
 	type ResearchField,
 	type VerdictType,
 } from '@/data/research-stream';
-import { BLOG_POSTS } from '@/data/blogs';
 import { DATA_DROPS } from '@/data/site-pages';
 import ResearchReceiptCard from '@/components/ResearchReceiptCard.vue';
 import StackTracker from '@/components/StackTracker.vue';
@@ -31,12 +30,6 @@ const shipped = RESEARCH_STREAM.reduce(
 		n + Object.values(r.verificationStack).filter((layer) => layer.status === 'shipped').length,
 	0,
 );
-const formatDate = new Intl.DateTimeFormat('en-US', {
-	month: 'short',
-	day: 'numeric',
-	year: 'numeric',
-	timeZone: 'UTC',
-});
 function reset() {
 	field.value = '';
 	verdict.value = '';
@@ -50,7 +43,6 @@ watch(
 		if (
 			hash &&
 			hash !== '#experiments' &&
-			hash !== '#blogs' &&
 			hash !== '#protocol' &&
 			!receipts.value.some((r) => '#' + r.id === hash)
 		) {
@@ -71,10 +63,8 @@ watch(
 				<SiteLink class="inline-link" to="/research#experiments"
 					>Experiments ({{ RESEARCH_STREAM.length }}) ↓</SiteLink
 				>
-				<SiteLink class="inline-link" to="/research#blogs"
-					>Blogs ({{ BLOG_POSTS.length }}) ↓</SiteLink
-				>
 				<SiteLink class="inline-link" to="/research#protocol">How I test ↓</SiteLink>
+				<SiteLink class="inline-link" to="/writing">Writing <Icon name="next" /></SiteLink>
 				<a class="inline-link" href="/stack-2027/">2027 Physical AI Stack Guide ↗</a>
 				<a class="inline-link" href="/drops/physical-ai-capital-2026/">Physical AI Capital Map ↗</a>
 				<a class="inline-link" href="/drops/science-integrity-ledger/"
@@ -182,34 +172,6 @@ watch(
 				:expanded="route.hash === '#' + r.id"
 				@close="clearAnchor"
 			/>
-		</section>
-
-		<section id="blogs" class="lab-section" aria-labelledby="blogs-heading">
-			<div class="lab-section-head">
-				<div>
-					<h2 id="blogs-heading">Blogs</h2>
-					<p class="lab-section-copy">
-						Short field logs and technical essays written in plain English.
-					</p>
-				</div>
-				<SiteLink class="inline-link" to="/writing">All writing <Icon name="next" /></SiteLink>
-			</div>
-			<SiteLink
-				v-for="post in BLOG_POSTS"
-				:key="post.slug"
-				v-reveal
-				v-sheen
-				class="blog-row"
-				:to="'/blog/' + post.slug"
-			>
-				<div>
-					<span class="eyeline">{{ post.category }} · {{ post.readTime }}</span>
-					<h3>{{ post.title }}</h3>
-					<p class="blog-summary">{{ post.summary }}</p>
-				</div>
-				<time :datetime="post.date">{{ formatDate.format(new Date(post.date)) }}</time>
-				<Icon name="arrow" />
-			</SiteLink>
 		</section>
 
 		<section id="protocol" class="topics">

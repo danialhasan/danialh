@@ -134,7 +134,7 @@ async function runEvalSuite(distDir, expectedData) {
 		'/work',
 		'/about',
 		'/stack-2027/',
-		...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
+		...BLOG_POSTS.map((p) => `/writing/${p.slug}`),
 		...DATA_DROPS.map((d) => d.path),
 	];
 
@@ -237,10 +237,10 @@ async function runEvalSuite(distDir, expectedData) {
 			{ q: 'What speaking topics does Danial offer?', route: '/speaking', mustContain: ['context engineering', 'Hands-on workshop', 'BuildFuture'] },
 			{ q: 'What is the AI Science Protocol?', route: '/research', mustContain: ['Live silicon first', 'Pre-committed falsification', 'Interleaved null controls'] },
 			{ q: 'Are all research experiments exposed without JavaScript?', route: '/research', mustContain: RESEARCH_STREAM.slice(0, 5).map((r) => r.title) },
-			{ q: 'What did the 2027 Physical AI Stack guide find on cloth & tipping?', route: '/blog/open-physical-ai-stack-2027', mustContain: ['130/130 towel vertices', '49.88 deg', '0.0011 deg', 'visloc-rs'] },
-			{ q: 'What did Butterfly v3B measure for AVBD cloth folding?', route: '/blog/compact-home-robot-simulation-pov', mustContain: ['131.09 mm', '1.91 mm', '0.000017 mm', '112,320'] },
-			{ q: 'What are the 5 rules in Grounded Agent Workflows?', route: '/blog/grounded-agent-workflows', mustContain: ['297 real engineering sessions', 'verified approval rate', 'Force subtraction'] },
-			{ q: 'What hardware challenge came out of the Toronto Shopify event?', route: '/blog/four-days-shopify-nobu-and-real-work', mustContain: ['foot-pedal trash can', '1,104 clean controls', '5,850 papers'] },
+			{ q: 'What did the 2027 Physical AI Stack guide find on cloth & tipping?', route: '/writing/open-physical-ai-stack-2027', mustContain: ['130/130 towel vertices', '49.88 deg', '0.0011 deg', 'visloc-rs'] },
+			{ q: 'What did Butterfly v3B measure for AVBD cloth folding?', route: '/writing/compact-home-robot-simulation-pov', mustContain: ['131.09 mm', '1.91 mm', '0.000017 mm', '112,320'] },
+			{ q: 'What are the 5 rules in Grounded Agent Workflows?', route: '/writing/grounded-agent-workflows', mustContain: ['297 real engineering sessions', 'verified approval rate', 'Force subtraction'] },
+			{ q: 'What hardware challenge came out of the Toronto Shopify event?', route: '/writing/four-days-shopify-nobu-and-real-work', mustContain: ['foot-pedal trash can', '1,104 clean controls', '5,850 papers'] },
 			{ q: 'Does /stack-2027/ expose all 8 architecture layers without JS?', route: '/stack-2027/', mustContain: ['Capture & mapping', 'Spatial memory', 'Evaluation', '1.53x', '0.572 m'] },
 			{ q: 'Which Ontario companies won both 2026 grants and federal contracts?', route: '/drops/physical-ai-capital-2026/', mustContain: ['34', 'Larus Technologies', 'AirMatrix', 'Ecopia Tech', 'Ada Support'] },
 			{ q: 'Which US operating robotics startups filed SEC Form D in H2 2026?', route: '/drops/physical-ai-capital-2026/', mustContain: ['Ultra Robotics', '$57,089,457', 'ANDROMEDA ROBOTICS', 'Parallel Robotics', 'Luminous Robotics'] },
@@ -263,6 +263,28 @@ async function runEvalSuite(distDir, expectedData) {
 				if (missingHtml.length) failures.push(`D4 QA HTML MISS [${item.route}] (${item.q}): missing ${JSON.stringify(missingHtml)}`);
 				if (missingMd.length) failures.push(`D4 QA MD MISS [${item.route}] (${item.q}): missing ${JSON.stringify(missingMd)}`);
 			}
+		}
+
+		// --- D4b: Writing chronological ordering & unified taxonomy check ---
+		const writingMd = mdByPath['/writing'] || '';
+		const writingHtml = (await fetchRaw(baseUrl, '/writing')).body;
+		assert(!writingHtml.includes('Writing &amp; Blogs') && !writingHtml.includes('Writing & Blogs'), 'D4b: /writing still contains legacy "Writing & Blogs" label');
+		assert(!writingHtml.includes('href="/blog/'), 'D4b: /writing still links to legacy /blog/ path');
+		assert(writingMd.indexOf('## Essays') < writingMd.indexOf('## Open Data Drops'), 'D4b: Essays section must appear before Open Data Drops on /writing');
+		const expectedOrder = [
+			'Three Scales of Physical Simulation',
+			'Five Years to Twenty Minutes: Where to Put Your Hours in 2027',
+			'How a $5 Wi-Fi Chip Learned to Speak 5G',
+			'The 2027 Open-Source Physical AI Stack',
+			'Modeling a compact home robot from its own cameras',
+			'How an agent workflow earns pull',
+			'Four days across Toronto: a Shopify party, Nobu, and real work',
+		];
+		let prevIdx = -1;
+		for (const title of expectedOrder) {
+			const idx = writingMd.indexOf(title);
+			assert(idx > prevIdx, `D4b ORDER BUG: "${title}" out of newest-to-oldest order on /writing`);
+			prevIdx = idx;
 		}
 
 		// --- D5: Public Copy Hygiene Guard ---
@@ -374,12 +396,12 @@ async function runNegativeControlSelfTest(distDir, expectedData) {
 		const r1 = await runEvalSuite(m1, expectedData);
 		results.push({ mutation: 'remove_prerender_research', caught: !r1.passed, reason: r1.failures[0] || 'MISSED' });
 
-		// Mutation 2: Corrupt canonical on /blog/open-physical-ai-stack-2027 to homepage
+		// Mutation 2: Corrupt canonical on /writing/open-physical-ai-stack-2027 to homepage
 		const m2 = clone('m2-bad-canonical');
-		const bPath = path.join(m2, 'blog/open-physical-ai-stack-2027/index.html');
-		fs.writeFileSync(bPath, fs.readFileSync(bPath, 'utf8').replace('https://www.danialh.com/blog/open-physical-ai-stack-2027', 'https://www.danialh.com/'));
+		const bPath = path.join(m2, 'writing/open-physical-ai-stack-2027/index.html');
+		fs.writeFileSync(bPath, fs.readFileSync(bPath, 'utf8').replace('https://www.danialh.com/writing/open-physical-ai-stack-2027', 'https://www.danialh.com/'));
 		const r2 = await runEvalSuite(m2, expectedData);
-		results.push({ mutation: 'corrupt_blog_canonical', caught: !r2.passed, reason: r2.failures[0] || 'MISSED' });
+		results.push({ mutation: 'corrupt_writing_canonical', caught: !r2.passed, reason: r2.failures[0] || 'MISSED' });
 
 		// Mutation 3: Delete /llms.txt (triggers HTML soft-404 fallback)
 		const m3 = clone('m3-llms-soft404');
@@ -387,12 +409,12 @@ async function runNegativeControlSelfTest(distDir, expectedData) {
 		const r3 = await runEvalSuite(m3, expectedData);
 		results.push({ mutation: 'llms_txt_soft404', caught: !r3.passed, reason: r3.failures[0] || 'MISSED' });
 
-		// Mutation 4: Drop a blog post from sitemap.xml (drift)
+		// Mutation 4: Drop a writing essay from sitemap.xml (drift)
 		const m4 = clone('m4-sitemap-drift');
 		const smPath = path.join(m4, 'sitemap.xml');
-		fs.writeFileSync(smPath, fs.readFileSync(smPath, 'utf8').replace(/<url>\s*<loc>https:\/\/www\.danialh\.com\/blog\/grounded-agent-workflows<\/loc>[\s\S]*?<\/url>/, ''));
+		fs.writeFileSync(smPath, fs.readFileSync(smPath, 'utf8').replace(/<url>\s*<loc>https:\/\/www\.danialh\.com\/writing\/grounded-agent-workflows<\/loc>[\s\S]*?<\/url>/, ''));
 		const r4 = await runEvalSuite(m4, expectedData);
-		results.push({ mutation: 'sitemap_blog_drift', caught: !r4.passed, reason: r4.failures[0] || 'MISSED' });
+		results.push({ mutation: 'sitemap_writing_drift', caught: !r4.passed, reason: r4.failures[0] || 'MISSED' });
 
 		return results;
 	} finally {

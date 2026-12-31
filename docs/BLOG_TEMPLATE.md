@@ -13,9 +13,8 @@ Use this template to add new posts to [`src/data/blogs.ts`](../src/data/blogs.ts
 ## Data Schema (`BlogPost` in `src/data/blogs.ts`)
 
 Add the newest post to the **top** of `BLOG_POSTS` in `src/data/blogs.ts`. It automatically renders in:
-- `/research#blogs` (Open Research Lab -> Blogs section)
-- `/writing` (Writing -> Blogs section)
-- `/blog/<slug>` and `/writing/<slug>` (`BlogPostView.vue`)
+- `/writing` (Writing -> Essays section, sorted newest to oldest)
+- `/writing/<slug>` (canonical essay route, with `/blog/<slug>` redirecting to `/writing/<slug>`)
 
 ```ts
 {
@@ -57,5 +56,5 @@ Add the newest post to the **top** of `BLOG_POSTS` in `src/data/blogs.ts`. It au
 ## Pre-Publish Verification Checklist
 
 1. Run `npm run build` (runs `vue-tsc --build --force` and `vite build`).
-2. Open `/research#blogs`, `/writing`, and `/blog/<slug>` locally on desktop (`1440x900`) and mobile (`390x844`).
+2. Open `/writing` and `/writing/<slug>` locally on desktop (`1440x900`) and mobile (`390x844`).
 3. Confirm zero console errors, clean active-voice copy, and zero private or third-party proprietary leaks.

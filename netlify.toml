@@ -32,6 +32,12 @@
     X-Robots-Tag = "index, follow"
 
 [[headers]]
+  for = "/writing/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "index, follow"
+
+[[headers]]
   for = "/blog/*.md"
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"
@@ -60,6 +66,25 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
     X-Robots-Tag = "index, follow"
+
+# Legacy /blog URLs redirect permanently to canonical /writing routes
+[[redirects]]
+  from = "/blog"
+  to = "/writing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/"
+  to = "/writing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/writing/:splat"
+  status = 301
+  force = true
 
 # SPA routing fallback (Netlify serves pre-rendered files in dist/ first before falling back)
 [[redirects]]

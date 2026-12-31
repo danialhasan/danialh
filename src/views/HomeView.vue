@@ -37,7 +37,10 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 				</p>
 				<div class="hero-links">
 					<SiteLink v-sheen class="lab-link" to="/research"
-						>Experiments &amp; blogs <Icon name="next"
+						>Open research <Icon name="next"
+					/></SiteLink>
+					<SiteLink class="inline-link" to="/writing"
+						>Writing <Icon name="next"
 					/></SiteLink>
 					<SocialLinks />
 				</div>
@@ -73,7 +76,7 @@ const stage = PROOF_ITEMS.find((item) => item.id === 'buildfuture-codex')!;
 				></SiteLink>
 				<div class="press-index">
 					<SiteLink to="/research">Open research <Icon name="arrow" /></SiteLink>
-					<SiteLink to="/writing">Field notes <Icon name="arrow" /></SiteLink>
+					<SiteLink to="/writing">Writing <Icon name="arrow" /></SiteLink>
 					<SiteLink to="/speaking">Workshops <Icon name="arrow" /></SiteLink>
 				</div>
 			</template>

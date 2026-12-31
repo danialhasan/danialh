@@ -146,7 +146,7 @@ export const RESEARCH_STREAM: ResearchReceipt[] = [
 		commitUrl: '',
 		receiptJsonLabel: 'Interactive receipt inspector',
 		receiptJsonUrl: '/stack-2027/#proof-v3b',
-		colabUrl: '/blog/compact-home-robot-simulation-pov',
+		colabUrl: '/writing/compact-home-robot-simulation-pov',
 		primaryActionLabel: 'Read plain-English build note',
 		hardware: ['Apple M2 Pro (Rust Phase 6 AVBD)', 'MuJoCo 4.1.0 Renderer', '3 VLA Cameras + 360 deg LiDAR'],
 		metrics: [

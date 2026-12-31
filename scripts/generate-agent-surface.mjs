@@ -4,7 +4,7 @@
  *
  * Reads the single-source-of-truth TypeScript data modules + standalone static guides/drops,
  * then writes into dist/:
- *   1. Pre-rendered static HTML for every SPA route (/ + /research + /writing + /speaking + /work + /about + /blog/:slug)
+ *   1. Pre-rendered static HTML for every SPA route (/ + /research + /writing + /speaking + /work + /about + /writing/:slug)
  *      with unique <title>, <meta description>, self-referencing <link rel="canonical">,
  *      <link rel="alternate" type="text/markdown">, per-route JSON-LD, and full semantic HTML inside #app.
  *   2. Enhanced standalone HTML for /stack-2027/ and /drops/:slug/ (canonical, JSON-LD, Markdown alternate,
@@ -61,6 +61,10 @@ function writeFile(relToDist, content) {
 
 function formatMoney(n) {
 	return '$' + Math.round(Number(n || 0)).toLocaleString('en-US');
+}
+
+function sortByDateDesc(items) {
+	return [...items].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 function routeToDistHtml(routePath) {
@@ -160,9 +164,9 @@ function buildHomeContent({ PROFILE, PROOF_ITEMS, RESEARCH_STREAM, BLOG_POSTS, D
 			<li><a href="/stack-2027/"><strong>The 2027 Open-Source Physical AI Stack</strong></a>: Trace frontier home and factory robot chores across 8 open-source layers, 72 substeps, and 7 lab receipts.</li>
 			${DATA_DROPS.map((d) => `<li><a href="${escHtml(d.path)}"><strong>${escHtml(d.title)}</strong></a>: ${escHtml(d.summary)}</li>`).join('\n')}
 		</ul>
-		<h2>Recent Blogs</h2>
+		<h2>Recent Writing</h2>
 		<ul>
-			${BLOG_POSTS.map((p) => `<li><a href="/blog/${escHtml(p.slug)}"><strong>${escHtml(p.title)}</strong></a> (${escHtml(p.date)}): ${escHtml(p.summary)}</li>`).join('\n')}
+			${sortByDateDesc(BLOG_POSTS).map((p) => `<li><a href="/writing/${escHtml(p.slug)}"><strong>${escHtml(p.title)}</strong></a> (${escHtml(p.date)}): ${escHtml(p.summary)}</li>`).join('\n')}
 		</ul>
 		<h2>How I Test AI Systems (AI Science Protocol)</h2>
 		<p>Before I run an experiment, I write down what would prove me wrong. I publish the code, measurements, and failed predictions so you can check the results yourself.</p>
@@ -194,7 +198,7 @@ function buildHomeContent({ PROFILE, PROOF_ITEMS, RESEARCH_STREAM, BLOG_POSTS, D
 		...topResearch.map((r) => `- **${r.title}** (${r.verdict}, ${r.field}, ${r.date}): ${r.headlineTakeaway} [Details](${SITE_ORIGIN}/research#${r.id})`),
 		'',
 		'## Recent Writing',
-		...BLOG_POSTS.map((p) => `- [${p.title}](${SITE_ORIGIN}/blog/${p.slug}) (${p.date}): ${p.summary}`),
+		...sortByDateDesc(BLOG_POSTS).map((p) => `- [${p.title}](${SITE_ORIGIN}/writing/${p.slug}) (${p.date}): ${p.summary}`),
 		'',
 		'## Talks & Workshops',
 		...PROOF_ITEMS.map((item) => `- **${item.org} (${item.tag}):** ${item.title} ${item.body}`),
@@ -211,7 +215,7 @@ function buildHomeContent({ PROFILE, PROOF_ITEMS, RESEARCH_STREAM, BLOG_POSTS, D
 	return { html, md };
 }
 
-function buildResearchContent({ RESEARCH_STREAM, AI_SCIENCE_PROTOCOL_PILLARS, BLOG_POSTS, DATA_DROPS }) {
+function buildResearchContent({ RESEARCH_STREAM, AI_SCIENCE_PROTOCOL_PILLARS, DATA_DROPS }) {
 	const html = `
 		${buildNavHtml()}
 		<h1>Open Research Lab</h1>
@@ -239,10 +243,7 @@ function buildResearchContent({ RESEARCH_STREAM, AI_SCIENCE_PROTOCOL_PILLARS, BL
 		<ol>
 			${AI_SCIENCE_PROTOCOL_PILLARS.map((p) => `<li><strong>${escHtml(p.title)}:</strong> ${escHtml(p.summary)} Evidence: ${escHtml(p.evidence)}</li>`).join('\n')}
 		</ol>
-		<h2>Blogs</h2>
-		<ul>
-			${BLOG_POSTS.map((p) => `<li><a href="/blog/${escHtml(p.slug)}">${escHtml(p.title)}</a> (${escHtml(p.date)}): ${escHtml(p.summary)}</li>`).join('\n')}
-		</ul>
+		<p>Essays and plain-English field notes live in <a href="/writing">Writing</a>.</p>
 	`;
 	const md = [
 		'# Open Research Lab | Danial Hasan',
@@ -274,18 +275,44 @@ function buildResearchContent({ RESEARCH_STREAM, AI_SCIENCE_PROTOCOL_PILLARS, BL
 }
 
 function buildWritingContent({ BLOG_POSTS, EXTERNAL_POSTS, WRITING_EXPERIMENT_NOTES, DATA_DROPS }) {
+	const essays = sortByDateDesc([
+		...BLOG_POSTS.map((p) => ({
+			kind: 'internal',
+			title: p.title,
+			summary: p.summary,
+			date: p.date,
+			slug: p.slug,
+			meta: `${p.category} · ${p.readTime}`,
+			mdMeta: `${p.category}, ${p.readTime}`,
+		})),
+		...EXTERNAL_POSTS.map((e) => ({
+			kind: 'external',
+			title: e.title,
+			summary: e.summary,
+			date: e.date,
+			href: e.href,
+			meta: e.eyeline,
+			mdMeta: e.eyeline,
+		})),
+	]);
+	const drops = sortByDateDesc(DATA_DROPS);
 	const html = `
 		${buildNavHtml()}
 		<h1>Writing</h1>
-		<p>Blogs, interactive open-data drops, and short field notes on AI systems, real hardware, robotics, and building in Toronto. Written in plain English.</p>
+		<p>Essays, short field notes, and open data drops on AI systems, real hardware, robotics, and building in Toronto. Written in plain English.</p>
+		<h2>Essays</h2>
+		<ul>
+			${essays
+				.map((item) =>
+					item.kind === 'internal'
+						? `<li><a href="/writing/${escHtml(item.slug)}"><strong>${escHtml(item.title)}</strong></a> (${escHtml(item.date)} · ${escHtml(item.meta)}): ${escHtml(item.summary)}</li>`
+						: `<li><a href="${escHtml(item.href)}"><strong>${escHtml(item.title)}</strong></a> (${escHtml(item.date)} · ${escHtml(item.meta)}): ${escHtml(item.summary)}</li>`,
+				)
+				.join('\n')}
+		</ul>
 		<h2>Open Data Drops</h2>
 		<ul>
-			${DATA_DROPS.map((d) => `<li><a href="${escHtml(d.path)}"><strong>${escHtml(d.title)}</strong></a> (${escHtml(d.date)} · ${escHtml(d.category)}): ${escHtml(d.summary)}</li>`).join('\n')}
-		</ul>
-		<h2>Blogs</h2>
-		<ul>
-			${EXTERNAL_POSTS.map((e) => `<li><a href="${escHtml(e.href)}"><strong>${escHtml(e.title)}</strong></a> (${escHtml(e.date)} · ${escHtml(e.eyeline)}): ${escHtml(e.summary)}</li>`).join('\n')}
-			${BLOG_POSTS.map((p) => `<li><a href="/blog/${escHtml(p.slug)}"><strong>${escHtml(p.title)}</strong></a> (${escHtml(p.date)} · ${escHtml(p.category)} · ${escHtml(p.readTime)}): ${escHtml(p.summary)}</li>`).join('\n')}
+			${drops.map((d) => `<li><a href="${escHtml(d.path)}"><strong>${escHtml(d.title)}</strong></a> (${escHtml(d.date)} · ${escHtml(d.category)}): ${escHtml(d.summary)}</li>`).join('\n')}
 		</ul>
 		<h2>Experiment Notes</h2>
 		<ul>
@@ -296,14 +323,17 @@ function buildWritingContent({ BLOG_POSTS, EXTERNAL_POSTS, WRITING_EXPERIMENT_NO
 		'# Writing | Danial Hasan',
 		`> Canonical URL: ${SITE_ORIGIN}/writing`,
 		'',
-		'Blogs, open-data drops, and plain-English field notes on AI systems, robotics, real hardware, and building in Toronto.',
+		'Essays, short field notes, and open data drops on AI systems, robotics, real hardware, and building in Toronto.',
+		'',
+		'## Essays',
+		...essays.map((item) =>
+			item.kind === 'internal'
+				? `- [${item.title}](${SITE_ORIGIN}/writing/${item.slug}) (${item.date}, ${item.mdMeta}): ${item.summary} ([Markdown](${SITE_ORIGIN}/writing/${item.slug}.md))`
+				: `- [${item.title}](${item.href}) (${item.date}, ${item.mdMeta}): ${item.summary}`,
+		),
 		'',
 		'## Open Data Drops',
-		...DATA_DROPS.map((d) => `- [${d.title}](${SITE_ORIGIN}${d.path}) (${d.date}): ${d.summary}`),
-		'',
-		'## Blogs',
-		...EXTERNAL_POSTS.map((e) => `- [${e.title}](${e.href}) (${e.date}, ${e.eyeline}): ${e.summary}`),
-		...BLOG_POSTS.map((p) => `- [${p.title}](${SITE_ORIGIN}/blog/${p.slug}) (${p.date}, ${p.category}, ${p.readTime}): ${p.summary} ([Markdown](${SITE_ORIGIN}/blog/${p.slug}.md))`),
+		...drops.map((d) => `- [${d.title}](${SITE_ORIGIN}${d.path}) (${d.date}): ${d.summary}`),
 		'',
 		'## Experiment Notes',
 		...WRITING_EXPERIMENT_NOTES.map((n) => `- **${n.title}** ([/research#${n.id}](${SITE_ORIGIN}/research#${n.id})): ${n.body}`),
@@ -383,7 +413,7 @@ function buildBlogPostContent(post) {
 	`;
 	const md = [
 		`# ${post.title}`,
-		`> Canonical URL: ${SITE_ORIGIN}/blog/${post.slug}`,
+		`> Canonical URL: ${SITE_ORIGIN}/writing/${post.slug}`,
 		`> Date: ${post.date} | Category: ${post.category} | Read time: ${post.readTime}`,
 		'',
 		post.summary,
@@ -814,32 +844,33 @@ async function main() {
 				})),
 			},
 		},
-		content: buildResearchContent({ RESEARCH_STREAM, AI_SCIENCE_PROTOCOL_PILLARS, BLOG_POSTS, DATA_DROPS }),
+		content: buildResearchContent({ RESEARCH_STREAM, AI_SCIENCE_PROTOCOL_PILLARS, DATA_DROPS }),
 	});
 
 	// 3. Writing
 	emitSpaRoute({
 		routePath: '/writing',
-		title: 'Writing & Blogs | Danial Hasan',
+		title: 'Writing | Danial Hasan',
 		description:
-			'Blogs, interactive open-data drops, and plain-English field notes by Danial Hasan on inference engineering, physical AI, formal verification, agentic workflows, and building in Toronto.',
+			'Essays, open data drops, and plain-English field notes by Danial Hasan on inference engineering, physical AI, formal verification, agentic workflows, and building in Toronto.',
 		priority: '0.85',
 		jsonLd: {
 			'@context': 'https://schema.org',
 			'@type': 'CollectionPage',
-			name: 'Writing & Blogs | Danial Hasan',
+			name: 'Writing | Danial Hasan',
 			url: `${SITE_ORIGIN}/writing`,
 			author: { '@type': 'Person', name: 'Danial Hasan', url: `${SITE_ORIGIN}/` },
 		},
 		content: buildWritingContent({ BLOG_POSTS, EXTERNAL_POSTS, WRITING_EXPERIMENT_NOTES, DATA_DROPS }),
 	});
 
-	// 4. Every Blog Post from BLOG_POSTS (zero drift!)
-	for (const post of BLOG_POSTS) {
-		const routePath = `/blog/${post.slug}`;
+	// 4. Every Essay from BLOG_POSTS (sorted newest-to-oldest, canonical /writing/:slug)
+	const sortedPosts = sortByDateDesc(BLOG_POSTS);
+	for (const post of sortedPosts) {
+		const routePath = `/writing/${post.slug}`;
 		emitSpaRoute({
 			routePath,
-			title: `${post.title} | Blog | Danial Hasan`,
+			title: `${post.title} | Writing | Danial Hasan`,
 			description: post.summary,
 			ogType: 'article',
 			ogImage: post.ogImage,
@@ -847,7 +878,7 @@ async function main() {
 			priority: '0.85',
 			jsonLd: {
 				'@context': 'https://schema.org',
-				'@type': 'BlogPosting',
+				'@type': 'Article',
 				headline: post.title,
 				description: post.summary,
 				datePublished: post.date,
@@ -962,7 +993,7 @@ async function main() {
 		'## Core Pages',
 		`- [Home](${SITE_ORIGIN}/) ([Markdown](${SITE_ORIGIN}/index.md)): Overview, featured physical AI guides, open research highlights, and verified profiles.`,
 		`- [Open Research Lab](${SITE_ORIGIN}/research) ([Markdown](${SITE_ORIGIN}/research.md)): ${RESEARCH_STREAM.length} empirical hardware experiments across Physical AI & Robotics, Inference Engineering, Post-Training, Mechanistic Interpretability, Harness Engineering, and Formal Verification.`,
-		`- [Writing & Blogs](${SITE_ORIGIN}/writing) ([Markdown](${SITE_ORIGIN}/writing.md)): Plain-English technical essays, field logs, and open data drops.`,
+		`- [Writing](${SITE_ORIGIN}/writing) ([Markdown](${SITE_ORIGIN}/writing.md)): Plain-English technical essays, field logs, and open data drops.`,
 		`- [Speaking & Workshops](${SITE_ORIGIN}/speaking) ([Markdown](${SITE_ORIGIN}/speaking.md)): Talks and hands-on workshops in Toronto on AI agents, context engineering, and verification harnesses.`,
 		`- [Work with me (HasanLabs)](${SITE_ORIGIN}/work) ([Markdown](${SITE_ORIGIN}/work.md)): Advisory on AI platform strategy, MCP context design, evaluations, and verified delivery workflows.`,
 		`- [About](${SITE_ORIGIN}/about) ([Markdown](${SITE_ORIGIN}/about.md)): Bio, background (Appear, HasanLabs, Remedys.ai, Squad), Toronto community work, and contact.`,
@@ -974,14 +1005,14 @@ async function main() {
 				`- [${info.title}](${info.canonicalUrl}) ([Markdown](${info.mdUrl})): ${entry.summary}`,
 		),
 		'',
-		'## Blog Posts',
-		...BLOG_POSTS.map(
+		'## Essays',
+		...sortedPosts.map(
 			(p) =>
-				`- [${p.title}](${SITE_ORIGIN}/blog/${p.slug}) ([Markdown](${SITE_ORIGIN}/blog/${p.slug}.md)) (${p.date}): ${p.summary}`,
+				`- [${p.title}](${SITE_ORIGIN}/writing/${p.slug}) ([Markdown](${SITE_ORIGIN}/writing/${p.slug}.md)) (${p.date}): ${p.summary}`,
 		),
 		'',
 		'## Full Corpus & Machine Feeds',
-		`- [Complete Markdown Corpus](${SITE_ORIGIN}/llms-full.txt): Single-file plain-Markdown bundle of every page, experiment, blog post, guide, and open data drop on danialh.com.`,
+		`- [Complete Markdown Corpus](${SITE_ORIGIN}/llms-full.txt): Single-file plain-Markdown bundle of every page, experiment, essay, guide, and open data drop on danialh.com.`,
 		`- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Complete canonical URL inventory (${sitemapEntries.length} URLs).`,
 		'',
 	].join('\n');

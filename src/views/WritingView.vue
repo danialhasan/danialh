@@ -13,6 +13,39 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
 	timeZone: 'UTC',
 });
 
+interface WritingEntry {
+	key: string;
+	title: string;
+	summary: string;
+	date: string;
+	eyeline: string;
+	to?: string;
+	href?: string;
+}
+
+const essays: WritingEntry[] = [
+	...BLOG_POSTS.map((post) => ({
+		key: post.slug,
+		title: post.title,
+		summary: post.summary,
+		date: post.date,
+		eyeline: `${post.category} · ${post.readTime}`,
+		to: `/writing/${post.slug}`,
+	})),
+	...EXTERNAL_POSTS.map((ext) => ({
+		key: ext.href,
+		title: ext.title,
+		summary: ext.summary,
+		date: ext.date,
+		eyeline: ext.eyeline,
+		href: ext.href,
+	})),
+].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+const drops = [...DATA_DROPS].sort(
+	(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+);
+
 const notes = WRITING_EXPERIMENT_NOTES.map((note) => ({
 	...note,
 	experiment: RESEARCH_STREAM.find((entry) => entry.id === note.id),
@@ -23,10 +56,53 @@ const notes = WRITING_EXPERIMENT_NOTES.map((note) => ({
 		<PageIntro :phase="14">
 			<h1>Writing</h1>
 			<p class="copy">
-				Blogs and short field notes on AI systems, real hardware, and building in Toronto. Written
-				in plain English.
+				Essays, short field notes, and open data drops on AI systems, real hardware, and building in
+				Toronto. Written in plain English.
 			</p>
 		</PageIntro>
+
+		<section class="lab-section" aria-labelledby="writing-essays-heading">
+			<div class="lab-section-head">
+				<div>
+					<h2 id="writing-essays-heading">Essays</h2>
+				</div>
+				<span class="lab-count">{{ essays.length }} essays</span>
+			</div>
+			<template v-for="item in essays" :key="item.key">
+				<SiteLink
+					v-if="item.to"
+					v-reveal
+					v-sheen
+					class="blog-row"
+					:to="item.to"
+				>
+					<div>
+						<span class="eyeline">{{ item.eyeline }}</span>
+						<h3>{{ item.title }}</h3>
+						<p class="blog-summary">{{ item.summary }}</p>
+					</div>
+					<time :datetime="item.date">{{ formatDate.format(new Date(item.date)) }}</time>
+					<Icon name="arrow" />
+				</SiteLink>
+				<a
+					v-else
+					v-reveal
+					v-sheen
+					class="blog-row"
+					:href="item.href"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<div>
+						<span class="eyeline">{{ item.eyeline }}</span>
+						<h3>{{ item.title }}</h3>
+						<p class="blog-summary">{{ item.summary }}</p>
+					</div>
+					<time :datetime="item.date">{{ formatDate.format(new Date(item.date)) }}</time>
+					<Icon name="arrow" />
+				</a>
+			</template>
+		</section>
 
 		<section class="lab-section" aria-labelledby="writing-drops-heading">
 			<div class="lab-section-head">
@@ -34,11 +110,11 @@ const notes = WRITING_EXPERIMENT_NOTES.map((note) => ({
 					<h2 id="writing-drops-heading">Open data drops</h2>
 				</div>
 				<span class="lab-count"
-					>{{ DATA_DROPS.length }} {{ DATA_DROPS.length === 1 ? 'drop' : 'drops' }}</span
+					>{{ drops.length }} {{ drops.length === 1 ? 'drop' : 'drops' }}</span
 				>
 			</div>
 			<a
-				v-for="drop in DATA_DROPS"
+				v-for="drop in drops"
 				:key="drop.slug"
 				v-reveal
 				v-sheen
@@ -55,49 +131,6 @@ const notes = WRITING_EXPERIMENT_NOTES.map((note) => ({
 				<time :datetime="drop.date">{{ formatDate.format(new Date(drop.date)) }}</time>
 				<Icon name="arrow" />
 			</a>
-		</section>
-
-		<section class="lab-section" aria-labelledby="writing-blogs-heading">
-			<div class="lab-section-head">
-				<div>
-					<h2 id="writing-blogs-heading">Blogs</h2>
-				</div>
-				<span class="lab-count">{{ BLOG_POSTS.length + EXTERNAL_POSTS.length }} posts</span>
-			</div>
-			<a
-				v-for="ext in EXTERNAL_POSTS"
-				:key="ext.href"
-				v-reveal
-				v-sheen
-				class="blog-row"
-				:href="ext.href"
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<div>
-					<span class="eyeline">{{ ext.eyeline }}</span>
-					<h3>{{ ext.title }}</h3>
-					<p class="blog-summary">{{ ext.summary }}</p>
-				</div>
-				<time :datetime="ext.date">{{ formatDate.format(new Date(ext.date)) }}</time>
-				<Icon name="arrow" />
-			</a>
-			<SiteLink
-				v-for="post in BLOG_POSTS"
-				:key="post.slug"
-				v-reveal
-				v-sheen
-				class="blog-row"
-				:to="'/blog/' + post.slug"
-			>
-				<div>
-					<span class="eyeline">{{ post.category }} · {{ post.readTime }}</span>
-					<h3>{{ post.title }}</h3>
-					<p class="blog-summary">{{ post.summary }}</p>
-				</div>
-				<time :datetime="post.date">{{ formatDate.format(new Date(post.date)) }}</time>
-				<Icon name="arrow" />
-			</SiteLink>
 		</section>
 
 		<section class="lab-section" aria-labelledby="writing-notes-heading">
